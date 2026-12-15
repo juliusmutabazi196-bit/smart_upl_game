@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART UPL FOOTBALL GAME</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0a1a0a;color:white;text-align:center;padding:12px}
+.top{background:#1a3a1a;border-radius:16px;padding:16px;border:3px solid #ffd700}
+.top h1{margin:0;font-size:26px;color:#ffd700}
+.top p{margin:6px 0;color:#c8ffc8}
+.upl{background:#ffd700;color:#111;border-radius:8px;padding:6px;font-weight:bold;margin:8px 0}
+.score-box{display:flex;justify-content:space-between;background:#222;border-radius:12px;padding:12px;margin:12px 0;font-weight:bold}
+.card{background:white;color:#111;border-radius:18px;padding:18px;margin:12px 0;text-align:left}
+.card h2{margin:0 0 8px;font-size:20px;color:#006600}
+.card p{font-size:17px;line-height:1.5}
+.team{font-size:14px;background:#eee;padding:6px;border-radius:8px;display:inline-block;margin-bottom:8px}
+button{width:100%;padding:15px;margin:7px 0;border:none;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer}
+.opt{background:#f0f0f0;color:#111}
+.opt:hover{background:#ffd700}
+.result{font-size:19px;font-weight:bold;padding:12px;border-radius:12px;margin-top:10px}
+.win{background:#d4ffdc;color:#006600}
+.lose{background:#ffd4d4;color:#990000}
+.draw{background:#fff3c8;color:#8a6d00}
+.next{background:#22c55e;color:white}
+.lock{background:#111;color:white;border-radius:18px;padding:22px}
+.pay{background:#ffd700;color:#111}
+.small{font-size:13px;color:#aaa}
+.price{background:#ffd700;color:#111;border-radius:10px;padding:10px;font-weight:bold;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>⚽ SMART UPL FOOTBALL GAME</h1>
+<p>UGANDA PREMIER LEAGUE • Read • Choose Best Play • Score!</p>
+<div class="upl">🇺🇬 UGANDA PREMIER LEAGUE • ENGLISH ONLY</div>
+</div>
+<div class="price">💰 5 GAMES = 500 UGX • First 5 Games FREE</div>
+<div class="score-box">
+<span>🏆 Score: <span id="score">0</span></span>
+<span>🎮 Left: <span id="gamesLeft">5</span></span>
+<span>⭐ Best: <span id="best">0</span></span>
+</div>
+<div id="gameArea"></div>
+<p class="small">SMART UPL FOOTBALL GAME • Pay 500 UGX to 0794685901 MTN MoMo - MUTABAZI for 5 More Games</p>
+<script>
+let score=0, game=1;
+let best=localStorage.getItem('upl_best')||0;
+let gamesLeft=parseInt(localStorage.getItem('upl_left'));
+if(isNaN(gamesLeft)){gamesLeft=5; localStorage.setItem('upl_left',5);}
+document.getElementById('best').innerText=best;
+const games=[
+{match:"VIPERS SC vs KCCA FC • St. Mary's Stadium, Kitende • 80th min, 1-1",s:"You are Vipers striker. You have ball near box, KCCA defender in front, your teammate free on right.",o:["Shoot from far","Pass to teammate on right","Dribble past KCCA defender"],r:["Missed! Too far from goal.","GOAL! Vipers score! Kitende erupts! +10","Tackled! KCCA wins ball."],p:[0,10,0]},
+{match:"SC VILLA vs EXPRESS FC • Mutesa II Stadium, Wankulukuku • 90th min, Penalty",s:"You are Villa goalkeeper. Express striker looks to your left for penalty.",o:["Dive left","Stay in middle","Dive right"],r:["SAVED! Villa fans go wild! +10","GOAL! Express scores.","GOAL! Express scores."],p:[10,0,0]},
+{match:"BUL FC vs URA FC • FUFA Technical Centre, Njeru • Last minute Corner",s:"You are BUL tall striker. Corner coming high, URA keeper coming out.",o:["Head to goal","Head back to teammate","Let it pass"],r:["GOAL! BUL wins! +10","Good pass, but no shot.","Missed chance!"],p:[10,2,0]},
+{match:"KCCA FC vs KITARA FC • MTN Omondi Stadium, Lugogo • Counter Attack",s:"You are KCCA winger, 2 vs 1 counter. Kitara defender coming to you.",o:["Shoot early","Pass to teammate running","Dribble alone"],r:["Blocked!","GOAL! KCCA scores at Lugogo! +10","Lost ball!"],p:[0,10,0]},
+{match:"NEC FC vs MAROONS FC • MTN Omondi Stadium • Free Kick 25m",s:"You are NEC captain. Free kick 25m. Wall in front, Maroons keeper on left.",o:["Shoot over wall to right","Shoot low under wall","Pass short"],r:["GOAL! Top corner! +10","Saved! Keeper ready.","No danger."],p:[10,0,2]},
+{match:"EXPRESS FC vs VIPERS SC • Mutesa II Stadium • Losing 0-1, 10 mins left",s:"You are Express midfielder. You have ball in midfield, Vipers pressing high.",o:["Long ball forward to striker","Keep passing slowly","Dribble whole Vipers team"],r:["GOAL! Express equalises! +10","Too slow, time wasted.","Lost ball!"],p:[10,0,0]},
+{match:"URA FC vs SC VILLA • Mehta Stadium, Lugazi • Striker Through",s:"You are URA defender. Villa striker running alone to goal.",o:["Tackle from behind - foul","Run back and block shot","Pull his shirt"],r:["Red Card! Bad! -5","Blocked! Great defending! +10","Yellow Card! -2"],p:[-5,10,-2]},
+{match:"KITARA FC vs BUL FC • Masindi Stadium • Penalty Shootout",s:"You have penalty for Kitara. Crowd shouting. BUL keeper dancing.",o:["Power to top corner","Soft to middle","Wait and shoot low right"],r:["Over bar! Missed!","Saved! Keeper stayed.","GOAL! Calm! Kitara wins! +10"],p:[0,0,10]},
+{match:"UPDF FC vs MBARARA CITY • Bombo Stadium • Fair Play",s:"UPDF player injured, ball out. Mbarara gives ball back to you. Fair play moment.",o:["Attack quickly and score","Pass back to keeper, fair play","Keep ball and wait"],r:["Fans angry! No goal, -5","Respect! Fans clap! +5","Good, game restarts."],p:[-5,5,2]},
+{match:"FINAL: VIPERS vs KCCA • Kitende • 2-2, 90+3 Last Corner",s:"Last corner. Everyone in box, even Vipers keeper. What does keeper do?",o:["Keeper stays back","Keeper goes to box","Short corner, keep ball"],r:["No chance, game ends 2-2.","GOAL! Keeper header! Vipers win UPL! +15","Time ends, draw."],p:[0,15,2]},
+{match:"KCCA vs SC VILLA • Lugogo Derby • 75th min, 0-0",s:"You are KCCA playmaker. Villa defending deep with 10 men behind ball.",o:["Shoot from outside box","Pass wide to winger for cross","Try to dribble through 4 defenders"],r:["Saved, but close! +2","GOAL! Header from cross! +10","Lost ball! Villa counter."],p:[2,10,0]},
+{match:"URA vs NEC • Lugazi • Rain, Muddy Pitch",s:"Pitch is muddy, ball slow. You are NEC striker, ball bouncing in box.",o:["Try fancy bicycle kick","Simple tap to goal","Control and dribble"],r:["Slipped in mud! Missed!","GOAL! Simple is best! +10","Ball stuck in mud!"],p:[0,10,0]}
+];
+function save(){localStorage.setItem('upl_left',gamesLeft); localStorage.setItem('upl_best',best);}
+function render(){
+let area=document.getElementById('gameArea');
+document.getElementById('gamesLeft').innerText=gamesLeft;
+document.getElementById('score').innerText=score;
+document.getElementById('best').innerText=best;
+if(gamesLeft<=0){
+area.innerHTML=`<div class="lock"><h2>🔒 GAMES FINISHED</h2><p>You finished your games.</p><p><b>Pay 500 UGX for 5 MORE UPL GAMES</b></p><p>Send 500 UGX to<br><b>0794685901 MTN MoMo - MUTABAZI</b><br>Then tap UNLOCK.</p><button class="pay" onclick="unlock()">I HAVE PAID - UNLOCK 5 GAMES</button><p>Score: ${score} | Best: ${best}</p></div>`;
+return;
+}
+let g=games[(game-1)%games.length];
+area.innerHTML=`<div class="card"><div class="team">🏟️ ${g.match}</div><h2>SITUATION - Game ${game}</h2><p>${g.s}</p><p><b>Choose Best Play:</b></p>${g.o.map((o,i)=>`<button class="opt" onclick="pick(${i})">${['A','B','C'][i]}. ${o}</button>`).join('')}</div>`;
+}
+function pick(i){
+let g=games[(game-1)%games.length];
+let pts=g.p[i]; score+=pts; if(score>best){best=score;}
+let cls=pts>5?'win':pts>0?'draw':'lose';
+let area=document.getElementById('gameArea');
+area.innerHTML+=`<div class="result ${cls}">${g.r[i]}<br>Score: +${pts} | Total: ${score}</div><button class="next" onclick="nextGame()">▶ NEXT UPL GAME</button>`;
+document.getElementById('score').innerText=score;
+document.getElementById('best').innerText=best;
+}
+function nextGame(){gamesLeft--; save(); game++; render();}
+function unlock(){gamesLeft+=5; save(); alert('Unlocked! You have 5 MORE UPL GAMES. Good luck!'); render();}
+render();
+</script>
+</body>
+</html>
