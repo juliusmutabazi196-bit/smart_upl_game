@@ -1,0 +1,12 @@
+{
+  "name": "smart-upl-game",
+  "version": "1.0.0",
+  "description": "SMART UPL FOOTBALL GAME - Uganda Premier League",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "engines": {
+    "node": "18.x"
+  }
+}
