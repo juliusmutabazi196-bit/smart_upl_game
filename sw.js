@@ -1,0 +1,3 @@
+self.addEventListener('install',e=>{ self.skipWaiting(); e.waitUntil(caches.open('upl-v15-NEW').then(c=>c.addAll(['./','./index.html','./manifest.json']))); });
+self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(keys=>Promise.all(keys.map(k=>{ if(k!=='upl-v15-NEW') return caches.delete(k); })))); });
+self.addEventListener('fetch',e=>{ e.respondWith(fetch(e.request).catch(()=>caches.match(e.request))); });
