@@ -1,9 +1,0 @@
-{
-  "name": "SMART UPL DREAM LEAGUE",
-  "short_name": "SMART UPL",
-  "start_url": ".",
-  "display": "standalone",
-  "background_color": "#0a1628",
-  "theme_color": "#0a1628",
-  "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/157/157092.png", "sizes": "512x512", "type": "image/png" }]
-}
