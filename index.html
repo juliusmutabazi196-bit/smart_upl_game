@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>SMART UPL V24 - FIXED</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a1628">
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0a1628;color:#fff}
+.top{display:flex;align-items:center;gap:4px;padding:8px;background:#1e3a5f}.ibtn{width:32px;height:32px;background:#0f172a;border:1px solid #3b82f6;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
+.cu{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:4px 8px;font-size:13px;font-weight:bold}
+.prof{display:flex;align-items:center;gap:4px;background:#0f172a;padding:3px 6px;border-radius:20px}.av{width:30px;height:30px;border-radius:50%;background:#f59e0b;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.sec{background:#1e3a5f;border-radius:10px;padding:12px;margin:8px;border:1px solid #334155}
+.btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;margin:4px 0;cursor:pointer}.white{background:#fff;color:#000}.green{background:#22c55e;color:#fff}.gold{background:#f59e0b;color:#000}.blue{background:#2563eb;color:#fff}
+input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:16px;color:#000}
+.cardmini{background:#1e293b;border-radius:10px;padding:10px;cursor:pointer;border:1px solid #334155}
+.pitch{background:#2e9e4f;border-radius:10px;padding:8px;position:relative;min-height:340px}
+.pcard{width:52px;background:#f59e0b;border-radius:8px;padding:2px;text-align:center;border:2px solid #fff;display:inline-block;margin:2px}
+.pcard img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid #fff;display:block;margin:2px auto}
+canvas{background:#1a1a1a;display:block;margin:4px auto;border:3px solid #fff;border-radius:10px;max-width:100%}
+#controls{display:none;justify-content:space-between;align-items:center;padding:8px;background:#000;border-radius:12px;margin:4px}
+#joy{width:110px;height:110px;background:rgba(255,255,255,.2);border-radius:50%;border:2px solid #fff;position:relative}
+#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;background:#ffd700;border-radius:50%;border:2px solid #000}
+.cbtn{width:60px;height:60px;border-radius:50%;border:2px solid #fff;font-weight:bold;font-size:10px}
+.kit{width:46px;height:46px;border-radius:50%;border:3px solid transparent;cursor:pointer;display:inline-block;margin:4px}
+.kit.sel{border-color:#ffd700;transform:scale(1.15)}
+.upg{display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:8px;border-radius:8px;margin:4px}
+.scoreboard{display:flex;justify-content:space-between;align-items:center;background:#000;padding:6px 10px;border-radius:8px;font-weight:bold;font-size:13px}
+</style>
+</head><body>
+<div class="top"><div class="ibtn" onclick="goHome()">🏠</div><div class="ibtn" id="musicBtn" onclick="toggleMusic()">🎵</div><div class="ibtn" onclick="changeSong()">🎶</div><div style="font-size:11px;font-weight:bold">SMART UPL<br>UGANDA</div><div style="display:flex;gap:4px;flex:1"><div class="cu">💎 <span id="gemsTop">358</span></div><div class="cu">🪙 <span id="coinsTop">197</span></div></div><div class="prof"><div><div style="font-size:11px;font-weight:bold" id="topName">GUEST</div><div style="font-size:9px" id="topTeam">NO TEAM</div></div><div class="av" id="topAvatar">👤</div></div></div>
+<div style="background:linear-gradient(90deg,#b91c1c,#f59e0b);text-align:center;padding:6px;font-size:11px;font-weight:bold">🇺🇬 UGANDA DREAM PREMIER LEAGUE • YOUR TEAM • REAL MATCH • MUSIC 🎵</div>
+
+<div id="registerScreen" style="padding:12px;display:block">
+<div class="sec" style="text-align:center"><h1 style="margin:0">🇺🇬 WELCOME TO SMART UPL</h1><p>Create your own Dream Team in Uganda!</p>
+<label>👤 YOUR NAME</label><input id="regName" placeholder="Example: Mutabazi Julius">
+<label>🏆 YOUR TEAM NAME</label><input id="regTeam" placeholder="Example: Julius Club">
+<label>👕 YOUR KIT COLOUR</label><div><div class="kit sel" style="background:#dc2626" onclick="pickKit('#dc2626',this)">🔴</div><div class="kit" style="background:#166534" onclick="pickKit('#166534',this)">🟢</div><div class="kit" style="background:#1e40af" onclick="pickKit('#1e40af',this)">🔵</div><div class="kit" style="background:#f59e0b" onclick="pickKit('#f59e0b',this)">🟡</div></div>
+<label>🏟️ HOME STADIUM</label><select id="regStad"><option>Namboole - Mandela National</option><option>Kitende - St Mary's</option><option>Omondi - MTN Lugogo</option><option>Njeru - FUFA Technical</option></select>
+<label>⚽ YOUR NUMBER (Captain)</label><input id="regNum" type="number" value="10">
+<button class="btn gold" onclick="doRegister()">▶ CREATE MY ACCOUNT & CONTINUE</button>
+<button class="btn white" onclick="testFeatures()">🔧 TEST - Show Features Without Registering</button>
+</div></div>
+
+<div id="createTeamScreen" style="padding:12px;display:none">
+<div class="sec"><h2>👥 CREATE YOUR 11 PLAYERS</h2><button class="btn white" onclick="autoFillPlayers()">✨ AUTO-FILL UGANDAN NAMES</button><div id="playerInputs"></div><button class="btn green" onclick="saveMyTeam()">✅ SAVE MY TEAM & START PLAYING</button></div>
+</div>
+
+<div id="home" style="display:none">
+<div class="sec"><h3>🏆 PLAY NOW • CAREER</h3><div><div style="font-size:20px;font-weight:bold" id="homeTeamName">MY TEAM</div><div>⭐⭐⭐⭐☆ &nbsp; <span id="homeUserName">Manager</span></div><div style="font-size:12px" id="careerTxt">GAME 1 OF 15 • PTS 0</div></div><button class="btn green" onclick="modeCareer()">▶ PLAY NOW - CAREER MATCH</button><button class="btn white" onclick="editMyTeam()">✏️ EDIT MY TEAM</button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px">
+<div class="sec" style="margin:0"><h3>LEAGUE TABLE</h3><div style="font-size:12px" id="leagueTable"></div><button class="btn white" onclick="openLeague()">VIEW FULL TABLE</button></div>
+<div class="sec" style="margin:0"><h3>UGANDA CUP</h3><div>NEXT: 🏆 KCCA FC • FINAL</div><button class="btn white" onclick="startMatch('KCCA FC','cup')">▶ PLAY CUP FINAL</button></div>
+<div class="sec" style="margin:0"><h3>BRONZE CUP</h3><div>NEXT: 🏆 BUL FC • FINAL</div><button class="btn white" onclick="startMatch('BUL FC','cup')">▶ PLAY BRONZE FINAL</button></div>
+<div class="sec" style="margin:0"><h3>CHALLENGES</h3><div style="font-size:12px">DAILY 1/5 • WEEKLY 0/5</div><button class="btn white" onclick="openChallenges()">📋 VIEW & CLAIM</button></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;padding:8px">
+<div class="cardmini" onclick="openMyTeam()"><b>MY TEAM</b><br><span id="miniTeam">My Team</span><br><small>4-4-2</small></div>
+<div class="cardmini" onclick="openTransfers()"><b>TRANSFERS</b><br><small>Buy Ugandan Stars</small></div>
+<div class="cardmini" onclick="openClub()"><b>MY CLUB</b><br><small>Stadium • Upgrades</small><br><span id="clubLevel">LVL 1</span></div>
+<div class="cardmini" onclick="openTrainingMenu()"><b>TRAINING</b><br><small>FREE • PENALTY<br>FREE KICK • CORNER</small></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px 8px">
+<div class="sec" style="margin:0"><h3>STADIUM & FACILITIES</h3><div style="background:#166534;padding:14px;border-radius:8px;text-align:center">🏟️ <span id="stadNameMini">Namboole</span><br><small id="stadCapMini">Capacity 12,694</small></div><div style="font-size:11px" id="facMini"></div><button class="btn white" onclick="openClub()">⬆️ UPGRADE</button></div>
+<div class="sec" style="margin:0"><h3>CUSTOMISE + MUSIC</h3><div style="font-size:12px">KIT • TEAM NAME • LOGO<br>YOUR GK: 🟡 YELLOW<br>OPP GK: 🩷 PINK<br>🎵 MUSIC: Tap 🎵 Top Bar</div><button class="btn white" onclick="openCustomise()">🎨 CUSTOMISE</button><button class="btn gold" onclick="toggleMusic()">🎵 PLAY / STOP MUSIC</button></div>
+</div>
+<div class="sec"><h3>EXHIBITION - FRIENDLY</h3><button class="btn white" onclick="openUgandaTeams()">⚽ PLAY FRIENDLY vs ANY TEAM (16)</button></div>
+<div class="sec"><h3>🌍 ONLINE - LIVE</h3><p>Choose ONE:</p><button class="btn" style="background:#f59e0b;color:#000" onclick="chooseRobot()">🤖 PLAY vs ROBOT</button><button class="btn green" onclick="chooseFriend()">👬 PLAY vs FRIEND - Room Code</button><div id="onlineBox" style="background:#0f172a;padding:10px;border-radius:8px;display:none;margin-top:8px"></div></div>
+<div class="sec"><h3>💰 PROMO PACK - 14% OFF</h3><div style="text-align:center">💎 65 &nbsp; 🪙 2,500 &nbsp; Pay 5000 UGX to 0794685901</div><button class="btn green" onclick="buyPromo()">I HAVE PAID - CLAIM PACK</button></div>
+</div>
+
+<div id="teamScreen" style="display:none;padding:8px">
+<button class="btn white" onclick="goHome()">⬅ BACK</button>
+<div style="display:grid;grid-template-columns:3fr 1fr;gap:8px"><div class="pitch" id="formationPitch"></div><div style="background:#1e3a5f;border-radius:10px;padding:8px"><b>SUBS</b><div id="subsList"></div></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="btn white" onclick="editMyTeam()">✏️ EDIT TEAM</button><button class="btn green" onclick="startMatch('KCCA FC','exhibition')">▶ PLAY</button></div>
+</div>
+<div id="ugandaTeamsScreen" style="display:none;padding:8px">
+<button class="btn white" onclick="goHome()">⬅ BACK</button><h2>🇺🇬 UGANDA LEAGUE - 16 TEAMS</h2><div id="ugandaTeamsList"></div></div>
+<div id="trainingScreen" style="display:none;padding:8px">
+<button class="btn white" onclick="goHome()">⬅ BACK</button>
+<div class="sec"><b>TRAINING - Earn XP + Coins</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px"><button class="btn blue" onclick="doTraining('FREE TRAINING')">FREE TRAINING 🎯</button><button class="btn blue" onclick="doTraining('FREE KICK')">FREE KICK ⚽</button><button class="btn blue" onclick="doTraining('CORNER')">CORNER 🚩</button><button class="btn blue" onclick="doTraining('PENALTY')">PENALTY 🥅</button></div><p id="xpTxt">XP: 0</p></div>
+<button class="btn green" onclick="startMatch('KCCA FC','offline')">⚽ RESUME MATCH</button>
+</div>
+<div id="genericScreen" style="display:none;padding:8px">
+<button class="btn white" onclick="goHome()">⬅ BACK TO HOME</button><div id="genericContent"></div></div>
+
+<div id="gameArea" style="display:none;padding:8px">
+<button class="btn white" onclick="goHome()">⬅ BACK TO HOME</button>
+<div id="modeContent"></div>
+<div id="scoreBar" style="display:none">
+<div class="scoreboard"><span id="scoreHome">MY TEAM 0</span><span id="scoreTime">45:00</span><span id="scoreAway">0 OPP</span></div>
+<div style="background:#000;padding:4px;border-radius:0 0 8px 8px;text-align:center;font-size:11px"><span id="cardsTxt">🟨 0 - 0 🟨 | 🟥 0 - 0 🟥 | Fouls: 0</span> &nbsp;|&nbsp; <span>You attack → RIGHT • Opp attacks ← LEFT</span></div>
+</div>
+<div style="background:#1a1a1a;padding:4px;border-radius:8px;text-align:center;font-size:11px">🏟️ <span id="stadTop">Namboole</span> • FANS: <span id="fansTop">MY TEAM!</span> • YOUR GK 🟡 • OPP GK 🩷 • 🎵 <span id="nowPlaying">Music: OFF - Tap 🎵</span></div>
+<canvas id="game" width="360" height="280" style="display:none"></canvas>
+<div id="controls"><div id="joy"><div id="knob"></div></div><div style="text-align:center"><div style="background:#fff;color:#000;width:90px;height:40px;border-radius:6px;padding:4px;font-size:10px">MINI MAP<br>🟢 ● 🔴</div><div style="font-size:11px" id="distTxt">25 YARDS<br>TO GOAL</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="cbtn" style="background:#38bdf8;color:#fff" onclick="loftedKick()">LOFTED<br>C</button><button class="cbtn" style="background:#22c55e;color:#fff" onclick="passBall()">LOW KICK<br>B</button></div><button class="cbtn" style="background:#e11d2e;color:#fff;width:70px;height:70px" onclick="shoot()">HARD KICK<br>A</button></div>
+<div style="display:flex;gap:4px"><button class="btn white" onclick="tackle()">TACKLE</button><button class="btn white" onclick="alert('Switched')">SWITCH</button></div>
+<div id="msg" style="background:#ffd700;color:#000;padding:8px;border-radius:8px;margin:6px;display:none;font-weight:bold"></div>
+<div id="goalPop" style="display:none;background:#22c55e;color:#fff;padding:20px;border-radius:12px;font-size:28px;font-weight:bold;margin:8px">⚽ GOOOAL!!! ⚽<br><span id="goalWho" style="font-size:16px"></span></div>
+</div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+var myUser="", myTeamName="", myKit="#dc2626", stadium="Namboole", myPlayersData=[], coins=197, gems=358, xp=0, careerGame=1, careerPts=0, clubLevel=1, facilities={training:3,medical:2,commercial:2,fanzone:3}, logoEmoji="🦁";
+var peer=null, conn=null, isOnline=false;
+var UGANDA_TEAMS=["Vipers SC","KCCA FC","SC Villa","BUL FC","Kitara FC","NEC FC","URA FC","Express FC","Maroons FC","Mbarara City","Police FC","Lugazi FC","UPDF FC","Bright Stars","Entebbe UPPC","Calvary FC"];
+var UG_NAMES=["Kato","Musa","Ssemwanga","Nsubuga","Okello","Mugerwa","Kizito","Ssali","Lubega","Muwanga","Ssenyonga","Tumusiime","Aine","Kakooza","Nakato","Atim","Otim","Adongo","Mbabazi","Kawuma"];
+function pickKit(c,el){ myKit=c; var ks=document.querySelectorAll('.kit'); for(var i=0;i<ks.length;i++) ks[i].classList.remove('sel'); el.classList.add('sel'); }
+function saveUser(){ try{ localStorage.setItem('smart_upl_user', JSON.stringify({name:myUser,team:myTeamName,kit:myKit,stad:stadium,players:myPlayersData,coins:coins,gems:gems,xp:xp,careerGame:careerGame,careerPts:careerPts,clubLevel:clubLevel,facilities:facilities,logo:logoEmoji})); }catch(e){} }
+function loadUser(){ try{ var s=localStorage.getItem('smart_upl_user'); if(s){ var u=JSON.parse(s); myUser=u.name||""; myTeamName=u.team||""; myKit=u.kit||"#dc2626"; stadium=u.stad||"Namboole"; myPlayersData=u.players||[]; coins=u.coins||197; gems=u.gems||358; xp=u.xp||0; careerGame=u.careerGame||1; careerPts=u.careerPts||0; clubLevel=u.clubLevel||1; facilities=u.facilities||{training:3,medical:2,commercial:2,fanzone:3}; logoEmoji=u.logo||"🦁"; return myUser!=="" && myTeamName!==""; } }catch(e){} return false; }
+function hideAll(){ var ids=["registerScreen","createTeamScreen","home","teamScreen","ugandaTeamsScreen","trainingScreen","genericScreen","gameArea"]; for(var i=0;i<ids.length;i++){ var e=document.getElementById(ids[i]); if(e) e.style.display="none"; } }
+function updateTop(){
+  document.getElementById('topName').innerText=myUser?myUser.toUpperCase():'GUEST';
+  document.getElementById('topTeam').innerText=myTeamName?myTeamName.toUpperCase():'NO TEAM';
+  document.getElementById('topAvatar').innerText=logoEmoji;
+  document.getElementById('gemsTop').innerText=gems; document.getElementById('coinsTop').innerText=coins;
+  var ht=document.getElementById('homeTeamName'); if(ht) ht.innerText=myTeamName||'MY TEAM';
+  var hu=document.getElementById('homeUserName'); if(hu) hu.innerText=myUser||'Manager';
+  var mt=document.getElementById('miniTeam'); if(mt) mt.innerText=myTeamName||'My Team';
+  document.getElementById('fansTop').innerText=myTeamName?myTeamName.toUpperCase()+'!':'MY TEAM!';
+  var ct=document.getElementById('careerTxt'); if(ct) ct.innerText='GAME '+careerGame+' OF 15 • PTS '+careerPts;
+  var cl=document.getElementById('clubLevel'); if(cl) cl.innerText='LVL '+clubLevel;
+  var sn=document.getElementById('stadNameMini'); if(sn) sn.innerText=stadium;
+  var sc=document.getElementById('stadCapMini'); if(sc) sc.innerText='Capacity '+(12000+clubLevel*2000);
+  var fm=document.getElementById('facMini'); if(fm) fm.innerHTML='🏋️ TRAINING '+facilities.training+'⭐ • 🏥 MEDICAL '+facilities.medical+'⭐<br>🏪 COMMERCIAL '+facilities.commercial+'⭐ • 👥 FANZONE '+facilities.fanzone+'⭐';
+  var xpT=document.getElementById('xpTxt'); if(xpT) xpT.innerText='XP: '+xp;
+  var lt=document.getElementById('leagueTable'); if(lt) lt.innerHTML=(myTeamName+' (YOU) - PTS '+careerPts)+'<br>2. KCCA FC - PTS 28<br>3. SC Villa - PTS 26<br>4. BUL FC - PTS 24';
+}
+function testFeatures(){ myUser="Test Player"; myTeamName="Test Lions"; myPlayersData=[{n:1,pos:'GK',name:'Kato',rating:82},{n:2,pos:'DF',name:'Musa',rating:78},{n:3,pos:'DF',name:'Ssemwanga',rating:79},{n:4,pos:'DF',name:'Nsubuga',rating:80},{n:5,pos:'DF',name:'Okello',rating:78},{n:6,pos:'MF',name:'Mugerwa',rating:77},{n:7,pos:'MF',name:'Kizito',rating:80},{n:8,pos:'MF',name:'Ssali',rating:79},{n:11,pos:'MF',name:'Lubega',rating:76},{n:9,pos:'FW',name:'Muwanga',rating:84},{n:10,pos:'FW',name:'Test Player',rating:86}]; saveUser(); hideAll(); document.getElementById('home').style.display='block'; updateTop(); alert('✅ TEST MODE: All features show!'); }
+function doRegister(){ var n=document.getElementById('regName').value.trim(); var t=document.getElementById('regTeam').value.trim(); if(!n){ alert('Please type YOUR NAME'); return; } if(!t){ alert('Please type YOUR TEAM NAME'); return; } myUser=n; myTeamName=t; stadium=document.getElementById('regStad').value.split(' - ')[0]; saveUser(); hideAll(); document.getElementById('createTeamScreen').style.display='block'; buildPlayerInputs(document.getElementById('regNum').value||10); }
+function buildPlayerInputs(myNum){ var posList=[{n:1,p:'GK'},{n:2,p:'DF'},{n:3,p:'DF'},{n:4,p:'DF'},{n:5,p:'DF'},{n:6,p:'MF'},{n:7,p:'MF'},{n:8,p:'MF'},{n:11,p:'MF'},{n:9,p:'FW'},{n:10,p:'FW'}]; var html=''; for(var i=0;i<posList.length;i++){ var pl=posList[i]; html+='<label>No.'+pl.n+' - '+pl.p+(pl.n==myNum?' (YOU ⭐)':'')+'</label><input id="p_'+pl.n+'" placeholder="Player No.'+pl.n+' - Example: '+UG_NAMES[i]+'" value="'+(pl.n==myNum?myUser:'')+'">'; } document.getElementById('playerInputs').innerHTML=html; }
+function autoFillPlayers(){ var posList=[1,2,3,4,5,6,7,8,11,9,10]; for(var i=0;i<posList.length;i++){ var el=document.getElementById('p_'+posList[i]); if(el && !el.value) el.value=UG_NAMES[i]; } }
+function saveMyTeam(){ var posList=[{n:1,p:'GK'},{n:2,p:'DF'},{n:3,p:'DF'},{n:4,p:'DF'},{n:5,p:'DF'},{n:6,p:'MF'},{n:7,p:'MF'},{n:8,p:'MF'},{n:11,p:'MF'},{n:9,p:'FW'},{n:10,p:'FW'}]; myPlayersData=[]; for(var i=0;i<posList.length;i++){ var pl=posList[i]; var el=document.getElementById('p_'+pl.n); var nm=el?el.value.trim():''; if(!nm) nm='Player '+pl.n; myPlayersData.push({n:pl.n,pos:pl.p,name:nm,rating:pl.n===1?82:pl.n===10?86:pl.n===9?84:78}); } saveUser(); hideAll(); document.getElementById('home').style.display='block'; updateTop(); alert('🎉 Team '+myTeamName+' saved!'); }
+function editMyTeam(){ hideAll(); document.getElementById('createTeamScreen').style.display='block'; var myNum=10; for(var i=0;i<myPlayersData.length;i++){ if(myPlayersData[i].name===myUser) myNum=myPlayersData[i].n; } buildPlayerInputs(myNum); for(var j=0;j<myPlayersData.length;j++){ var el=document.getElementById('p_'+myPlayersData[j].n); if(el) el.value=myPlayersData[j].name; } }
+function showMsg(t){ var m=document.getElementById('msg'); if(!m) return; m.style.display='block'; m.innerText=t; setTimeout(function(){ m.style.display='none'; },3000); }
+function showGoal(who){ var g=document.getElementById('goalPop'); document.getElementById('goalWho').innerText=who+" scores at "+stadium+"! Fans go wild! 🎉"; g.style.display='block'; playGoalCheer(); setTimeout(function(){ g.style.display='none'; },2500); }
+function goHome(){ hideAll(); document.getElementById('home').style.display='block'; var c=document.getElementById('game'); if(c) c.style.display='none'; var ctr=document.getElementById('controls'); if(ctr) ctr.style.display='none'; var sb=document.getElementById('scoreBar'); if(sb) sb.style.display='none'; playing=false; isOnline=false; updateTop(); }
+function showGame(){ hideAll(); document.getElementById('gameArea').style.display='block'; document.getElementById('modeContent').style.display='block'; }
+function openGeneric(html){ hideAll(); document.getElementById('genericScreen').style.display='block'; document.getElementById('genericContent').innerHTML=html; }
+function openTrainingMenu(){ hideAll(); document.getElementById('trainingScreen').style.display='block'; }
+function doTraining(type){ xp+=20; coins+=50; saveUser(); updateTop(); alert(type+' Complete! +20 XP • +50 Coins'); }
+function modeCareer(){ showGame(); document.getElementById('modeContent').innerHTML='<h3>🏆 CAREER - '+myTeamName+' - GAME '+careerGame+' OF 15</h3><p>Win = 3 PTS! Current PTS: '+careerPts+'</p><button class="btn green" onclick="startMatch(\''+UGANDA_TEAMS[(careerGame-1)%UGANDA_TEAMS.length]+'\',\'career\')">▶ PLAY vs '+UGANDA_TEAMS[(careerGame-1)%UGANDA_TEAMS.length]+'</button>'; }
+function openLeague(){ openGeneric('<h2>🏆 LEAGUE TABLE</h2><p>'+myTeamName+' - PTS '+careerPts+' - GAME '+careerGame+'/15</p><div style="background:#1e293b;padding:8px;border-radius:8px;margin:4px">1. '+myTeamName+' (YOU) - '+careerPts+' PTS</div><div style="background:#1e293b;padding:8px;border-radius:8px;margin:4px">2. KCCA FC - 28 PTS</div><div style="background:#1e293b;padding:8px;border-radius:8px;margin:4px">3. SC Villa - 26 PTS</div><button class="btn green" onclick="modeCareer()">▶ PLAY NEXT MATCH</button>'); }
+function openChallenges(){ openGeneric('<h2>📋 CHALLENGES</h2><div class="upg"><span>DAILY: Score 2 Goals - 🪙 100</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="claimReward(100,0,\'Daily\')">CLAIM</button></div><div class="upg"><span>WEEKLY: Win 3 Matches - 💎 20</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="claimReward(0,20,\'Weekly\')">CLAIM</button></div>'); }
+function claimReward(c,g,label){ coins+=c; gems+=g; saveUser(); updateTop(); alert('✅ '+label+' Claimed! +'+c+' Coins +'+g+' Gems'); }
+function openTransfers(){ var players=[{n:"Striker from Vipers",r:84,price:3000},{n:"Midfielder from KCCA",r:82,price:2500},{n:"Defender from Villa",r:80,price:2000},{n:"Goalkeeper from BUL",r:81,price:2200}]; var html='<h2>🔄 TRANSFERS for '+myTeamName+'</h2><p>Coins: 🪙 '+coins+' • Gems: 💎 '+gems+'</p>'; for(var i=0;i<players.length;i++){ html+='<div class="upg"><span>⭐ '+players[i].n+' - '+players[i].r+' - 🪙 '+players[i].price+'</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="buyPlayer('+players[i].price+','+players[i].r+',\''+players[i].n+'\')">BUY</button></div>'; } openGeneric(html); }
+function buyPlayer(price,rating,name){ if(coins<price){ alert('Not enough coins! Play matches'); return; } coins-=price; if(myPlayersData.length){ var idx=Math.floor(Math.random()*myPlayersData.length); myPlayersData[idx].rating=Math.min(99,myPlayersData[idx].rating+2); } saveUser(); updateTop(); alert('✅ Bought '+name+'! Team improved!'); }
+function openClub(){ openGeneric('<h2>🏟️ MY CLUB - '+myTeamName+'</h2><p>Manager: '+myUser+' • Stadium: '+stadium+' • Level: '+clubLevel+' • Capacity: '+(12000+clubLevel*2000)+'</p><div class="upg"><span>🏋️ TRAINING - Lv '+facilities.training+'</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="upgradeFac(\'training\')">UPGRADE 🪙 500</button></div><div class="upg"><span>🏥 MEDICAL - Lv '+facilities.medical+'</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="upgradeFac(\'medical\')">UPGRADE 🪙 500</button></div><div class="upg"><span>🏪 COMMERCIAL - Lv '+facilities.commercial+'</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="upgradeFac(\'commercial\')">UPGRADE 🪙 500</button></div><div class="upg"><span>👥 FANZONE - Lv '+facilities.fanzone+'</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="upgradeFac(\'fanzone\')">UPGRADE 🪙 500</button></div><div class="upg"><span>🏟️ STADIUM - Lv '+clubLevel+'</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="upgradeStadium()">UPGRADE 🪙 1000</button></div><button class="btn white" onclick="openCustomise()">🎨 CUSTOMISE</button>'); }
+function upgradeFac(k){ if(coins<500){ alert('Need 500 coins'); return; } coins-=500; facilities[k]=Math.min(5,facilities[k]+1); saveUser(); updateTop(); openClub(); alert('✅ '+k+' upgraded to Lv '+facilities[k]); }
+function upgradeStadium(){ if(coins<1000){ alert('Need 1000 coins'); return; } coins-=1000; clubLevel++; saveUser(); updateTop(); openClub(); alert('✅ Stadium Lv '+clubLevel); }
+function openCustomise(){ openGeneric('<h2>🎨 CUSTOMISE - '+myTeamName+'</h2><label>Team Name</label><input id="newTeamName" value="'+myTeamName+'"><label>Manager Name</label><input id="newManager" value="'+myUser+'"><label>Logo</label><div style="font-size:28px"><span style="cursor:pointer" onclick="logoEmoji=\'🦁\';saveUser();updateTop();openCustomise()">🦁</span> <span style="cursor:pointer" onclick="logoEmoji=\'🐘\';saveUser();updateTop();openCustomise()">🐘</span> <span style="cursor:pointer" onclick="logoEmoji=\'🦅\';saveUser();updateTop();openCustomise()">🦅</span></div><button class="btn green" onclick="saveCustomise()">✅ SAVE</button>'); }
+function saveCustomise(){ var nt=document.getElementById('newTeamName').value.trim(); var nm=document.getElementById('newManager').value.trim(); if(nt) myTeamName=nt; if(nm) myUser=nm; saveUser(); updateTop(); goHome(); alert('✅ Saved!'); }
+function openUgandaTeams(){ hideAll(); document.getElementById('ugandaTeamsScreen').style.display='block'; var html=''; for(var i=0;i<UGANDA_TEAMS.length;i++){ html+='<button class="btn white" onclick="startMatch(\''+UGANDA_TEAMS[i]+'\',\'exhibition\')">🇺🇬 '+UGANDA_TEAMS[i]+' - PLAY FRIENDLY</button>'; } document.getElementById('ugandaTeamsList').innerHTML=html; }
+function buyPromo(){ coins+=2500; gems+=65; saveUser(); updateTop(); alert('✅ Promo Claimed! +2500 Coins +65 Gems'); }
+function openMyTeam(){
+  hideAll(); document.getElementById('teamScreen').style.display='block';
+  var formation=[{n:1,top:88,left:45},{n:2,top:68,left:15},{n:3,top:68,left:38},{n:4,top:68,left:62},{n:5,top:68,left:85},{n:6,top:42,left:15},{n:7,top:42,left:38},{n:8,top:42,left:62},{n:11,top:42,left:85},{n:9,top:14,left:35},{n:10,top:14,left:65}];
+  var html=''; for(var i=0;i<formation.length;i++){ var f=formation[i]; var p=null; for(var j=0;j<myPlayersData.length;j++){ if(myPlayersData[j].n===f.n) p=myPlayersData[j]; } if(!p) p={n:f.n,pos:'',name:'Player '+f.n,rating:70}; html+='<div class="pcard" style="position:absolute;top:'+f.top+'%;left:'+f.left+'%;transform:translateX(-50%);background:'+myKit+'"><span style="background:#fff;color:#000;border-radius:50%;width:16px;height:16px;display:inline-block;line-height:16px;font-size:11px;font-weight:bold">'+p.rating+'</span><img src="faces/my_'+p.n+'.jpg" onerror="this.onerror=null;this.src=\'data:image/svg+xml;utf8,[STRIPPED]\'"><b style="font-size:8px">'+p.name.split(' ')[0]+'</b><br><span style="font-size:8px;background:#000;padding:1px 4px;border-radius:6px">No.'+p.n+' '+p.pos+'</span></div>'; }
+  html+='<div style="position:absolute;bottom:4px;left:8px;background:rgba(0,0,0,.7);padding:4px 8px;border-radius:8px;font-size:12px">'+logoEmoji+' '+myTeamName+' • '+myUser+'</div>';
+  document.getElementById('formationPitch').innerHTML=html;
+  document.getElementById('subsList').innerHTML=[12,13,14,15].map(function(n){ return '<div class="pcard" style="width:100%;background:'+myKit+'"><b style="font-size:9px">Sub No.'+n+'</b></div>'; }).join('');
+}
+function chooseRobot(){ document.getElementById('onlineBox').style.display='block'; document.getElementById('onlineBox').innerHTML='<h3>🤖 ONLINE vs ROBOT</h3><button class="btn white" onclick="startOnlineRobot(\'easy\')">🟢 EASY</button><button class="btn white" onclick="startOnlineRobot(\'medium\')">🟡 MEDIUM</button><button class="btn white" onclick="startOnlineRobot(\'hard\')">🔴 HARD</button>'; }
+function startOnlineRobot(level){ window.ROBOT_SPEED=level==='easy'?0.8:level==='medium'?1.2:1.8; showGame(); startMatch('ROBOT - '+level.toUpperCase(),'online-robot'); }
+function chooseFriend(){ document.getElementById('onlineBox').style.display='block'; document.getElementById('onlineBox').innerHTML='<h3>👬 ONLINE vs FRIEND</h3><button class="btn" style="background:#1e40af;color:#fff" onclick="createRoom()">📤 I CREATE ROOM</button><button class="btn" style="background:#166534;color:#fff" onclick="joinRoom()">📥 I JOIN ROOM</button>'; }
+function createRoom(){ var code="UPL-"+Math.floor(1000+Math.random()*9000); document.getElementById('onlineBox').innerHTML='<h3>📤 YOUR ROOM CODE</h3><h1 style="color:#ffd700;letter-spacing:3px">'+code+'</h1><button class="btn green" onclick="createPeer(\''+code+'\')">▶ START WAITING</button><p id="onlineStatus">Waiting...</p>'; }
+function joinRoom(){ document.getElementById('onlineBox').innerHTML='<h3>📥 JOIN FRIEND</h3><input id="joinCode" placeholder="Type Code: UPL-1234"><button class="btn green" onclick="joinPeer()">▶ JOIN GAME</button><p id="onlineStatus"></p>'; }
+function createPeer(code){ peer=new Peer("smart-upl-"+code); peer.on('open',function(){ document.getElementById('onlineStatus').innerText="✅ Room Open! Waiting "+code; }); peer.on('connection',function(c){ conn=c; isOnline=true; setTimeout(function(){ showGame(); startMatch('FRIEND','online'); },1000); setupConn(); }); }
+function joinPeer(){ var code=document.getElementById('joinCode').value.trim(); if(!code){ alert('Type code first'); return; } peer=new Peer(); peer.on('open',function(){ conn=peer.connect("smart-upl-"+code); setupConn(); }); }
+function setupConn(){ conn.on('open',function(){ isOnline=true; setTimeout(function(){ showGame(); startMatch('FRIEND','online'); },800); }); conn.on('data',function(d){ if(d.ball){ ballX=d.ball.x; ballY=d.ball.y; } }); }
+// ===== MUSIC V24 - Built In =====
+var musicOn=false, musicTimer=null, beatCount=0, currentSong=0;
+var songNames=["AFROBEAT - Stadium Groove","CROWD CHANT - Fans Singing","CALM - Warm Up"];
+var audioCtx=null;
+function getAudio(){ if(!audioCtx){ try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(audioCtx && audioCtx.state==='suspended') audioCtx.resume(); return audioCtx; }
+function playDrum(freq,dur,vol,type){ var ctx=getAudio(); if(!ctx) return; try{ var o=ctx.createOscillator(), g=ctx.createGain(); o.type=type||'sine'; o.frequency.value=freq; g.gain.setValueAtTime(vol, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime+dur); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+dur); }catch(e){} }
+function playCrowd(){ var ctx=getAudio(); if(!ctx) return; try{ var len=ctx.sampleRate*0.2; var buf=ctx.createBuffer(1,len,ctx.sampleRate); var d=buf.getChannelData(0); for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*0.08; var src=ctx.createBufferSource(); src.buffer=buf; var g=ctx.createGain(); g.gain.value=0.5; src.connect(g); g.connect(ctx.destination); src.start(); }catch(e){} }
+function playBeat(){ beatCount++; if(currentSong===0){ if(beatCount%4===1) playDrum(60,0.2,0.9,'sine'); if(beatCount%4===3) playDrum(200,0.1,0.5,'square'); if(beatCount%2===0) playDrum(110,0.15,0.4,'triangle'); if(beatCount%8===0) playDrum(440,0.2,0.3,'sawtooth'); if(beatCount%16===0) playCrowd(); } else if(currentSong===1){ if(beatCount%2===0) playDrum(1000,0.05,0.4,'square'); if(beatCount%4===0){ playDrum(220,0.3,0.5,'sine'); playCrowd(); } } else { if(beatCount%4===0) playDrum(330,0.4,0.3,'sine'); if(beatCount%4===2) playDrum(262,0.4,0.3,'sine'); } }
+function toggleMusic(){ musicOn=!musicOn; var btn=document.getElementById('musicBtn'); var np=document.getElementById('nowPlaying'); if(musicOn){ getAudio(); beatCount=0; musicTimer=setInterval(playBeat,250); if(btn) btn.innerText='🔊'; if(np) np.innerText='Music: ON - '+songNames[currentSong]; showMsg('🎵 Music ON: '+songNames[currentSong]); } else { clearInterval(musicTimer); if(btn) btn.innerText='🎵'; if(np) np.innerText='Music: OFF - Tap 🎵'; showMsg('🔇 Music OFF'); } }
+function changeSong(){ currentSong=(currentSong+1)%3; if(!musicOn) toggleMusic(); else showMsg('🎶 Now: '+songNames[currentSong]); var np=document.getElementById('nowPlaying'); if(np && musicOn) np.innerText='Music: ON - '+songNames[currentSong]; }
+function playWhistle(){ if(!musicOn) return; var ctx=getAudio(); if(!ctx) return; try{ var o=ctx.createOscillator(), g=ctx.createGain(); o.type='square'; o.frequency.value=2200; g.gain.setValueAtTime(0.2, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime+0.5); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.5); }catch(e){} }
+function playGoalCheer(){ if(!musicOn) return; for(var i=0;i<5;i++){ setTimeout(playCrowd, i*200); } playDrum(523,0.4,0.6,'sine'); setTimeout(function(){ playDrum(659,0.4,0.6,'sine'); },200); setTimeout(function(){ playDrum(784,0.6,0.6,'sine'); },400); }
+// ===== REAL DLS MATCH - HORIZONTAL =====
+var playing=false,scoreMy=0,scoreOpp=0,timeLeft=180,joyX=0,joyY=0,ballX=180,ballY=160,bvx=0,bvy=0,hasBall=true,controlledIdx=10,fouls=0,yellowMy=0,yellowOpp=0,redMy=0,redOpp=0,fanJump=0,currentMode="offline",oppTeamName="KCCA FC";
+var canvas=document.getElementById('game'),ctx=canvas.getContext('2d');var myPlayers=[],oppPlayers=[];
+var MY_FORM_H=[{x:35,y:160,n:1},{x:75,y:95,n:2},{x:75,y:140,n:3},{x:75,y:180,n:4},{x:75,y:225,n:5},{x:125,y:95,n:6},{x:125,y:140,n:7},{x:125,y:180,n:8},{x:125,y:225,n:11},{x:170,y:130,n:9},{x:170,y:190,n:10}];
+var OPP_FORM_H=[{x:325,y:160,n:1},{x:285,y:95,n:2},{x:285,y:140,n:3},{x:285,y:180,n:4},{x:285,y:225,n:5},{x:235,y:95,n:6},{x:235,y:140,n:7},{x:235,y:180,n:8},{x:235,y:225,n:11},{x:190,y:130,n:9},{x:190,y:190,n:10}];
+function buildTeams(){ myPlayers=MY_FORM_H.map(function(f){ return {x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,skin:"#5C3A21",hasBall:false,run:0}; }); oppPlayers=OPP_FORM_H.map(function(f){ return {x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,skin:"#6B4423",hasBall:false,run:0}; }); controlledIdx=10; myPlayers[10].hasBall=true; hasBall=true; ballX=myPlayers[10].x+8; ballY=myPlayers[10].y; bvx=0; bvy=0; }
+function startMatch(opp,mode){ oppTeamName=opp; currentMode=mode; showGame(); document.getElementById('modeContent').innerHTML='<h3>'+myTeamName+' vs '+opp+' - '+mode+' at '+stadium+'</h3><p>YOU attack → RIGHT goal. OPP attacks ← LEFT goal. Both can score!</p><p><b>YOUR GK: 🟡 YELLOW | OPP GK: 🩷 PINK | YOU: '+myKit+' | OPP: BLUE</b></p><button class="btn green" onclick="kickOff()">▶ KICK OFF</button>'; }
+function kickOff(){ document.getElementById('modeContent').style.display='none'; canvas.style.display='block'; document.getElementById('scoreBar').style.display='block'; document.getElementById('controls').style.display='flex'; scoreMy=0; scoreOpp=0; fouls=0; yellowMy=0; yellowOpp=0; redMy=0; redOpp=0; fanJump=0; timeLeft=180; playing=true; buildTeams(); updateScoreboard(); playWhistle(); showMsg('⚽ KICK OFF at '+stadium+'! You attack RIGHT!'); requestAnimationFrame(loop); }
+function updateScoreboard(){ var mm=Math.floor(timeLeft/60), ss=timeLeft%60; var t=(90-Math.floor(timeLeft/2))+':'+(ss<10?'0':'')+ss; document.getElementById('scoreHome').innerText=myTeamName+' '+scoreMy; document.getElementById('scoreAway').innerText=scoreOpp+' '+oppTeamName; document.getElementById('scoreTime').innerText=t; var dist=Math.floor(Math.hypot(ballX-342,ballY-160)/5); var dt=document.getElementById('distTxt'); if(dt) dt.innerText=dist+' YARDS<br>TO GOAL'; var st=document.getElementById('scoreTxt'); if(st) st.innerText=myTeamName+' '+scoreMy+' - '+scoreOpp+' '+oppTeamName; }
+setInterval(function(){ if(!playing) return; timeLeft--; updateScoreboard(); if(timeLeft<=0){ playing=false; var win=scoreMy>scoreOpp; if(currentMode==='career'){ if(win){ careerPts+=3; coins+=200; } else if(scoreMy===scoreOpp){ careerPts+=1; coins+=50; } careerGame=Math.min(15,careerGame+1); saveUser(); } else if(win){ coins+=100; xp+=10; saveUser(); } alert('FULL TIME: '+myTeamName+' '+scoreMy+' - '+scoreOpp+' '+oppTeamName+' | Coins: '+coins); goHome(); } },1000);
+function autoSwitch(){ var holder=-1; for(var i=0;i<myPlayers.length;i++){ if(myPlayers[i].hasBall) holder=i; } if(holder!==-1){ controlledIdx=holder; return; } if(!hasBall){ var best=0,bestD=9999; for(var j=0;j<myPlayers.length;j++){ if(j===0) continue; var d=Math.hypot(ballX-myPlayers[j].x,ballY-myPlayers[j].y); if(d<bestD){ bestD=d; best=j; } } controlledIdx=best; } }
+function giveCard(toMy){ fouls++; var isPenalty=(toMy?ballX<60:ballX>300); if(isPenalty){ showMsg('🚨 PENALTY! Foul in box!'); setTimeout(function(){ if(toMy){ scoreOpp++; showGoal(oppTeamName+' (Penalty)'); } else { scoreMy++; showGoal(myTeamName+' (Penalty)'); } updateScoreboard(); buildTeams(); },1200); } var r=Math.random(); if(r<0.35){ if(toMy){ yellowMy++; showMsg('🟨 YELLOW CARD for You!'); } else { yellowOpp++; showMsg('🟨 YELLOW CARD for Opponent!'); } } else if(r<0.45){ if(toMy){ redMy++; showMsg('🟥 RED CARD!'); } else { redOpp++; showMsg('🟥 RED CARD for Opponent!'); } } else { showMsg('⚠️ FOUL! Fouls: '+fouls); } document.getElementById('cardsTxt').innerText='🟨 '+yellowMy+' - '+yellowOpp+' 🟨 | 🟥 '+redMy+' - '+redOpp+' 🟥 | Fouls: '+fouls; }
+function tackle(){ var me=myPlayers[controlledIdx]; var opp=null; for(var i=0;i<oppPlayers.length;i++){ if(oppPlayers[i].hasBall) opp=oppPlayers[i]; } if(!opp){ showMsg('No one to tackle - Run to ball!'); return; } var d=Math.hypot(me.x-opp.x,me.y-opp.y); if(d<28){ if(Math.random()<0.55){ hasBall=true; opp.hasBall=false; me.hasBall=true; ballX=me.x+8; ballY=me.y; showMsg('✅ Great Tackle!'); } else { giveCard(true); hasBall=false; opp.hasBall=false; bvx=-3; bvy=(Math.random()-0.5)*4; } } else { showMsg('Too far to tackle!'); } }
+function loftedKick(){ var me=myPlayers[controlledIdx]; if(!me.hasBall){ showMsg('Get ball first!'); return; } hasBall=false; me.hasBall=false; bvx=6; bvy=(Math.random()-0.5)*2; showMsg('LOFTED KICK C - Ball in air to RIGHT!'); }
+function shoot(){ var me=myPlayers[controlledIdx]; if(!me.hasBall){ showMsg('Get ball first! Run to ball'); return; } hasBall=false; me.hasBall=false; bvx=10; bvy=(160-ballY)/20; showMsg('HARD KICK A to RIGHT goal!'); }
+function passBall(){ var me=myPlayers[controlledIdx]; if(!me.hasBall){ showMsg('Get ball first! Run to ball'); return; } hasBall=false; me.hasBall=false; var best=null,bestD=9999; for(var i=0;i<myPlayers.length;i++){ if(i===controlledIdx||myPlayers[i].n===1) continue; var d=Math.hypot(ballX-myPlayers[i].x,ballY-myPlayers[i].y); if(d<bestD){ bestD=d; best=myPlayers[i]; } } if(!best) return; bvx=(best.x-ballX)/8; bvy=(best.y-ballY)/8; showMsg('LOW KICK B - PASS to No.'+best.n); }
+function loop(){ if(!playing) return; autoSwitch(); var me=myPlayers[controlledIdx]; me.x+=joyX*3; me.y+=joyY*3; me.x=Math.max(20,Math.min(340,me.x)); me.y=Math.max(70,Math.min(255,me.y)); if(joyX!==0||joyY!==0) me.run+=0.4; else me.run+=0.05;
+if(hasBall){ var o=null; for(var i=0;i<myPlayers.length;i++){ if(myPlayers[i].hasBall) o=myPlayers[i]; } for(var j=0;j<oppPlayers.length;j++){ if(oppPlayers[j].hasBall) o=oppPlayers[j]; } if(o){ ballX=o.x+8; ballY=o.y; } } else {
+  ballX+=bvx; ballY+=bvy; bvx*=0.97; bvy*=0.97; if(Math.abs(bvx)<0.2&&Math.abs(bvy)<0.2){ bvx=0; bvy=0; }
+  var picked=false; for(var k=0;k<myPlayers.length;k++){ if(myPlayers[k].n===1) continue; if(Math.hypot(ballX-myPlayers[k].x,ballY-myPlayers[k].y)<16){ hasBall=true; for(var a=0;a<myPlayers.length;a++) myPlayers[a].hasBall=false; for(var b=0;b<oppPlayers.length;b++) oppPlayers[b].hasBall=false; myPlayers[k].hasBall=true; picked=true; showMsg('You have ball - No.'+myPlayers[k].n); break; } }
+  if(!picked) for(var l=0;l<oppPlayers.length;l++){ if(oppPlayers[l].n===1) continue; if(Math.hypot(ballX-oppPlayers[l].x,ballY-oppPlayers[l].y)<16){ hasBall=true; for(var a2=0;a2<myPlayers.length;a2++) myPlayers[a2].hasBall=false; for(var b2=0;b2<oppPlayers.length;b2++) oppPlayers[b2].hasBall=false; oppPlayers[l].hasBall=true; showMsg('Opponent has ball!'); break; } }
+  if(ballX>342 && ballY>125 && ballY<195){ scoreMy++; fanJump=30; showGoal(myTeamName); updateScoreboard(); buildTeams(); }
+  if(ballX<18 && ballY>125 && ballY<195){ scoreOpp++; fanJump=30; showGoal(oppTeamName); updateScoreboard(); buildTeams(); }
+  if(ballX<15||ballX>345){ if(!(ballY>125&&ballY<195)){ bvx*=-1; ballX=Math.max(15,Math.min(345,ballX)); } }
+  if(ballY<65||ballY>260){ bvy*=-1; ballY=Math.max(65,Math.min(260,ballY)); }
+}
+if(isOnline&&conn&&conn.open){ conn.send({ball:{x:ballX,y:ballY},my:scoreMy,opp:scoreOpp}); }
+if(fanJump>0) fanJump--;
+for(var i2=0;i2<myPlayers.length;i2++){ var p=myPlayers[i2]; if(i2===controlledIdx) continue; p.run+=0.15; if(p.hasBall) continue; if(p.n===1){ var ty=ballY; ty=Math.max(120,Math.min(200,ty)); p.y+=(ty-p.y)*0.1; p.x+=(35-p.x)*0.1; continue; } var targetX,targetY; var myHas=false, oppHas=false; for(var q=0;q<myPlayers.length;q++){ if(myPlayers[q].hasBall) myHas=true; } for(var q2=0;q2<oppPlayers.length;q2++){ if(oppPlayers[q2].hasBall) oppHas=true; } if(myHas){ targetX=p.hx+(ballX-180)*0.3+30; targetY=p.hy+(ballY-160)*0.3; } else if(oppHas){ targetX=p.hx+(ballX-180)*0.3; targetY=p.hy+(ballY-160)*0.3; var dist=Math.hypot(ballX-p.x,ballY-p.y); if(dist<90){ targetX=ballX; targetY=ballY; } } else { targetX=p.hx+(ballX-180)*0.2; targetY=p.hy+(ballY-160)*0.2; } p.x+=(targetX-p.x)*0.06; p.y+=(targetY-p.y)*0.06; p.x=Math.max(20,Math.min(340,p.x)); p.y=Math.max(70,Math.min(255,p.y)); }
+var spd=window.ROBOT_SPEED||1.2;
+for(var i3=0;i3<oppPlayers.length;i3++){ var op=oppPlayers[i3]; op.run+=0.15; if(op.hasBall){ op.x-=1.6*spd; op.y+=(160-op.y)*0.02; if(op.x<90 && Math.random()<0.03){ hasBall=false; op.hasBall=false; bvx=-9; bvy=(160-op.y)/20; showMsg('Opp SHOOTS to LEFT goal!'); } else if(Math.random()<0.006){ hasBall=false; op.hasBall=false; bvx=-5; bvy=(Math.random()-0.5)*4; } continue; } if(op.n===1){ var ty2=ballY; ty2=Math.max(120,Math.min(200,ty2)); op.y+=(ty2-op.y)*0.1; op.x+=(325-op.x)*0.1; continue; } var myHas2=false; for(var q3=0;q3<myPlayers.length;q3++){ if(myPlayers[q3].hasBall) myHas2=true; } if(hasBall&&myHas2){ var d2=Math.hypot(ballX-op.x,ballY-op.y); if(d2<140){ op.x+=(ballX-op.x)*0.03*spd; op.y+=(ballY-op.y)*0.03*spd; } else { op.x+=(op.hx-op.x)*0.05; op.y+=(op.hy-op.y)*0.05; } } else if(!hasBall){ var d3=Math.hypot(ballX-op.x,ballY-op.y); if(d3<120){ op.x+=(ballX-op.x)*0.03*spd; op.y+=(ballY-op.y)*0.03*spd; } else { op.x+=(op.hx-op.x)*0.05; op.y+=(op.hy-op.y)*0.05; } } else { op.x+=(op.hx-op.x)*0.05; op.y+=(op.hy-op.y)*0.05; } op.x=Math.max(20,Math.min(340,op.x)); op.y=Math.max(70,Math.min(255,op.y)); }
+draw(); updateScoreboard(); requestAnimationFrame(loop); }
+function drawPlayer(x,y,kit,shorts,num,skin,isYou,runPhase,isGK){
+  ctx.save(); ctx.translate(x,y);
+  var swing=Math.sin(runPhase*3)*3;
+  ctx.fillStyle="rgba(0,0,0,.3)"; ctx.beginPath(); ctx.ellipse(0,12,11,3,0,0,7); ctx.fill();
+  ctx.fillStyle="#111"; ctx.beginPath(); ctx.ellipse(-4+swing,10,4,2.5,0,0,7); ctx.fill(); ctx.beginPath(); ctx.ellipse(4-swing,10,4,2.5,0,0,7); ctx.fill();
+  ctx.fillStyle=shorts; ctx.beginPath(); ctx.moveTo(-6,0); ctx.lineTo(6,0); ctx.lineTo(5,8); ctx.lineTo(-5,8); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#fff"; ctx.fillRect(-5,6,4,4); ctx.fillRect(1,6,4,4);
+  ctx.fillStyle=kit; ctx.beginPath(); ctx.moveTo(-10,-4); ctx.quadraticCurveTo(-11,4,-7,6); ctx.lineTo(7,6); ctx.quadraticCurveTo(11,4,10,-4); ctx.quadraticCurveTo(10,-9,4,-9); ctx.lineTo(-4,-9); ctx.quadraticCurveTo(-10,-9,-10,-4); ctx.fill();
+  ctx.fillStyle=skin; ctx.beginPath(); ctx.ellipse(-11,-1,2.5,6,-0.2,0,7); ctx.fill(); ctx.beginPath(); ctx.ellipse(11,-1,2.5,6,0.2,0,7); ctx.fill();
+  ctx.fillStyle=skin; ctx.fillRect(-2,-11,4,3); ctx.beginPath(); ctx.arc(0,-15,6,0,7); ctx.fill();
+  ctx.fillStyle="#000"; ctx.beginPath(); ctx.arc(0,-16,6,Math.PI,Math.PI*1.9); ctx.fill();
+  ctx.fillStyle="#fff"; ctx.font="bold 8px Arial"; ctx.textAlign="center"; ctx.fillText(""+num,0,2);
+  if(isGK){ ctx.fillStyle="#000"; ctx.font="bold 6px Arial"; ctx.fillText("GK",0,-22); }
+  if(isYou){ ctx.strokeStyle="#FFD700"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,-2,15,0,7); ctx.stroke(); }
+  ctx.restore();
+}
+function draw(){
+  ctx.clearRect(0,0,360,280);
+  ctx.fillStyle="#87CEEB"; ctx.fillRect(0,0,360,28);
+  ctx.fillStyle="#666"; ctx.fillRect(0,18,360,14);
+  for(var i=0;i<20;i++){ ctx.fillStyle="#888"; ctx.fillRect(i*18+5,4,12,20); ctx.fillStyle="#FFD700"; ctx.fillRect(i*18+8,8,3,3); }
+  ctx.fillStyle="#1a1a1a"; ctx.fillRect(0,28,360,26);
+  var cols=['#FF0000','#FFD700','#FFFFFF','#1E40AF'];
+  for(var f=0;f<100;f++){ var fx=(f%50)*7+3; var fy=32+Math.floor(f/50)*10+(fanJump>0?Math.random()*5:Math.random()*1); ctx.fillStyle=cols[f%4]; ctx.beginPath(); ctx.arc(fx,fy,3,0,7); ctx.fill(); }
+  ctx.fillStyle="#FFD700"; ctx.font="bold 9px Arial"; ctx.textAlign="center"; ctx.fillText(stadium.toUpperCase()+" 🏟️  "+(myTeamName||'MY TEAM').toUpperCase()+" FANS!",180,60);
+  for(var s=0;s<6;s++){ ctx.fillStyle=s%2===0?"#2e9e4f":"#2a9147"; ctx.fillRect(15+s*55,62,55,200); }
+  ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=1.5;
+  ctx.strokeRect(15,62,330,200);
+  ctx.beginPath(); ctx.moveTo(180,62); ctx.lineTo(180,262); ctx.stroke();
+  ctx.beginPath(); ctx.arc(180,162,32,0,7); ctx.stroke();
+  ctx.strokeRect(15,112,42,100); ctx.strokeRect(303,112,42,100);
+  ctx.strokeRect(15,132,18,60); ctx.strokeRect(327,132,18,60);
+  ctx.beginPath(); ctx.arc(57,162,3,0,7); ctx.fillStyle="#fff"; ctx.fill();
+  ctx.beginPath(); ctx.arc(303,162,3,0,7); ctx.fill();
+  ctx.fillStyle="#fff"; ctx.fillRect(8,120,7,80); ctx.fillRect(345,120,7,80);
+  ctx.fillStyle="#000"; ctx.font="bold 7px Arial"; ctx.fillText("GOAL",11,118); ctx.fillText("GOAL",348,118);
+  for(var a=0;a<oppPlayers.length;a++){ var op2=oppPlayers[a]; var isGK2=op2.n===1; drawPlayer(op2.x,op2.y,isGK2?"#FF1493":"#1E40AF",isGK2?"#000":"#FFFFFF",op2.n,op2.skin,false,op2.run,isGK2); }
+  for(var b=0;b<myPlayers.length;b++){ var mp=myPlayers[b]; var isGK3=mp.n===1; drawPlayer(mp.x,mp.y,isGK3?"#FFD700":myKit,isGK3?"#000":"#FFFFFF",mp.n,mp.skin,b===controlledIdx,mp.run,isGK3); }
+  ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(ballX,ballY,5,0,7); ctx.fill(); ctx.strokeStyle="#000"; ctx.stroke();
+}
+var joy=document.getElementById('joy'),knob=document.getElementById('knob'),dragging=false;
+function moveJoy(cx,cy){ var r=joy.getBoundingClientRect(); var dx=cx-(r.left+55),dy=cy-(r.top+55); var d=Math.hypot(dx,dy)||1; var max=35; if(d>max){ dx=dx/d*max; dy=dy/d*max; } knob.style.left=(35+dx)+'px'; knob.style.top=(35+dy)+'px'; joyX=dx/max; joyY=dy/max; }
+joy.addEventListener('touchstart',function(e){ dragging=true; },{passive:true});
+joy.addEventListener('touchmove',function(e){ if(!dragging) return; moveJoy(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
+joy.addEventListener('touchend',function(){ dragging=false; knob.style.left='35px'; knob.style.top='35px'; joyX=0; joyY=0; });
+joy.addEventListener('mousedown',function(e){ dragging=true; moveJoy(e.clientX,e.clientY); });
+window.addEventListener('mousemove',function(e){ if(dragging) moveJoy(e.clientX,e.clientY); });
+window.addEventListener('mouseup',function(){ dragging=false; knob.style.left='35px'; knob.style.top='35px'; joyX=0; joyY=0; });
+if(loadUser()){ hideAll(); document.getElementById('home').style.display='block'; updateTop(); } else { updateTop(); }
+</script>
+</body></html>
