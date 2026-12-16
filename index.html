@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>SMART UPL - FULL DREAM LEAGUE UGANDA</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a1628">
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0a1628;color:#fff}
+.top{display:flex;align-items:center;gap:5px;padding:8px;background:#1e3a5f}.ibtn{width:32px;height:32px;background:#0f172a;border:1px solid #3b82f6;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.curr{flex:1;display:flex;gap:4px}.cu{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:4px 8px;font-size:13px;font-weight:bold}
+.prof{display:flex;align-items:center;gap:4px;background:#0f172a;padding:3px 6px;border-radius:20px}.av{width:30px;height:30px;border-radius:50%;background:#f59e0b;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.sec{background:linear-gradient(180deg,#1e3a5f,#0f172a);border-radius:10px;padding:10px;margin:8px;border:1px solid #334155}
+.btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;margin:4px 0;cursor:pointer}.white{background:#fff;color:#000}.green{background:#22c55e;color:#fff}.gold{background:#f59e0b;color:#000}.blue{background:#2563eb;color:#fff}
+input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:16px}
+.cardmini{background:#1e293b;border-radius:10px;padding:10px;cursor:pointer;border:1px solid #334155}
+.pitch{background:linear-gradient(180deg,#2e9e4f,#1a7a3a);border-radius:10px;padding:8px;position:relative;min-height:340px}
+.pcard{width:52px;background:linear-gradient(180deg,#f59e0b,#b45309);border-radius:8px;padding:2px;text-align:center;border:2px solid #fff;display:inline-block;margin:2px}
+.pcard img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid #fff;display:block;margin:2px auto}
+canvas{background:#2e9e4f;display:block;margin:4px auto;border:3px solid #fff;border-radius:10px;max-width:100%}
+#controls{display:none;justify-content:space-between;align-items:center;padding:8px;background:rgba(0,0,0,.6);border-radius:12px;margin:4px}
+#joy{width:110px;height:110px;background:rgba(255,255,255,.2);border-radius:50%;border:2px solid #fff;position:relative}
+#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;background:#ffd700;border-radius:50%;border:2px solid #000}
+.cbtn{width:60px;height:60px;border-radius:50%;border:2px solid #fff;font-weight:bold;font-size:10px}
+.kit{width:46px;height:46px;border-radius:50%;border:3px solid transparent;cursor:pointer;display:inline-block;margin:4px}
+.kit.sel{border-color:#ffd700;transform:scale(1.15)}
+.upg{display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:8px;border-radius:8px;margin:4px}
+</style>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head><body>
+<div class="top"><div class="ibtn" onclick="goHome()">🏠</div><div class="ibtn" onclick="alert('Settings')">⚙️</div><div style="font-size:11px;font-weight:bold">SMART UPL<br>UGANDA</div><div class="curr"><div class="cu">💎 <span id="gemsTop">358</span></div><div class="cu">🪙 <span id="coinsTop">197</span></div></div><div class="prof"><div><div style="font-size:11px;font-weight:bold" id="topName">GUEST</div><div style="font-size:9px" id="topTeam">NO TEAM</div></div><div class="av" id="topAvatar">👤</div></div></div>
+<div style="background:linear-gradient(90deg,#b91c1c,#f59e0b);text-align:center;padding:4px;font-size:11px;font-weight:bold">🇺🇬 UGANDA DREAM PREMIER LEAGUE • CREATE YOUR TEAM • DO EVERYTHING LIKE A DREAM LEAGUE MANAGER</div>
+
+<!-- REGISTER -->
+<div id="registerScreen" style="padding:12px;display:none">
+<div class="sec" style="text-align:center"><h1 style="margin:0">🇺🇬 WELCOME TO SMART UPL</h1><p>Create your own Dream Team in Uganda!</p>
+<label>👤 YOUR NAME</label><input id="regName" placeholder="Example: Daniel Ssemwanga">
+<label>🏆 YOUR TEAM NAME</label><input id="regTeam" placeholder="Example: Kampala Lions">
+<label>👕 YOUR KIT COLOUR</label><div><div class="kit sel" style="background:#dc2626" onclick="pickKit('#dc2626',this)">🔴</div><div class="kit" style="background:#166534" onclick="pickKit('#166534',this)">🟢</div><div class="kit" style="background:#1e40af" onclick="pickKit('#1e40af',this)">🔵</div><div class="kit" style="background:#f59e0b" onclick="pickKit('#f59e0b',this)">🟡</div><div class="kit" style="background:#7e22ce" onclick="pickKit('#7e22ce',this)">🟣</div></div>
+<label>🏟️ HOME STADIUM</label><select id="regStad"><option>Namboole - Mandela National</option><option>Kitende - St Mary's</option><option>Omondi - MTN Lugogo</option><option>FUFA Technical Centre Njeru</option></select>
+<label>⚽ YOUR JERSEY NUMBER (Captain)</label><input id="regNum" type="number" value="10" min="1" max="99">
+<button class="btn gold" onclick="doRegister()">▶ CREATE MY ACCOUNT & CONTINUE</button>
+</div></div>
+
+<!-- CREATE 11 -->
+<div id="createTeamScreen" style="padding:12px;display:none">
+<div class="sec"><h2>👥 CREATE YOUR 11 PLAYERS</h2><p>Type names of friends / yourself! Or tap AUTO-FILL.</p><button class="btn white" onclick="autoFillPlayers()">✨ AUTO-FILL UGANDAN NAMES</button><div id="playerInputs"></div><button class="btn green" onclick="saveMyTeam()">✅ SAVE MY TEAM & START PLAYING</button></div>
+</div>
+
+<!-- HOME - FULL DREAM LEAGUE -->
+<div id="home" style="display:none">
+<div class="sec"><h3><span style="background:#dc2626;padding:4px 8px;border-radius:6px">PLAY NOW • CAREER</span><span>››</span></h3><div style="display:flex;justify-content:space-between"><div><div style="font-size:20px;font-weight:bold" id="homeTeamName">MY TEAM</div><div>⭐⭐⭐⭐☆ &nbsp; <span id="homeUserName">Manager</span></div><div style="font-size:12px" id="careerTxt">GAME 1 OF 15 • SEASON 1 • PTS 0</div></div><div style="font-size:36px">🛡️</div></div><button class="btn green" onclick="modeCareer()">▶ PLAY NOW - CAREER MATCH</button><button class="btn white" onclick="editMyTeam()">✏️ EDIT MY TEAM</button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px">
+<div class="sec" style="margin:0"><h3>LEAGUE TABLE ››</h3><div style="font-size:12px" id="leagueTable"></div><button class="btn white" style="padding:6px;font-size:11px" onclick="openLeague()">VIEW FULL TABLE</button></div>
+<div class="sec" style="margin:0"><h3>UGANDA CUP ››</h3><div>NEXT: 🏆 KCCA FC</div><div>⭐⭐⭐⭐⭐ • FINAL</div><button class="btn white" style="padding:8px" onclick="startMatch('KCCA FC','cup')">▶ PLAY CUP FINAL</button></div>
+<div class="sec" style="margin:0"><h3>BRONZE CUP ››</h3><div>NEXT: 🏆 BUL FC</div><div>⭐⭐⭐☆☆ • FINAL</div><button class="btn white" style="padding:8px" onclick="startMatch('BUL FC','cup')">▶ PLAY BRONZE FINAL</button></div>
+<div class="sec" style="margin:0"><h3>CHALLENGES ››</h3><div style="font-size:12px" id="challengesMini">DAILY 1/5 • WEEKLY 0/5<br>CAREER 4/4</div><button class="btn white" style="padding:8px" onclick="openChallenges()">📋 VIEW & CLAIM</button></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;padding:8px">
+<div class="cardmini" onclick="openMyTeam()"><b>MY TEAM</b><br><span id="miniTeam">My Team</span><br><small>4-4-2 • 11 + Subs</small></div>
+<div class="cardmini" onclick="openTransfers()"><b>TRANSFERS</b><br><small>Buy Ugandan Stars</small><br><span style="background:#f59e0b;color:#000;padding:2px 6px;border-radius:6px">⭐ UGANDA STARS</span></div>
+<div class="cardmini" onclick="openClub()"><b>MY CLUB</b><br><small>Stadium • Facilities<br>Upgrades</small><br><span id="clubLevel">LVL 1</span></div>
+<div class="cardmini" onclick="openTrainingMenu()"><b>TRAINING</b><br><small>FREE • FREE KICK<br>PENALTY • CORNER</small></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px 8px">
+<div class="sec" style="margin:0"><h3>STADIUM & FACILITIES ››</h3><div style="background:#166534;padding:14px;border-radius:8px;text-align:center">🏟️ <span id="stadNameMini">Namboole</span><br><small id="stadCapMini">Capacity 12,694</small></div><div style="font-size:11px" id="facMini">🏋️ TRAINING ⭐⭐⭐ • 🏥 MEDICAL ⭐⭐ • 🏪 COMMERCIAL ⭐⭐ • 👥 FANZONE ⭐⭐⭐</div><button class="btn white" style="padding:8px" onclick="openClub()">⬆️ UPGRADE FACILITIES</button></div>
+<div class="sec" style="margin:0"><h3>CUSTOMISE ››</h3><div style="font-size:12px">KIT COLOUR<br>TEAM NAME<br>LOGO EMOJI<br>MANAGER NAME</div><button class="btn white" style="padding:8px" onclick="openCustomise()">🎨 CUSTOMISE MY TEAM</button></div>
+</div>
+<div class="sec"><h3>EXHIBITION - FRIENDLY ››</h3><p>Play friendly vs any Uganda team - No pressure, just practice!</p><button class="btn white" onclick="openUgandaTeams()">⚽ PLAY FRIENDLY vs ANY TEAM (16)</button></div>
+<div class="sec"><h3><span>🌍 DREAM LEAGUE LIVE - ONLINE</span><span>››</span></h3><p>Play vs Robot or Friend - Choose ONE:</p><button class="btn" style="background:#f59e0b;color:#000" onclick="chooseRobot()">🤖 PLAY vs ROBOT</button><button class="btn green" onclick="chooseFriend()">👬 PLAY vs FRIEND - Room Code</button><div id="onlineBox" style="background:#0f172a;padding:10px;border-radius:8px;display:none;margin-top:8px"></div></div>
+<div class="sec"><h3><span>💰 PROMO PACK - 14% OFF</span><span>››</span></h3><div style="text-align:center">💎 65 &nbsp; 🪙 2,500 &nbsp; <span style="background:#ffd700;color:#000;padding:2px 6px;border-radius:6px">14% OFF</span><br>Pay 5000 UGX to 0794685901</div><button class="btn green" onclick="buyPromo()">I HAVE PAID - CLAIM PACK</button></div>
+</div>
+
+<!-- TEAM -->
+<div id="teamScreen" style="display:none;padding:8px">
+<button class="btn white" onclick="goHome()">⬅ BACK</button>
+<div style="display:flex;gap:6px"><button class="btn white" style="padding:8px">4-4-2</button><button class="btn white" style="padding:8px">RESERVES</button><button class="btn white" style="padding:8px">COACHES</button></div>
+<div style="display:grid;grid-template-columns:3fr 1fr;gap:8px"><div class="pitch" id="formationPitch"></div><div style="background:#1e3a5f;border-radius:10px;padding:8px"><b>SUBS</b><div id="subsList"></div></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="btn white" onclick="editMyTeam()">✏️ EDIT TEAM</button><button class="btn green" onclick="startMatch('KCCA FC','exhibition')">▶ PLAY</button></div>
+<div style="background:#0f172a;padding:8px;border-radius:8px;text-align:center"><b id="vsText">MY TEAM vs KCCA FC</b> • <span id="stadTxt2">Namboole</span></div>
+</div>
+
+<!-- UGANDA TEAMS -->
+<div id="ugandaTeamsScreen" style="display:none;padding:8px">
+<button class="btn white" onclick="goHome()">⬅ BACK</button><h2>🇺🇬 UGANDA DREAM PREMIER LEAGUE - 16 TEAMS</h2><p>Tap team to play vs them:</p><div id="ugandaTeamsList"></div></div>
+
+<!-- TRAINING -->
+<div id="trainingScreen" style="display:none;padding:8px">
+<button class="btn white" onclick="goHome()">⬅ BACK</button>
+<div style="background:linear-gradient(90deg,#2563eb,#38bdf8);padding:10px;border-radius:10px"><b>TRAINING - Improve Your Players + Earn XP</b><div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:8px"><div style="background:#1e293b;padding:8px;border-radius:8px;text-align:center;border:2px solid #22c55e" onclick="doTraining('FREE TRAINING')">FREE TRAINING<br>✅<br>🎯 +XP</div><div style="background:#1e293b;padding:8px;border-radius:8px;text-align:center" onclick="doTraining('FREE KICK')">FREE KICK<br>⚽ +XP</div><div style="background:#1e293b;padding:8px;border-radius:8px;text-align:center" onclick="doTraining('CORNER')">CORNER<br>🚩 +XP</div><div style="background:#1e293b;padding:8px;border-radius:8px;text-align:center" onclick="doTraining('PENALTY')">PENALTY<br>🥅 +XP</div></div><p style="font-size:12px" id="xpTxt">Your Team XP: 0 • Training improves shooting & passing</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="btn" style="background:#1e3a5f;color:#fff" onclick="startMatch('TUTORIAL','training')">🎯 TUTORIAL</button><button class="btn" style="background:#38bdf8;color:#fff" onclick="startMatch('KCCA FC','offline')">⚽ RESUME MATCH</button></div>
+</div>
+
+<!-- GENERIC PAGE FOR CLUB / TRANSFERS / CUSTOMISE / CHALLENGES / LEAGUE -->
+<div id="genericScreen" style="display:none;padding:8px">
+<button class="btn white" onclick="goHome()">⬅ BACK TO HOME</button><div id="genericContent"></div></div>
+
+<!-- GAME -->
+<div id="gameArea" style="display:none;padding:8px">
+<button class="btn white" onclick="goHome()">⬅ BACK TO HOME</button>
+<div id="modeContent"></div>
+<div id="scoreBar" style="display:none;background:#000;padding:8px;border-radius:8px"><span id="scoreTxt"></span><br><span id="cardsTxt" style="font-size:12px;color:#ffd700">🟨 0 - 0 🟨 | 🟥 0 - 0 🟥 | Fouls: 0</span></div>
+<div style="background:#1a1a1a;padding:4px;border-radius:8px;text-align:center;font-size:11px">🏟️ <span id="stadTop">Namboole</span> • FANS: <span id="fansTop">MY TEAM!</span> • KAMPALA</div>
+<canvas id="game" width="360" height="580" style="display:none"></canvas>
+<div id="controls"><div id="joy"><div id="knob"></div></div><div style="text-align:center"><div style="background:#fff;color:#000;width:90px;height:40px;border-radius:6px;margin:2px;font-size:10px;padding:4px">MINI MAP<br>🟢 ● 🔴</div><div style="font-size:11px">DISTANCE<br>TO GOAL</div></div><div style="display:flex;flex-direction:column;gap:4px;align-items:center"><button class="cbtn" style="background:#38bdf8;color:#fff" onclick="loftedKick()">LOFTED<br>C</button><button class="cbtn" style="background:#22c55e;color:#fff" onclick="passBall()">LOW KICK<br>B</button></div><button class="cbtn" style="background:#e11d2e;color:#fff;width:70px;height:70px" onclick="shoot()">HARD KICK<br>A</button></div>
+<div style="display:flex;gap:4px"><button class="btn white" style="padding:8px" onclick="tackle()">TACKLE</button><button class="btn white" style="padding:8px" onclick="alert('Player Switched')">SWITCH</button></div>
+<div id="msg" style="background:#ffd700;color:#000;padding:8px;border-radius:8px;margin:6px;display:none;font-weight:bold"></div>
+<div id="goalPop" style="display:none;background:#22c55e;color:#fff;padding:20px;border-radius:12px;font-size:28px;font-weight:bold;margin:8px">⚽ GOOOAL!!! ⚽<br><span id="goalWho" style="font-size:16px"></span></div>
+</div>
+
+<script>
+let myUser=null, myTeamName="", myKit="#dc2626", stadium="Namboole", myPlayersData=[], coins=197, gems=358, xp=0, careerGame=1, careerPts=0, clubLevel=1, facilities={training:3,medical:2,commercial:2,fanzone:3}, logoEmoji="🦁";
+let peer=null, conn=null, isOnline=false;
+const UGANDA_TEAMS=["Vipers SC","KCCA FC","SC Villa","BUL FC","Kitara FC","NEC FC","URA FC","Express FC","Maroons FC","Mbarara City","Police FC","Lugazi FC","UPDF FC","Bright Stars","Entebbe UPPC","Calvary FC"];
+const UG_NAMES=["Kato","Musa","Ssemwanga","Nsubuga","Okello","Mugerwa","Kizito","Ssali","Lubega","Muwanga","Ssenyonga","Tumusiime","Aine","Kakooza","Nakato","Atim","Otim","Adongo","Mbabazi","Kawuma"];
+function pickKit(c,el){ myKit=c; document.querySelectorAll('.kit').forEach(k=>k.classList.remove('sel')); el.classList.add('sel'); }
+function saveUser(){ localStorage.setItem('smart_upl_user', JSON.stringify({name:myUser,team:myTeamName,kit:myKit,stad:stadium,players:myPlayersData,coins,gems,xp,careerGame,careerPts,clubLevel,facilities,logo:logoEmoji})); }
+function loadUser(){ try{ let s=localStorage.getItem('smart_upl_user'); if(s){ let u=JSON.parse(s); myUser=u.name; myTeamName=u.team; myKit=u.kit||"#dc2626"; stadium=u.stad||"Namboole"; myPlayersData=u.players||[]; coins=u.coins??197; gems=u.gems??358; xp=u.xp||0; careerGame=u.careerGame||1; careerPts=u.careerPts||0; clubLevel=u.clubLevel||1; facilities=u.facilities||{training:3,medical:2,commercial:2,fanzone:3}; logoEmoji=u.logo||"🦁"; return true; } }catch(e){} return false; }
+function updateTop(){
+  document.getElementById('topName').innerText=myUser?myUser.toUpperCase():'GUEST';
+  document.getElementById('topTeam').innerText=myTeamName?myTeamName.toUpperCase():'NO TEAM';
+  document.getElementById('topAvatar').innerText=logoEmoji;
+  document.getElementById('gemsTop').innerText=gems; document.getElementById('coinsTop').innerText=coins;
+  document.getElementById('homeTeamName').innerText=myTeamName||'MY TEAM';
+  document.getElementById('homeUserName').innerText=myUser||'Manager';
+  document.getElementById('miniTeam').innerText=myTeamName||'My Team';
+  document.getElementById('fansTop').innerText=myTeamName?myTeamName.toUpperCase()+'!':'MY TEAM!';
+  document.getElementById('careerTxt').innerText=`GAME ${careerGame} OF 15 • SEASON 1 • PTS ${careerPts}`;
+  document.getElementById('clubLevel').innerText='LVL '+clubLevel;
+  document.getElementById('stadNameMini').innerText=stadium; document.getElementById('stadCapMini').innerText='Capacity '+(12000+clubLevel*2000);
+  document.getElementById('facMini').innerHTML=`🏋️ TRAINING ${'⭐'.repeat(facilities.training)} • 🏥 MEDICAL ${'⭐'.repeat(facilities.medical)}<br>🏪 COMMERCIAL ${'⭐'.repeat(facilities.commercial)} • 👥 FANZONE ${'⭐'.repeat(facilities.fanzone)}`;
+  document.getElementById('xpTxt').innerText=`Your Team XP: ${xp} • Training improves shooting & passing`;
+  let table=[myTeamName+' (YOU) - PTS '+careerPts, ...UGANDA_TEAMS.slice(0,4).map((t,i)=>`${t} - PTS ${28-i*2}`)].map((r,i)=>`${i+1}. ${r}`).join('<br>');
+  document.getElementById('leagueTable').innerHTML=table;
+  document.getElementById('vsText').innerText=`${myTeamName} vs KCCA FC`;
+}
+function doRegister(){
+  let n=document.getElementById('regName').value.trim(); let t=document.getElementById('regTeam').value.trim();
+  if(!n) return alert('Please type YOUR NAME'); if(!t) return alert('Please type YOUR TEAM NAME');
+  myUser=n; myTeamName=t; stadium=document.getElementById('regStad').value.split(' - ')[0];
+  saveUser(); document.getElementById('registerScreen').style.display='none'; document.getElementById('createTeamScreen').style.display='block'; buildPlayerInputs(document.getElementById('regNum').value||10);
+}
+function buildPlayerInputs(myNum){ let posList=[{n:1,p:'GK'},{n:2,p:'DF'},{n:3,p:'DF'},{n:4,p:'DF'},{n:5,p:'DF'},{n:6,p:'MF'},{n:7,p:'MF'},{n:8,p:'MF'},{n:11,p:'MF'},{n:9,p:'FW'},{n:10,p:'FW'}]; document.getElementById('playerInputs').innerHTML=posList.map((pl,i)=>`<label>No.${pl.n} - ${pl.p} ${pl.n==myNum?' (YOU - Captain ⭐)':''}</label><input id="p_${pl.n}" placeholder="Player No.${pl.n} - Example: ${UG_NAMES[i]}" value="${pl.n==myNum?myUser:''}">`).join(''); }
+function autoFillPlayers(){ let posList=[1,2,3,4,5,6,7,8,11,9,10]; posList.forEach((n,i)=>{ let el=document.getElementById('p_'+n); if(el && !el.value) el.value=UG_NAMES[(i+Math.floor(Math.random()*5))%UG_NAMES.length]; }); }
+function saveMyTeam(){
+  let posList=[{n:1,p:'GK'},{n:2,p:'DF'},{n:3,p:'DF'},{n:4,p:'DF'},{n:5,p:'DF'},{n:6,p:'MF'},{n:7,p:'MF'},{n:8,p:'MF'},{n:11,p:'MF'},{n:9,p:'FW'},{n:10,p:'FW'}];
+  myPlayersData=posList.map(pl=>({n:pl.n,pos:pl.p,name:(document.getElementById('p_'+pl.n)?.value.trim()||('Player '+pl.n)),rating:pl.n===1?82:pl.n===10?86:pl.n===9?84:78}));
+  saveUser(); document.getElementById('createTeamScreen').style.display='none'; document.getElementById('home').style.display='block'; updateTop(); showMsg('🎉 Team '+myTeamName+' saved! Welcome to Uganda Dream Premier League!');
+}
+function editMyTeam(){ document.getElementById('home').style.display='none'; document.getElementById('createTeamScreen').style.display='block'; let myNum=myPlayersData.find(p=>p.name===myUser)?.n||10; buildPlayerInputs(myNum); myPlayersData.forEach(p=>{ let el=document.getElementById('p_'+p.n); if(el) el.value=p.name; }); }
+function showMsg(t){let m=document.getElementById('msg'); if(!m) return; m.style.display='block'; m.innerText=t; setTimeout(()=>m.style.display='none',3000);}
+function showGoal(who){let g=document.getElementById('goalPop');document.getElementById('goalWho').innerText=who+" scores at "+stadium+"! Fans go wild! 🎉";g.style.display='block';setTimeout(()=>g.style.display='none',2500);}
+function goHome(){['home','teamScreen','ugandaTeamsScreen','trainingScreen','gameArea','genericScreen','registerScreen','createTeamScreen'].forEach(id=>{ let e=document.getElementById(id); if(e) e.style.display='none'; }); document.getElementById('home').style.display='block'; canvas.style.display='none'; document.getElementById('controls').style.display='none'; document.getElementById('scoreBar').style.display='none'; playing=false; isOnline=false; updateTop();}
+function showGame(){['home','teamScreen','trainingScreen','ugandaTeamsScreen','genericScreen'].forEach(id=>{ document.getElementById(id).style.display='none'; }); document.getElementById('gameArea').style.display='block'; document.getElementById('modeContent').style.display='block';}
+function openGeneric(html){ document.getElementById('home').style.display='none'; document.getElementById('genericScreen').style.display='block'; document.getElementById('genericContent').innerHTML=html; }
+function openTrainingMenu(){document.getElementById('home').style.display='none';document.getElementById('trainingScreen').style.display='block';}
+function doTraining(type){ xp+=20; coins+=50; saveUser(); updateTop(); showMsg(`✅ ${type} Done! +20 XP, +50 Coins! Team XP now ${xp}`); alert(`${type} Complete!\nYour players improved!\n+20 XP • +50 Coins`); }
+// CAREER
+function modeCareer(){ showGame(); document.getElementById('modeContent').innerHTML=`<h3>🏆 CAREER - ${myTeamName} - GAME ${careerGame} OF 15 - SEASON 1</h3><p>Win to get 3 PTS! Current PTS: ${careerPts}</p><button class="btn green" onclick="startMatch('${UGANDA_TEAMS[(careerGame-1)%UGANDA_TEAMS.length]}','career')">▶ PLAY CAREER MATCH vs ${UGANDA_TEAMS[(careerGame-1)%UGANDA_TEAMS.length]}</button>`; }
+// LEAGUE
+function openLeague(){ openGeneric(`<h2>🏆 UGANDA DREAM PREMIER LEAGUE - FULL TABLE</h2><p>Your Team: ${myTeamName} - PTS ${careerPts} - GAME ${careerGame}/15</p>${[myTeamName+' (YOU) - '+careerPts+' PTS', ...UGANDA_TEAMS.map((t,i)=>`${t} - ${30-i} PTS`)].map((r,i)=>`<div style="background:#1e293b;padding:8px;border-radius:8px;margin:4px">${i+1}. ${r}</div>`).join('')}<button class="btn green" onclick="modeCareer()">▶ PLAY NEXT CAREER MATCH</button>`); }
+// CHALLENGES
+function openChallenges(){ openGeneric(`<h2>📋 CHALLENGES for ${myTeamName}</h2><div class="upg"><span>DAILY: Score 2 Goals - Reward 🪙 100</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="claimReward(100,0,'Daily')">CLAIM</button></div><div class="upg"><span>WEEKLY: Win 3 Matches - Reward 💎 20</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="claimReward(0,20,'Weekly')">CLAIM</button></div><div class="upg"><span>CAREER: Win League - Reward 💎 50</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="claimReward(0,50,'Career')">CLAIM</button></div><div class="upg"><span>DLL: Play 5 Online Matches - Reward 🪙 500</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="claimReward(500,0,'DLL')">CLAIM</button></div>`); }
+function claimReward(c,g,label){ coins+=c; gems+=g; saveUser(); updateTop(); alert(`✅ ${label} Claimed! +${c} Coins +${g} Gems`); }
+// TRANSFERS
+function openTransfers(){
+  let players=[{n:"Striker from Vipers",r:84,price:3000},{n:"Midfielder from KCCA",r:82,price:2500},{n:"Defender from Villa",r:80,price:2000},{n:"Goalkeeper from BUL",r:81,price:2200},{n:"Winger from Kitara",r:79,price:1800}];
+  openGeneric(`<h2>🔄 TRANSFERS - Buy Ugandan Stars for ${myTeamName}</h2><p>Your Coins: 🪙 ${coins} • Your Gems: 💎 ${gems}</p><p>Buying a player improves your Team Rating!</p>${players.map((p,i)=>`<div class="upg"><span>⭐ ${p.n} - Rating ${p.r} - Price 🪙 ${p.price}</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="buyPlayer(${p.price},${p.r},'${p.n}')">BUY</button></div>`).join('')}`);
+}
+function buyPlayer(price,rating,name){ if(coins<price) return alert('Not enough coins! Play matches or buy Promo Pack to earn coins.'); coins-=price; // Improve a random player
+  if(myPlayersData.length){ let idx=Math.floor(Math.random()*myPlayersData.length); myPlayersData[idx].rating=Math.min(99,myPlayersData[idx].rating+2); } saveUser(); updateTop(); alert(`✅ You bought ${name}! Rating ${rating} joins ${myTeamName}!\nYour team improved! Coins left: ${coins}`); }
+// MY CLUB + FACILITIES
+function openClub(){
+  openGeneric(`<h2>🏟️ MY CLUB - ${myTeamName}</h2><p>Manager: ${myUser} • Stadium: ${stadium} • Level: ${clubLevel} • Capacity: ${12000+clubLevel*2000}</p>
+  <div class="upg"><span>🏋️ TRAINING - Level ${facilities.training} ⭐ - Improves XP</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="upgradeFac('training')">UPGRADE 🪙 500</button></div>
+  <div class="upg"><span>🏥 MEDICAL - Level ${facilities.medical} ⭐ - Less injuries</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="upgradeFac('medical')">UPGRADE 🪙 500</button></div>
+  <div class="upg"><span>🏪 COMMERCIAL - Level ${facilities.commercial} ⭐ - More coins per win</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="upgradeFac('commercial')">UPGRADE 🪙 500</button></div>
+  <div class="upg"><span>👥 FANZONE - Level ${facilities.fanzone} ⭐ - More fans</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="upgradeFac('fanzone')">UPGRADE 🪙 500</button></div>
+  <div class="upg"><span>🏟️ STADIUM - Level ${clubLevel} - Capacity ${12000+clubLevel*2000}</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="upgradeStadium()">UPGRADE 🪙 1000</button></div>
+  <button class="btn white" onclick="openCustomise()">🎨 CUSTOMISE TEAM</button>`);
+}
+function upgradeFac(k){ if(coins<500) return alert('Not enough coins! Need 500'); coins-=500; facilities[k]=Math.min(5,facilities[k]+1); saveUser(); updateTop(); openClub(); alert(`✅ ${k} upgraded to Level ${facilities[k]}!`); }
+function upgradeStadium(){ if(coins<1000) return alert('Need 1000 coins'); coins-=1000; clubLevel++; saveUser(); updateTop(); openClub(); alert(`✅ Stadium upgraded to Level ${clubLevel}! Capacity now ${12000+clubLevel*2000}`); }
+// CUSTOMISE
+function openCustomise(){
+  openGeneric(`<h2>🎨 CUSTOMISE - ${myTeamName}</h2><p>Change your team look:</p><label>Team Name</label><input id="newTeamName" value="${myTeamName}"><label>Manager Name</label><input id="newManager" value="${myUser}"><label>Kit Colour</label><div><div class="kit ${myKit==='#dc2626'?'sel':''}" style="background:#dc2626" onclick="myKit='#dc2626';saveUser();updateTop();openCustomise()">🔴</div><div class="kit ${myKit==='#166534'?'sel':''}" style="background:#166534" onclick="myKit='#166534';saveUser();updateTop();openCustomise()">🟢</div><div class="kit ${myKit==='#1e40af'?'sel':''}" style="background:#1e40af" onclick="myKit='#1e40af';saveUser();updateTop();openCustomise()">🔵</div><div class="kit ${myKit==='#f59e0b'?'sel':''}" style="background:#f59e0b" onclick="myKit='#f59e0b';saveUser();updateTop();openCustomise()">🟡</div></div><label>Logo Emoji</label><div style="font-size:28px"><span style="cursor:pointer" onclick="logoEmoji='🦁';saveUser();updateTop();openCustomise()">🦁</span> <span style="cursor:pointer" onclick="logoEmoji='🐘';saveUser();updateTop();openCustomise()">🐘</span> <span style="cursor:pointer" onclick="logoEmoji='🐊';saveUser();updateTop();openCustomise()">🐊</span> <span style="cursor:pointer" onclick="logoEmoji='🦅';saveUser();updateTop();openCustomise()">🦅</span> <span style="cursor:pointer" onclick="logoEmoji='🐆';saveUser();updateTop();openCustomise()">🐆</span></div><button class="btn green" onclick="saveCustomise()">✅ SAVE CUSTOMISE</button>`);
+}
+function saveCustomise(){ let nt=document.getElementById('newTeamName').value.trim(); let nm=document.getElementById('newManager').value.trim(); if(nt) myTeamName=nt; if(nm) myUser=nm; saveUser(); updateTop(); goHome(); alert('✅ Customise saved!'); }
+function openUgandaTeams(){document.getElementById('home').style.display='none';document.getElementById('ugandaTeamsScreen').style.display='block';document.getElementById('ugandaTeamsList').innerHTML=UGANDA_TEAMS.map(t=>`<button class="btn white" onclick="startMatch('${t}','exhibition')">🇺🇬 ${t} - PLAY FRIENDLY vs THEM</button>`).join('');}
+function buyPromo(){ coins+=2500; gems+=65; saveUser(); updateTop(); alert('✅ Promo Pack Claimed! +2500 Coins +65 Gems!\n(In real app, pay 5000 UGX to 0794685901 first)'); }
+function openMyTeam(){
+  document.getElementById('home').style.display='none';document.getElementById('teamScreen').style.display='block';document.getElementById('gameArea').style.display='none';
+  let formation=[{n:1,top:88,left:45},{n:2,top:68,left:15},{n:3,top:68,left:38},{n:4,top:68,left:62},{n:5,top:68,left:85},{n:6,top:42,left:15},{n:7,top:42,left:38},{n:8,top:42,left:62},{n:11,top:42,left:85},{n:9,top:14,left:35},{n:10,top:14,left:65}];
+  let html=formation.map(f=>{ let p=myPlayersData.find(x=>x.n===f.n)||{n:f.n,pos:'',name:'Player '+f.n,rating:70}; return `<div class="pcard" style="position:absolute;top:${f.top}%;left:${f.left}%;transform:translateX(-50%);background:linear-gradient(180deg,${myKit},#000)"><span style="background:#fff;color:#000;border-radius:50%;width:16px;height:16px;display:inline-block;line-height:16px;font-size:11px;font-weight:bold">${p.rating}</span><img src="faces/my_${p.n}.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,[STRIPPED]'"><b style="font-size:8px">${p.name.split(' ')[0]}</b><br><span style="font-size:8px;background:#000;padding:1px 4px;border-radius:6px">No.${p.n} ${p.pos}</span></div>`; }).join('');
+  html+=`<div style="position:absolute;bottom:4px;left:8px;background:rgba(0,0,0,.7);padding:4px 8px;border-radius:8px;font-size:12px">${logoEmoji} ${myTeamName} • ${myUser}</div>`;
+  document.getElementById('formationPitch').innerHTML=html;
+  document.getElementById('subsList').innerHTML=[12,13,14,15].map(n=>`<div class="pcard" style="width:100%;background:${myKit}"><b style="font-size:9px">Sub No.${n}</b></div>`).join('');
+}
+function chooseRobot(){document.getElementById('onlineBox').style.display='block';document.getElementById('onlineBox').innerHTML=`<h3>🤖 ONLINE vs ROBOT</h3><button class="btn white" onclick="startOnlineRobot('easy')">🟢 EASY</button><button class="btn white" onclick="startOnlineRobot('medium')">🟡 MEDIUM</button><button class="btn white" onclick="startOnlineRobot('hard')">🔴 HARD</button>`;}
+function startOnlineRobot(level){window.ROBOT_SPEED=level==='easy'?0.8:level==='medium'?1.2:1.8;showGame();startMatch('ROBOT - '+level.toUpperCase(),'online-robot');}
+function chooseFriend(){document.getElementById('onlineBox').style.display='block';document.getElementById('onlineBox').innerHTML=`<h3>👬 ONLINE vs FRIEND</h3><button class="btn" style="background:#1e40af;color:#fff" onclick="createRoom()">📤 I CREATE ROOM</button><button class="btn" style="background:#166534;color:#fff" onclick="joinRoom()">📥 I JOIN ROOM</button>`;}
+function createRoom(){let code="UPL-"+Math.floor(1000+Math.random()*9000);document.getElementById('onlineBox').innerHTML=`<h3>📤 YOUR ROOM CODE</h3><h1 style="color:#ffd700;letter-spacing:3px">${code}</h1><button class="btn green" onclick="createPeer('${code}')">▶ START WAITING</button><p id="onlineStatus">Waiting...</p>`;}
+function joinRoom(){document.getElementById('onlineBox').innerHTML=`<h3>📥 JOIN FRIEND'S ROOM</h3><input id="joinCode" placeholder="Type Code: UPL-1234"><button class="btn green" onclick="joinPeer()">▶ JOIN GAME</button><p id="onlineStatus"></p>`;}
+function createPeer(code){peer=new Peer("smart-upl-"+code);peer.on('open',()=>{document.getElementById('onlineStatus').innerText="✅ Room Open! Waiting "+code;});peer.on('connection',c=>{conn=c;isOnline=true;setTimeout(()=>{showGame();startMatch('FRIEND','online');},1000);setupConn();});}
+function joinPeer(){let code=document.getElementById('joinCode').value.trim();if(!code) return alert('Type code first');peer=new Peer();peer.on('open',()=>{conn=peer.connect("smart-upl-"+code);setupConn();});}
+function setupConn(){conn.on('open',()=>{isOnline=true;setTimeout(()=>{showGame();startMatch('FRIEND','online');},800);});conn.on('data',d=>{if(d.ball){ballX=d.ball.x;ballY=d.ball.y;}});}
+// GAME
+let playing=false,scoreMy=0,scoreOpp=0,timeLeft=180,joyX=0,joyY=0,ballX=180,ballY=290,bvx=0,bvy=0,hasBall=true,controlledIdx=10,fouls=0,yellowMy=0,yellowOpp=0,redMy=0,redOpp=0,fanJump=0, currentMode="offline";
+let canvas=document.getElementById('game'),ctx=canvas.getContext('2d');let myPlayers=[],oppPlayers=[];
+const MY_FORM=[{x:180,y:520,n:1},{x:60,y:450,n:2},{x:130,y:465,n:3},{x:230,y:465,n:4},{x:300,y:450,n:5},{x:60,y:380,n:6},{x:130,y:365,n:7},{x:230,y:365,n:8},{x:300,y:380,n:11},{x:130,y:300,n:9},{x:230,y:300,n:10}];
+const OPP_FORM=[{x:180,y:60,n:1},{x:60,y:130,n:2},{x:130,y:115,n:3},{x:230,y:115,n:4},{x:300,y:130,n:5},{x:60,y:200,n:6},{x:130,y:215,n:7},{x:230,y:215,n:8},{x:300,y:200,n:11},{x:130,y:280,n:9},{x:230,y:280,n:10}];
+function buildTeams(){myPlayers=MY_FORM.map((f,i)=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,skin:"#5C3A21",hasBall:false,run:0}));oppPlayers=OPP_FORM.map((f,i)=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,skin:"#6B4423",hasBall:false,run:0}));controlledIdx=10;myPlayers[10].hasBall=true;hasBall=true;ballX=myPlayers[10].x;ballY=myPlayers[10].y+14;bvx=0;bvy=0;}
+function startMatch(opp,mode){currentMode=mode;showGame();document.getElementById('modeContent').style.display='block';document.getElementById('modeContent').innerHTML=`<h3>${myTeamName} vs ${opp} - ${mode} at ${stadium} 🏟️</h3><p>Ball with No.10 • A HARD, B LOW, C LOFTED • TACKLE for cards • Foul in box = PENALTY</p><button class="btn green" onclick="kickOff()">▶ KICK OFF</button>`;}
+function kickOff(){document.getElementById('modeContent').style.display='none';canvas.style.display='block';document.getElementById('scoreBar').style.display='block';document.getElementById('controls').style.display='flex';scoreMy=0;scoreOpp=0;fouls=0;yellowMy=0;yellowOpp=0;redMy=0;redOpp=0;fanJump=0;timeLeft=180;playing=true;buildTeams();showMsg(`⚽ KICK OFF at ${stadium}! Fans: ${myTeamName}!`);requestAnimationFrame(loop);}
+setInterval(()=>{if(!playing) return;timeLeft--;if(timeLeft<=0){playing=false;let win=scoreMy>scoreOpp; if(currentMode==='career'){ if(win){ careerPts+=3; coins+=200; } else if(scoreMy===scoreOpp){ careerPts+=1; coins+=50; } careerGame=Math.min(15,careerGame+1); saveUser(); } else if(win){ coins+=100; xp+=10; saveUser(); } alert(`FULL TIME at ${stadium}: ${myTeamName} ${scoreMy} - ${scoreOpp} Opp | 🟨 ${yellowMy}-${yellowOpp} | 🟥 ${redMy}-${redOpp} | Coins: ${coins}`);goHome();}},1000);
+function autoSwitch(){let holder=myPlayers.findIndex(p=>p.hasBall);if(holder!==-1){controlledIdx=holder;return;}if(!hasBall){let best=0,bestD=9999;myPlayers.forEach((p,i)=>{if(i===0) return;let d=Math.hypot(ballX-p.x,ballY-p.y);if(d<bestD){bestD=d;best=i;}});controlledIdx=best;}}
+function giveCard(toMy){fouls++;let isPenalty=(toMy?ballY>460:ballY<120);if(isPenalty){showMsg(`🚨 PENALTY! Foul in box!`);setTimeout(()=>{if(toMy){scoreOpp++;showGoal('Opponent (Penalty)');}else{scoreMy++;showGoal(myTeamName+' (Penalty)');}buildTeams();},1200);}let r=Math.random();if(r<0.35){if(toMy){yellowMy++;showMsg('🟨 YELLOW CARD for You!');}else{yellowOpp++;showMsg('🟨 YELLOW CARD for Opponent!');}}else if(r<0.45){if(toMy){redMy++;showMsg('🟥 RED CARD!');}else{redOpp++;showMsg('🟥 RED CARD for Opponent!');}}else{showMsg('⚠️ FOUL! Free Kick! Fouls: '+fouls);}document.getElementById('cardsTxt').innerText=`🟨 ${yellowMy} - ${yellowOpp} 🟨 | 🟥 ${redMy} - ${redOpp} 🟥 | Fouls: ${fouls}`;}
+function tackle(){let me=myPlayers[controlledIdx];let opp=oppPlayers.find(p=>p.hasBall);if(!opp){showMsg('No one to tackle - Run to ball!');return;}let d=Math.hypot(me.x-opp.x,me.y-opp.y);if(d<35){if(Math.random()<0.55){hasBall=true;opp.hasBall=false;me.hasBall=true;ballX=me.x;ballY=me.y+14;showMsg('✅ Great Tackle! Ball won!');}else{giveCard(true);hasBall=false;opp.hasBall=false;bvx=(Math.random()-0.5)*4;bvy=-4;}}else{showMsg('Too far to tackle! Get closer!');}}
+function loftedKick(){let me=myPlayers[controlledIdx];if(!me.hasBall){showMsg('Get ball first!');return;}hasBall=false;me.hasBall=false;bvx=(Math.random()-0.5)*2;bvy=-8;showMsg('LOFTED KICK C - Ball in air!');}
+function loop(){if(!playing) return;autoSwitch();let me=myPlayers[controlledIdx];me.x+=joyX*4;me.y+=joyY*4;me.x=Math.max(18,Math.min(342,me.x));me.y=Math.max(18,Math.min(562,me.y));if(joyX!==0||joyY!==0) me.run+=0.4;else me.run+=0.05;
+if(hasBall){let o=[...myPlayers,...oppPlayers].find(p=>p.hasBall);if(o){ballX=o.x;ballY=o.y+14;}}else{ballX+=bvx;ballY+=bvy;bvx*=0.96;bvy*=0.96;if(Math.abs(bvx)<0.2&&Math.abs(bvy)<0.2){bvx=0;bvy=0;}let picked=false;for(let p of myPlayers){if(p.n===1) continue;if(Math.hypot(ballX-p.x,ballY-p.y)<18){hasBall=true;myPlayers.forEach(q=>q.hasBall=false);oppPlayers.forEach(q=>q.hasBall=false);p.hasBall=true;picked=true;showMsg('You have ball - No.'+p.n);break;}}if(!picked) for(let p of oppPlayers){if(p.n===1) continue;if(Math.hypot(ballX-p.x,ballY-p.y)<18){hasBall=true;myPlayers.forEach(q=>q.hasBall=false);oppPlayers.forEach(q=>q.hasBall=false);p.hasBall=true;showMsg('Opponent has ball! Chase!');break;}}if(ballY<25&&ballX>120&&ballX<240){scoreMy++;fanJump=30;showGoal(myTeamName);buildTeams();}if(ballY>555&&ballX>120&&ballX<240){scoreOpp++;fanJump=30;showGoal('Opponent');buildTeams();}if(ballX<15||ballX>345){bvx*=-1;ballX=Math.max(15,Math.min(345,ballX));}if(ballY<15||ballY>565){bvy*=-1;ballY=Math.max(15,Math.min(565,ballY));}}
+if(isOnline&&conn&&conn.open){conn.send({ball:{x:ballX,y:ballY},my:scoreMy,opp:scoreOpp});}
+if(fanJump>0) fanJump--;
+myPlayers.forEach((p,i)=>{if(i===controlledIdx) return;p.run+=0.15;if(p.hasBall) return;if
