@@ -1,0 +1,31 @@
+const ALL_TEAMS_FACES = {
+  "Vipers SC":"vipers", "KCCA FC":"kcca", "SC Villa":"villa", "BUL FC":"bul",
+  "Kitara FC":"kitara", "NEC FC":"nec", "URA FC":"ura", "Express FC":"express",
+  "Maroons FC":"maroons", "Mbarara City":"mbarara", "Police FC":"police",
+  "Lugazi FC":"lugazi", "UPDF FC":"updf", "Bright Stars":"brightstars",
+  "Entebbe UPPC":"entebbe", "Calvary FC":"calvary"
+};
+function openTeam(){
+  showGame();
+  let prefix = ALL_TEAMS_FACES[myTeam] || "vipers";
+  // 11 Starters: GK 1, DF 2,3,4,5, MF 6,7,8,11, FW 9,10
+  let players = [
+    {n:1,pos:"GK",rating:82},{n:2,pos:"DF",rating:78},{n:3,pos:"DF",rating:79},{n:4,pos:"DF",rating:80},{n:5,pos:"DF",rating:78},
+    {n:6,pos:"MF",rating:77},{n:7,pos:"MF",rating:80},{n:8,pos:"MF",rating:79},{n:11,pos:"MF",rating:76},
+    {n:9,pos:"FW",rating:84},{n:10,pos:"FW",rating:86}
+  ];
+  let cards = players.map(p=>`
+    <div style="width:72px;background:linear-gradient(180deg,#f59e0b,#b45309);border-radius:10px;padding:4px;text-align:center;border:2px solid #fff;display:inline-block;margin:3px">
+      <span style="background:#fff;color:#000;border-radius:50%;width:20px;height:20px;display:inline-block;line-height:20px;font-weight:bold;font-size:12px">${p.rating}</span>
+      <img src="faces/${prefix}_${p.n}.jpg" onerror="this.src='https://randomuser.me/api/portraits/men/${p.n*3}.jpg'" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;display:block;margin:3px auto">
+      <b style="font-size:10px">No.${p.n}</b><br><span style="font-size:9px;background:#000;padding:1px 5px;border-radius:8px">${p.pos} 🇺🇬</span>
+    </div>`).join('');
+  document.getElementById('modeContent').innerHTML=`
+  <div style="background:#12331a;padding:12px;border-radius:12px;text-align:center">
+    <h2>👥 ${myTeam} - REAL PLAYERS</h2>
+    <p>11 Starters • If face is sample, photo not uploaded yet</p>
+    <div>${cards}</div>
+    <p style="font-size:11px">To add real face: Upload to GitHub → faces/${prefix}_NUMBER.jpg</p>
+    <button class="btn" style="background:#22c55e;color:#fff" onclick="startMatch('KCCA FC','offline')">▶ PLAY WITH THIS TEAM</button>
+  </div>`;
+}
