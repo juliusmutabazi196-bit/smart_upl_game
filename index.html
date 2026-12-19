@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>SMART UPL V27 - CLEAN</title>
+<title>SMART UPL V29 - REAL SEASON</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0a1628">
 <style>
@@ -29,63 +29,43 @@
   .cbtn { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #fff; font-weight: bold; font-size: 10px; cursor: pointer; }
   .scoreboard { display: flex; justify-content: space-between; align-items: center; background: #000; padding: 8px 10px; border-radius: 8px; font-weight: bold; }
   .pcard { width: 52px; background: #f59e0b; border-radius: 8px; padding: 2px; text-align: center; border: 2px solid #fff; display: inline-block; margin: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; } th,td { padding: 5px 3px; text-align: center; border-bottom: 1px solid #334155; } th { background: #0f172a; } .meRow { background: #14532d; font-weight: bold; }
 </style>
 </head>
 <body>
-
-<!-- ============ TOP BAR ============ -->
 <div class="top">
   <div class="ibtn" onclick="goHome()">🏠</div>
   <div class="ibtn" id="musicBtn" onclick="toggleMusic()">🎵</div>
   <div class="ibtn" onclick="changeSong()">🎶</div>
   <div style="font-size:11px;font-weight:bold">SMART UPL<br>UGANDA</div>
-  <div style="display:flex;gap:4px;flex:1">
-    <div class="cu">💎 <span id="gemsTop">358</span></div>
-    <div class="cu">🪙 <span id="coinsTop">197</span></div>
-  </div>
+  <div style="display:flex;gap:4px;flex:1"><div class="cu">💎 <span id="gemsTop">358</span></div><div class="cu">🪙 <span id="coinsTop">197</span></div></div>
   <div style="text-align:right"><div id="topName" style="font-size:11px;font-weight:bold">GUEST</div><div id="topTeam" style="font-size:9px">NO TEAM</div></div>
 </div>
-<div style="background:linear-gradient(90deg,#b91c1c,#f59e0b);text-align:center;padding:6px;font-size:11px;font-weight:bold">🇺🇬 UGANDA DREAM PREMIER LEAGUE • 22 PLAYERS • MUSIC 🎵</div>
+<div style="background:linear-gradient(90deg,#b91c1c,#f59e0b);text-align:center;padding:6px;font-size:11px;font-weight:bold">🇺🇬 REAL UPL SEASON • 16 TEAMS • 30 GAMES • HOME & AWAY • MUSIC 🎵</div>
 
-<!-- ============ 1. REGISTER ============ -->
-<div id="registerScreen" style="padding:12px">
-  <div class="sec" style="text-align:center">
-    <h1>🇺🇬 WELCOME TO SMART UPL</h1>
-    <p>Create your own Dream Team in Uganda!</p>
-    <label>👤 YOUR NAME</label><input id="regName" placeholder="Example: Mutabazi Julius">
-    <label>🏆 YOUR TEAM NAME</label><input id="regTeam" placeholder="Example: Julius Club">
-    <label>👕 YOUR KIT COLOUR</label>
-    <div>
-      <div class="kit sel" style="background:#dc2626" onclick="pickKit('#dc2626',this)">🔴</div>
-      <div class="kit" style="background:#166534" onclick="pickKit('#166534',this)">🟢</div>
-      <div class="kit" style="background:#1e40af" onclick="pickKit('#1e40af',this)">🔵</div>
-      <div class="kit" style="background:#f59e0b" onclick="pickKit('#f59e0b',this)">🟡</div>
-    </div>
-    <label>🏟️ HOME STADIUM</label>
-    <select id="regStad"><option>Namboole</option><option>Kitende</option><option>Lugogo</option><option>Njeru</option></select>
-    <button class="btn gold" onclick="doRegister()">▶ CREATE MY ACCOUNT</button>
-    <button class="btn white" onclick="testMode()">🔧 TEST - Show Features Without Registering</button>
-  </div>
-</div>
+<div id="registerScreen" style="padding:12px"><div class="sec" style="text-align:center">
+<h1>🇺🇬 WELCOME TO SMART UPL</h1><p>Create your own Dream Team in Uganda!</p>
+<label>👤 YOUR NAME</label><input id="regName" placeholder="Example: Mutabazi Julius">
+<label>🏆 YOUR TEAM NAME</label><input id="regTeam" placeholder="Example: Julius Club">
+<label>👕 YOUR KIT COLOUR</label>
+<div><div class="kit sel" style="background:#dc2626" onclick="pickKit('#dc2626',this)">🔴</div><div class="kit" style="background:#166534" onclick="pickKit('#166534',this)">🟢</div><div class="kit" style="background:#1e40af" onclick="pickKit('#1e40af',this)">🔵</div><div class="kit" style="background:#f59e0b" onclick="pickKit('#f59e0b',this)">🟡</div></div>
+<label>🏟️ HOME STADIUM</label><select id="regStad"><option>Namboole</option><option>Kitende</option><option>Lugogo</option><option>Njeru</option></select>
+<button class="btn gold" onclick="doRegister()">▶ CREATE MY ACCOUNT</button>
+<button class="btn white" onclick="testMode()">🔧 TEST - Show Features Without Registering</button></div></div>
 
-<!-- ============ 2. CREATE TEAM ============ -->
-<div id="createTeamScreen" style="padding:12px;display:none">
-  <div class="sec"><h2>👥 CREATE YOUR 11 PLAYERS</h2>
-    <button class="btn white" onclick="autoFill()">✨ AUTO-FILL UGANDAN NAMES</button>
-    <div id="playerInputs"></div>
-    <button class="btn green" onclick="saveTeam()">✅ SAVE MY TEAM & START PLAYING</button>
-  </div>
-</div>
+<div id="createTeamScreen" style="padding:12px;display:none"><div class="sec"><h2>👥 CREATE YOUR 11 PLAYERS</h2>
+<button class="btn white" onclick="autoFill()">✨ AUTO-FILL UGANDAN NAMES</button><div id="playerInputs"></div>
+<button class="btn green" onclick="saveTeam()">✅ SAVE MY TEAM & START PLAYING</button></div></div>
 
-<!-- ============ 3. HOME ============ -->
 <div id="home" style="display:none">
-  <div class="sec">
-    <h3>🏆 PLAY NOW • CAREER</h3>
+  <div class="sec"><h3>🏆 PLAY NOW • REAL SEASON</h3>
     <div style="font-size:20px;font-weight:bold" id="homeTeamName">MY TEAM</div>
-    <div id="careerTxt">GAME 1 OF 15 • PTS 0</div>
-    <button class="btn green" onclick="playCareer()">▶ PLAY NOW - CAREER MATCH</button>
+    <div id="careerTxt">GAME 1 OF 30 • PTS 0</div>
+    <div id="seasonInfo" style="font-size:12px;margin-top:4px">Season 1 • Next: Vipers SC</div>
+    <div id="trophyTxt" style="font-size:12px;color:#ffd700">🏆 Trophies: 0</div>
+    <button class="btn green" onclick="playCareer()">▶ PLAY NOW - SEASON MATCH</button>
     <button class="btn white" onclick="editTeam()">✏️ EDIT MY TEAM</button>
-  </div>
+    <button class="btn gold" onclick="startNewSeason()">🔄 START NEW SEASON</button></div>
   <div class="grid2">
     <div class="sec" style="margin:0"><h3>LEAGUE TABLE</h3><div id="leagueTable" style="font-size:12px"></div><button class="btn white" onclick="openLeague()">VIEW TABLE</button></div>
     <div class="sec" style="margin:0"><h3>UGANDA CUP</h3><div>🏆 FINAL vs KCCA FC</div><button class="btn white" onclick="startMatch('KCCA FC','cup')">▶ PLAY CUP FINAL</button></div>
@@ -103,56 +83,21 @@
     <div class="sec" style="margin:0"><h3>🎨 CUSTOMISE + MUSIC</h3><div style="font-size:12px">YOUR GK 🟡 YELLOW<br>OPP GK 🩷 PINK<br>🎵 Tap 🎵 Top Bar</div><button class="btn white" onclick="openCustomise()">🎨 CUSTOMISE</button><button class="btn gold" onclick="toggleMusic()">🎵 PLAY / STOP MUSIC</button></div>
   </div>
   <div class="sec"><h3>EXHIBITION</h3><button class="btn white" onclick="openUgandaTeams()">⚽ PLAY FRIENDLY vs ANY TEAM (16)</button></div>
-  <div class="sec"><h3>🌍 ONLINE</h3>
-    <button class="btn gold" onclick="playRobot()">🤖 PLAY vs ROBOT</button>
-    <button class="btn green" onclick="chooseFriend()">👬 PLAY vs FRIEND - Room Code</button>
-    <div id="onlineBox" style="background:#0f172a;padding:10px;border-radius:8px;display:none;margin-top:8px"></div>
-  </div>
+  <div class="sec"><h3>🌍 ONLINE</h3><button class="btn gold" onclick="playRobot()">🤖 PLAY vs ROBOT</button><button class="btn green" onclick="chooseFriend()">👬 PLAY vs FRIEND - Room Code</button><div id="onlineBox" style="background:#0f172a;padding:10px;border-radius:8px;display:none;margin-top:8px"></div></div>
   <div class="sec"><h3>💰 PROMO PACK</h3><div style="text-align:center">💎 65 &nbsp; 🪙 2,500 &nbsp; Pay 5000 UGX to 0794685901</div><button class="btn green" onclick="buyPromo()">I HAVE PAID - CLAIM PACK</button></div>
 </div>
 
-<!-- ============ 4. OTHER SCREENS ============ -->
-<div id="teamScreen" style="display:none;padding:8px">
-  <button class="btn white" onclick="goHome()">⬅ BACK</button>
-  <div id="formationPitch" style="background:#2e9e4f;border-radius:10px;padding:8px;position:relative;min-height:340px"></div>
-  <button class="btn green" onclick="startMatch('KCCA FC','exhibition')">▶ PLAY</button>
-</div>
-<div id="ugandaScreen" style="display:none;padding:8px">
-  <button class="btn white" onclick="goHome()">⬅ BACK</button><h2>🇺🇬 16 UGANDA TEAMS</h2><div id="ugandaList"></div>
-</div>
-<div id="trainingScreen" style="display:none;padding:8px">
-  <button class="btn white" onclick="goHome()">⬅ BACK</button>
-  <div class="sec"><b>TRAINING - Earn XP + Coins</b>
-    <button class="btn blue" onclick="doTraining('FREE TRAINING')">FREE TRAINING 🎯</button>
-    <button class="btn blue" onclick="doTraining('FREE KICK')">FREE KICK ⚽</button>
-    <button class="btn blue" onclick="doTraining('CORNER')">CORNER 🚩</button>
-    <button class="btn blue" onclick="doTraining('PENALTY')">PENALTY 🥅</button>
-    <p id="xpTxt">XP: 0</p>
-  </div>
-</div>
-<div id="genericScreen" style="display:none;padding:8px">
-  <button class="btn white" onclick="goHome()">⬅ BACK TO HOME</button><div id="genericContent"></div>
-</div>
+<div id="teamScreen" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK</button><div id="formationPitch" style="background:#2e9e4f;border-radius:10px;padding:8px;position:relative;min-height:340px"></div><button class="btn green" onclick="startMatch('KCCA FC','exhibition')">▶ PLAY</button></div>
+<div id="ugandaScreen" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK</button><h2>🇺🇬 16 UGANDA TEAMS</h2><div id="ugandaList"></div></div>
+<div id="trainingScreen" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK</button><div class="sec"><b>TRAINING - Earn XP + Coins</b><button class="btn blue" onclick="doTraining('FREE TRAINING')">FREE TRAINING 🎯</button><button class="btn blue" onclick="doTraining('FREE KICK')">FREE KICK ⚽</button><button class="btn blue" onclick="doTraining('CORNER')">CORNER 🚩</button><button class="btn blue" onclick="doTraining('PENALTY')">PENALTY 🥅</button><p id="xpTxt">XP: 0</p></div></div>
+<div id="genericScreen" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK TO HOME</button><div id="genericContent"></div></div>
 
-<!-- ============ 5. GAME ============ -->
 <div id="gameArea" style="display:none;padding:8px">
-  <button class="btn white" onclick="goHome()">⬅ BACK TO HOME</button>
-  <div id="modeContent"></div>
-  <div id="scoreBar" style="display:none">
-    <div class="scoreboard"><span id="scoreHome">MY TEAM 0</span><span id="scoreTime">45:00</span><span id="scoreAway">0 OPP</span></div>
-    <div style="background:#000;padding:4px;text-align:center;font-size:11px">You attack → RIGHT • Opp attacks ← LEFT • <span id="cardsTxt">Fouls: 0</span></div>
-  </div>
+  <button class="btn white" onclick="goHome()">⬅ BACK TO HOME</button><div id="modeContent"></div>
+  <div id="scoreBar" style="display:none"><div class="scoreboard"><span id="scoreHome">MY TEAM 0</span><span id="scoreTime">45:00</span><span id="scoreAway">0 OPP</span></div><div style="background:#000;padding:4px;text-align:center;font-size:11px">You attack → RIGHT • Opp attacks ← LEFT • <span id="cardsTxt">Fouls: 0</span></div></div>
   <div style="background:#1a1a1a;padding:4px;text-align:center;font-size:11px">🏟️ <span id="stadTop">Namboole</span> • YOUR GK 🟡 • OPP GK 🩷 • 🎵 <span id="nowPlaying">Music: OFF</span></div>
   <canvas id="game" width="360" height="280" style="display:none"></canvas>
-  <div id="controls">
-    <div id="joy"><div id="knob"></div></div>
-    <div style="text-align:center"><div style="background:#fff;color:#000;padding:4px;border-radius:6px;font-size:10px">MINI MAP<br>🟢 ● 🔴</div><div id="distTxt" style="font-size:11px">25 YARDS</div></div>
-    <div style="display:flex;flex-direction:column;gap:4px">
-      <button class="cbtn" style="background:#38bdf8;color:#fff" onclick="loftedKick()">LOFTED<br>C</button>
-      <button class="cbtn" style="background:#22c55e;color:#fff" onclick="passBall()">LOW KICK<br>B</button>
-    </div>
-    <button class="cbtn" style="background:#e11d2e;color:#fff;width:70px;height:70px" onclick="shoot()">HARD KICK<br>A</button>
-  </div>
+  <div id="controls"><div id="joy"><div id="knob"></div></div><div style="text-align:center"><div style="background:#fff;color:#000;padding:4px;border-radius:6px;font-size:10px">MINI MAP<br>🟢 ● 🔴</div><div id="distTxt" style="font-size:11px">25 YARDS</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="cbtn" style="background:#38bdf8;color:#fff" onclick="loftedKick()">LOFTED<br>C</button><button class="cbtn" style="background:#22c55e;color:#fff" onclick="passBall()">LOW KICK<br>B</button></div><button class="cbtn" style="background:#e11d2e;color:#fff;width:70px;height:70px" onclick="shoot()">HARD KICK<br>A</button></div>
   <div style="display:flex;gap:4px"><button class="btn white" onclick="tackle()">TACKLE</button><button class="btn white" onclick="switchPlayer()">SWITCH</button></div>
   <div id="msg" style="background:#ffd700;color:#000;padding:8px;border-radius:8px;margin:6px;display:none;font-weight:bold"></div>
   <div id="goalPop" style="display:none;background:#22c55e;color:#fff;padding:20px;border-radius:12px;font-size:28px;font-weight:bold;margin:8px;text-align:center">⚽ GOOOAL!!! ⚽<br><span id="goalWho" style="font-size:16px"></span></div>
@@ -160,57 +105,136 @@
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-// ==================== DATA ====================
 let myUser="", myTeam="", myKit="#dc2626", stadium="Namboole";
 let myPlayersData=[], coins=197, gems=358, xp=0, careerGame=1, careerPts=0, clubLevel=1, logo="🦁";
 let facilities={training:3, medical:2, commercial:2, fanzone:3};
 let peer=null, conn=null, isOnline=false;
-const TEAMS=["Vipers SC","KCCA FC","SC Villa","BUL FC","Kitara FC","NEC FC","URA FC","Express FC","Maroons FC","Mbarara City","Police FC","Lugazi FC","UPDF FC","Bright Stars","Entebbe UPPC","Calvary FC"];
+let seasonNo=1, seasonGame=1, trophies=0, seasonFinished=false, seasonTable={}, seasonFixtures=[], seasonResults=[], seasonRounds=[];
+const TEAMS=["Vipers SC","KCCA FC","SC Villa","BUL FC","Kitara FC","NEC FC","URA FC","Express FC","Maroons FC","Mbarara City","Police FC","Lugazi FC","UPDF FC","Bright Stars","Entebbe UPPC"];
+const ALL_TEAMS_16=["Vipers SC","KCCA FC","SC Villa","BUL FC","Kitara FC","NEC FC","URA FC","Express FC","Maroons FC","Mbarara City","Police FC","Lugazi FC","UPDF FC","Bright Stars","Entebbe UPPC","Calvary FC"];
 const NAMES=["Kato","Musa","Ssemwanga","Nsubuga","Okello","Mugerwa","Kizito","Ssali","Lubega","Muwanga","Ssenyonga"];
 const POS=[{n:1,p:'GK'},{n:2,p:'DF'},{n:3,p:'DF'},{n:4,p:'DF'},{n:5,p:'DF'},{n:6,p:'MF'},{n:7,p:'MF'},{n:8,p:'MF'},{n:11,p:'MF'},{n:9,p:'FW'},{n:10,p:'FW'}];
+function save(){ try{ localStorage.setItem('upl_v29', JSON.stringify({myUser,myTeam,myKit,stadium,myPlayersData,coins,gems,xp,careerGame,careerPts,clubLevel,facilities,logo,seasonNo,seasonGame,trophies,seasonFinished,seasonTable,seasonFixtures,seasonResults,seasonRounds})); }catch(e){} }
+function load(){ try{ let s=localStorage.getItem('upl_v29')||localStorage.getItem('upl_v28'); if(!s) return false; let u=JSON.parse(s); myUser=u.myUser||""; myTeam=u.myTeam||""; myKit=u.myKit||"#dc2626"; stadium=u.stadium||"Namboole"; myPlayersData=u.myPlayersData||[]; coins=u.coins??197; gems=u.gems??358; xp=u.xp||0; careerGame=u.careerGame||1; careerPts=u.careerPts||0; clubLevel=u.clubLevel||1; facilities=u.facilities||facilities; logo=u.logo||"🦁"; seasonNo=u.seasonNo||1; seasonGame=u.seasonGame||1; trophies=u.trophies||0; seasonFinished=u.seasonFinished||false; seasonTable=u.seasonTable||null; seasonFixtures=u.seasonFixtures||[]; seasonResults=u.seasonResults||[]; seasonRounds=u.seasonRounds||[]; if(!seasonTable||seasonRounds.length!==30||!seasonFixtures.length) initSeason(false); else { let names=Object.keys(seasonTable); if(names.length!==16) initSeason(false); } return myUser!=="" && myTeam!==""; }catch(e){ return false; } }
 
-// ==================== SAVE / LOAD ====================
-function save(){ try{ localStorage.setItem('upl_v27', JSON.stringify({myUser,myTeam,myKit,stadium,myPlayersData,coins,gems,xp,careerGame,careerPts,clubLevel,facilities,logo})); }catch(e){} }
-function load(){ try{ let s=localStorage.getItem('upl_v27'); if(!s) return false; let u=JSON.parse(s); myUser=u.myUser||""; myTeam=u.myTeam||""; myKit=u.myKit||"#dc2626"; stadium=u.stadium||"Namboole"; myPlayersData=u.myPlayersData||[]; coins=u.coins||197; gems=u.gems||358; xp=u.xp||0; careerGame=u.careerGame||1; careerPts=u.careerPts||0; clubLevel=u.clubLevel||1; facilities=u.facilities||facilities; logo=u.logo||"🦁"; return myUser!=="" && myTeam!==""; }catch(e){ return false; } }
-
-// ==================== NAVIGATION ====================
+// ===== REAL SEASON - 16 TEAMS, 30 ROUNDS, HOME & AWAY, CIRCLE METHOD =====
+function initSeason(reset){
+  seasonTable={}; seasonResults=[]; seasonRounds=[]; seasonFixtures=[];
+  let league=[myTeam||'MY TEAM',...TEAMS];
+  league.forEach(t=>seasonTable[t]={P:0,W:0,D:0,L:0,GF:0,GA:0,PTS:0});
+  // First leg: 15 rounds
+  let teams=[...league];
+  let rounds1=[];
+  for(let r=0;r<15;r++){
+    let round=[];
+    for(let i=0;i<8;i++){
+      let home=teams[i], away=teams[15-i];
+      if(r%2===1) { let tmp=home; home=away; away=tmp; }
+      round.push([home,away]);
+    }
+    rounds1.push(round);
+    teams.splice(1,0,teams.pop());
+  }
+  // Second leg: reverse fixtures
+  let rounds2=rounds1.map(round=>round.map(m=>[m[1],m[0]]));
+  seasonRounds=[...rounds1,...rounds2];
+  // My fixtures in order: find my match each round
+  seasonFixtures=seasonRounds.map(round=>{
+    let m=round.find(m=>m[0]===myTeam||m[1]===myTeam);
+    if(!m) return {opp:'BYE',home:true};
+    return {opp: m[0]===myTeam ? m[1] : m[0], home: m[0]===myTeam};
+  });
+  seasonGame=1; seasonFinished=false; careerGame=1; careerPts=0;
+  if(reset) save();
+}
+function currentFixture(){ return seasonFixtures[seasonGame-1]||{opp:TEAMS[0],home:true}; }
+function currentRound(){ return seasonRounds[seasonGame-1]||[]; }
+function addResult(home,away,gh,ga){
+  [home,away].forEach(t=>{ if(!seasonTable[t]) seasonTable[t]={P:0,W:0,D:0,L:0,GF:0,GA:0,PTS:0}; });
+  let H=seasonTable[home], A=seasonTable[away];
+  H.P++; A.P++; H.GF+=gh; H.GA+=ga; A.GF+=ga; A.GA+=gh;
+  if(gh>ga){ H.W++; A.L++; H.PTS+=3; } else if(ga>gh){ A.W++; H.L++; A.PTS+=3; } else { H.D++; A.D++; H.PTS+=1; A.PTS+=1; }
+}
+function simOtherMatches(myOpp){
+  let round=currentRound();
+  round.forEach(m=>{
+    let home=m[0], away=m[1];
+    if(home===myTeam||away===myTeam) return;
+    let gh=Math.floor(Math.random()*3), ga=Math.floor(Math.random()*3);
+    if(Math.random()<0.18) gh++;
+    addResult(home,away,gh,ga);
+    seasonResults.push('MW'+seasonGame+': '+home+' '+gh+'-'+ga+' '+away);
+  });
+}
+function sortedTable(){ return Object.keys(seasonTable).map(name=>({name,...seasonTable[name],GD:seasonTable[name].GF-seasonTable[name].GA})).sort((a,b)=>b.PTS-a.PTS || b.GD-a.GD || b.GF-a.GF); }
+function seasonTableHTML(){
+  let sorted=sortedTable();
+  let rows=sorted.map((r,i)=>{
+    let cls = r.name===myTeam ? 'class="meRow"' : '';
+    let medal = i===0?'🥇 ':i===1?'🥈 ':i===2?'🥉 ':(i>=14?'🔻 ':'');
+    return '<tr '+cls+'><td>'+(i+1)+'</td><td style="text-align:left">'+medal+r.name+'</td><td>'+r.P+'</td><td>'+r.W+'</td><td>'+r.D+'</td><td>'+r.L+'</td><td>'+r.GF+'-'+r.GA+'</td><td>'+(r.GF-r.GA>0?'+':'')+(r.GF-r.GA)+'</td><td><b>'+r.PTS+'</b></td></tr>';
+  }).join('');
+  return '<table><tr><th>#</th><th style="text-align:left">TEAM</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF-GA</th><th>GD</th><th>PTS</th></tr>'+rows+'</table><p style="font-size:11px">🥇 Champion • 🥈🥉 CAF • 🔻 Relegation (15th,16th)</p>';
+}
+function startNewSeason(){
+  if(!seasonFinished && seasonGame>1 && !confirm('Start new season? Current season will be lost. Continue?')) return;
+  seasonNo++; initSeason(true); updateTop(); alert('🏆 Season '+seasonNo+' started! 30 Games! Home & Away!');
+  goHome();
+}
+function finishSeasonIfDone(){
+  if(seasonGame>30){
+    seasonFinished=true;
+    let table=sortedTable(); let pos=table.findIndex(r=>r.name===myTeam)+1;
+    let msg='';
+    if(pos===1){ trophies++; coins+=5000; gems+=200; msg='🏆🏆🏆 CHAMPION! YOU WIN REAL UPL SEASON '+seasonNo+'! +5000 Coins +200 Gems!'; }
+    else if(pos<=3){ coins+=1000; gems+=50; msg='🥉 TOP 3! You finish #'+pos+'! CAF Football! +1000 Coins!'; }
+    else if(pos>=15){ msg='🔻 RELEGATED! You finish #'+pos+' of 16. Try again next season!'; }
+    else { msg='Season Finished! You finish #'+pos+' of 16.'; }
+    save(); setTimeout(()=>alert(msg),500);
+  }
+}
 function hideAll(){ ["registerScreen","createTeamScreen","home","teamScreen","ugandaScreen","trainingScreen","genericScreen","gameArea"].forEach(id=>{ let e=document.getElementById(id); if(e) e.style.display="none"; }); }
 function goHome(){ hideAll(); document.getElementById('home').style.display='block'; playing=false; let c=document.getElementById('game'); if(c) c.style.display='none'; document.getElementById('controls').style.display='none'; document.getElementById('scoreBar').style.display='none'; updateTop(); }
 function showGame(){ hideAll(); document.getElementById('gameArea').style.display='block'; document.getElementById('modeContent').style.display='block'; }
 function openGeneric(html){ hideAll(); document.getElementById('genericScreen').style.display='block'; document.getElementById('genericContent').innerHTML=html; }
 function showMsg(t){ let m=document.getElementById('msg'); m.style.display='block'; m.innerText=t; setTimeout(()=>m.style.display='none',3000); }
-
 function updateTop(){
   document.getElementById('topName').innerText = myUser ? myUser.toUpperCase() : 'GUEST';
   document.getElementById('topTeam').innerText = myTeam ? myTeam.toUpperCase() : 'NO TEAM';
   document.getElementById('gemsTop').innerText=gems; document.getElementById('coinsTop').innerText=coins;
   document.getElementById('homeTeamName').innerText=myTeam||'MY TEAM';
   document.getElementById('miniTeam').innerText=myTeam||'My Team';
-  document.getElementById('careerTxt').innerText='GAME '+careerGame+' OF 15 • PTS '+careerPts;
+  careerPts = seasonTable[myTeam] ? seasonTable[myTeam].PTS : careerPts;
+  careerGame = seasonGame;
+  document.getElementById('careerTxt').innerText='GAME '+Math.min(seasonGame,30)+' OF 30 • PTS '+careerPts;
+  let fx = seasonFinished ? 'Season Finished!' : (currentFixture().home ? 'HOME vs '+currentFixture().opp : 'AWAY vs '+currentFixture().opp);
+  document.getElementById('seasonInfo').innerText='Season '+seasonNo+' • MW '+Math.min(seasonGame,30)+' • Next: '+fx;
+  document.getElementById('trophyTxt').innerText='🏆 Trophies: '+trophies;
   document.getElementById('clubLevel').innerText='LVL '+clubLevel;
   document.getElementById('stadName').innerText=stadium;
   document.getElementById('xpTxt').innerText='XP: '+xp;
-  document.getElementById('leagueTable').innerHTML=(myTeam||'YOU')+' - PTS '+careerPts+'<br>2. KCCA FC - 28<br>3. SC Villa - 26';
+  let top3=sortedTable().slice(0,3).map((r,i)=>(i+1)+'. '+r.name+' - '+r.PTS).join('<br>');
+  document.getElementById('leagueTable').innerHTML=top3;
 }
-
-// ==================== REGISTER ====================
 function pickKit(c,el){ myKit=c; document.querySelectorAll('.kit').forEach(k=>k.classList.remove('sel')); el.classList.add('sel'); }
-function testMode(){ myUser="Test Player"; myTeam="Test Lions"; myPlayersData=POS.map(p=>({n:p.n,pos:p.p,name:p.n===10?"Test Player":NAMES[p.n%NAMES.length],rating:p.n===1?82:p.n===10?86:78})); save(); hideAll(); document.getElementById('home').style.display='block'; updateTop(); alert('✅ TEST MODE ON!'); }
+function testMode(){ myUser="Test Player"; myTeam="Test Lions"; myPlayersData=POS.map(p=>({n:p.n,pos:p.p,name:p.n===10?"Test Player":NAMES[p.n%NAMES.length],rating:p.n===1?82:p.n===10?86:78})); initSeason(false); save(); hideAll(); document.getElementById('home').style.display='block'; updateTop(); alert('✅ TEST MODE ON! Real Season 1 started! 30 Games!'); }
 function doRegister(){
   let n=document.getElementById('regName').value.trim();
   let t=document.getElementById('regTeam').value.trim();
   if(!n){ alert('Type YOUR NAME'); return; } if(!t){ alert('Type YOUR TEAM NAME'); return; }
-  myUser=n; myTeam=t; stadium=document.getElementById('regStad').value; save();
+  myUser=n; myTeam=t; stadium=document.getElementById('regStad').value; initSeason(false); save();
   hideAll(); document.getElementById('createTeamScreen').style.display='block'; buildInputs();
 }
 function buildInputs(){ let h=''; POS.forEach((p,i)=>{ h+='<label>No.'+p.n+' - '+p.p+'</label><input id="p_'+p.n+'" placeholder="'+NAMES[i]+'" value="'+(p.n===10?myUser:'')+'">'; }); document.getElementById('playerInputs').innerHTML=h; }
 function autoFill(){ POS.forEach((p,i)=>{ let e=document.getElementById('p_'+p.n); if(e && !e.value) e.value=NAMES[i]; }); }
-function saveTeam(){ myPlayersData=POS.map(p=>{ let e=document.getElementById('p_'+p.n); let nm=e?e.value.trim():''; return {n:p.n,pos:p.p,name:nm||('Player '+p.n),rating:p.n===1?82:p.n===10?86:p.n===9?84:78}; }); save(); hideAll(); document.getElementById('home').style.display='block'; updateTop(); alert('🎉 Team '+myTeam+' saved!'); }
+function saveTeam(){ myPlayersData=POS.map(p=>{ let e=document.getElementById('p_'+p.n); let nm=e?e.value.trim():''; return {n:p.n,pos:p.p,name:nm||('Player '+p.n),rating:p.n===1?82:p.n===10?86:p.n===9?84:78}; }); save(); hideAll(); document.getElementById('home').style.display='block'; updateTop(); alert('🎉 Team '+myTeam+' saved! Real Season 1 ready!'); }
 function editTeam(){ hideAll(); document.getElementById('createTeamScreen').style.display='block'; buildInputs(); myPlayersData.forEach(p=>{ let e=document.getElementById('p_'+p.n); if(e) e.value=p.name; }); }
-
-// ==================== HOME FEATURES ====================
-function playCareer(){ showGame(); let opp=TEAMS[(careerGame-1)%TEAMS.length]; document.getElementById('modeContent').innerHTML='<h3>🏆 CAREER - '+myTeam+' - GAME '+careerGame+'</h3><p>Win = 3 PTS! PTS: '+careerPts+'</p><button class="btn green" onclick="startMatch(\''+opp+'\',\'career\')">▶ PLAY vs '+opp+'</button>'; }
-function openLeague(){ openGeneric('<h2>🏆 LEAGUE TABLE</h2><p>'+myTeam+' - '+careerPts+' PTS - GAME '+careerGame+'/15</p><button class="btn green" onclick="playCareer()">▶ PLAY NEXT</button>'); }
+function playCareer(){
+  if(seasonFinished){ openGeneric('<h2>🏆 SEASON '+seasonNo+' FINISHED</h2>'+seasonTableHTML()+'<button class="btn gold" onclick="startNewSeason()">🔄 START SEASON '+(seasonNo+1)+'</button>'); return; }
+  let fx=currentFixture();
+  showGame(); document.getElementById('modeContent').innerHTML='<h3>🏆 SEASON '+seasonNo+' - MW '+seasonGame+'/30</h3><p>'+(fx.home? myTeam+' (HOME) vs '+fx.opp : myTeam+' (AWAY) vs '+fx.opp)+'<br>Win = 3 PTS! Your PTS: '+careerPts+'<br>Stadium: '+(fx.home? stadium : fx.opp+' Stadium')+'</p><button class="btn green" onclick="startMatch(\''+fx.opp+'\',\'career\')">▶ PLAY '+(fx.home?'HOME':'AWAY')+' vs '+fx.opp+'</button><button class="btn white" onclick="openLeague()">📊 VIEW TABLE</button>';
+}
+function openLeague(){ openGeneric('<h2>🏆 SEASON '+seasonNo+' TABLE</h2><p>MW '+Math.min(seasonGame,30)+'/30 • You: '+(seasonTable[myTeam]?.PTS||0)+' PTS • P: '+(seasonTable[myTeam]?.P||0)+'</p>'+seasonTableHTML()+'<h3>Matchweek '+Math.max(1,seasonGame-1)+' Results</h3><div style="font-size:12px">'+seasonResults.slice(-8).join('<br>')+'</div><button class="btn green" onclick="playCareer()">▶ PLAY NEXT</button>'); }
 function openChallenges(){ openGeneric('<h2>📋 CHALLENGES</h2><button class="btn green" onclick="claim(100,0)">DAILY: Score 2 Goals - CLAIM 🪙 100</button><button class="btn green" onclick="claim(0,20)">WEEKLY: Win 3 - CLAIM 💎 20</button>'); }
 function claim(c,g){ coins+=c; gems+=g; save(); updateTop(); alert('✅ Claimed!'); }
 function openTransfers(){ let html='<h2>🔄 TRANSFERS</h2><p>Coins: 🪙 '+coins+'</p>'; [{n:"Striker from Vipers",pr:3000},{n:"Midfielder from KCCA",pr:2500},{n:"Defender from Villa",pr:2000}].forEach(p=>{ html+='<div style="display:flex;justify-content:space-between;background:#1e293b;padding:8px;border-radius:8px;margin:4px"><span>'+p.n+' - 🪙 '+p.pr+'</span><button class="btn green" style="width:auto;padding:8px 16px" onclick="buyPlayer('+p.pr+',\''+p.n+'\')">BUY</button></div>'; }); openGeneric(html); }
@@ -218,8 +242,8 @@ function buyPlayer(pr,name){ if(coins<pr){ alert('Not enough coins!'); return; }
 function openClub(){ openGeneric('<h2>🏟️ MY CLUB - '+myTeam+'</h2><p>Stadium: '+stadium+' • Level: '+clubLevel+'</p><button class="btn green" onclick="upgradeStadium()">🏟️ UPGRADE STADIUM 🪙 1000</button><button class="btn white" onclick="openCustomise()">🎨 CUSTOMISE</button>'); }
 function upgradeStadium(){ if(coins<1000){ alert('Need 1000 coins'); return; } coins-=1000; clubLevel++; save(); updateTop(); openClub(); }
 function openCustomise(){ openGeneric('<h2>🎨 CUSTOMISE</h2><label>Team Name</label><input id="newTeam" value="'+myTeam+'"><label>Manager</label><input id="newMgr" value="'+myUser+'"><button class="btn green" onclick="saveCustomise()">✅ SAVE</button>'); }
-function saveCustomise(){ let nt=document.getElementById('newTeam').value.trim(); let nm=document.getElementById('newMgr').value.trim(); if(nt) myTeam=nt; if(nm) myUser=nm; save(); updateTop(); goHome(); }
-function openUgandaTeams(){ hideAll(); document.getElementById('ugandaScreen').style.display='block'; document.getElementById('ugandaList').innerHTML=TEAMS.map(t=>'<button class="btn white" onclick="startMatch(\''+t+'\',\'exhibition\')">🇺🇬 '+t+' - PLAY FRIENDLY</button>').join(''); }
+function saveCustomise(){ let nt=document.getElementById('newTeam').value.trim(); let nm=document.getElementById('newMgr').value.trim(); if(nt && nt!==myTeam){ let oldPts=seasonTable[myTeam]; delete seasonTable[myTeam]; seasonTable[nt]=oldPts||{P:0,W:0,D:0,L:0,GF:0,GA:0,PTS:0}; myTeam=nt; initSeason(false); } if(nm) myUser=nm; save(); updateTop(); goHome(); }
+function openUgandaTeams(){ hideAll(); document.getElementById('ugandaScreen').style.display='block'; document.getElementById('ugandaList').innerHTML=ALL_TEAMS_16.map(t=>'<button class="btn white" onclick="startMatch(\''+t+'\',\'exhibition\')">🇺🇬 '+t+' - PLAY FRIENDLY</button>').join(''); }
 function openTraining(){ hideAll(); document.getElementById('trainingScreen').style.display='block'; }
 function doTraining(type){ xp+=20; coins+=50; save(); updateTop(); alert(type+' Complete! +20 XP +50 Coins'); }
 function buyPromo(){ coins+=2500; gems+=65; save(); updateTop(); alert('✅ Promo Claimed!'); }
@@ -237,214 +261,67 @@ function joinRoom(){ document.getElementById('onlineBox').innerHTML='<h3>📥 JO
 function createPeer(code){ peer=new Peer("smart-upl-"+code); peer.on('open',()=>{ document.getElementById('onlineStatus').innerText="✅ Room Open!"; }); peer.on('connection',c=>{ conn=c; isOnline=true; setupConn(); setTimeout(()=>{ showGame(); startMatch('FRIEND','online'); },1000); }); }
 function joinPeer(){ let code=document.getElementById('joinCode').value.trim(); if(!code){ alert('Type code'); return; } peer=new Peer(); peer.on('open',()=>{ conn=peer.connect("smart-upl-"+code); setupConn(); }); }
 function setupConn(){ conn.on('open',()=>{ isOnline=true; setTimeout(()=>{ showGame(); startMatch('FRIEND','online'); },800); }); conn.on('data',d=>{ if(d.ball){ ballX=d.ball.x; ballY=d.ball.y; } }); }
-
-// ==================== MUSIC ====================
 let musicOn=false, musicTimer=null, beat=0, songIdx=0;
 const SONGS=["AFROBEAT","CROWD CHANT","CALM"];
 let audioCtx=null;
 function getAudio(){ if(!audioCtx){ try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(audioCtx && audioCtx.state==='suspended') audioCtx.resume(); return audioCtx; }
 function drum(freq,dur,vol,type){ let ctx=getAudio(); if(!ctx) return; try{ let o=ctx.createOscillator(), g=ctx.createGain(); o.type=type||'sine'; o.frequency.value=freq; g.gain.setValueAtTime(vol,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+dur); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+dur); }catch(e){} }
 function crowd(){ let ctx=getAudio(); if(!ctx) return; try{ let len=ctx.sampleRate*0.2; let buf=ctx.createBuffer(1,len,ctx.sampleRate); let d=buf.getChannelData(0); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*0.08; let s=ctx.createBufferSource(); s.buffer=buf; let g=ctx.createGain(); g.gain.value=0.5; s.connect(g); g.connect(ctx.destination); s.start(); }catch(e){} }
-function playBeat(){
-  beat++;
-  if(songIdx===0){ if(beat%4===1) drum(60,0.2,0.9,'sine'); if(beat%4===3) drum(200,0.1,0.5,'square'); if(beat%2===0) drum(110,0.15,0.4,'triangle'); if(beat%16===0) crowd(); }
-  else if(songIdx===1){ if(beat%2===0) drum(1000,0.05,0.4,'square'); if(beat%4===0){ drum(220,0.3,0.5,'sine'); crowd(); } }
-  else { if(beat%4===0) drum(330,0.4,0.3,'sine'); if(beat%4===2) drum(262,0.4,0.3,'sine'); }
-}
-function toggleMusic(){
-  musicOn=!musicOn; let btn=document.getElementById('musicBtn'); let np=document.getElementById('nowPlaying');
-  if(musicOn){ getAudio(); beat=0; musicTimer=setInterval(playBeat,250); if(btn) btn.innerText='🔊'; if(np) np.innerText='Music: ON - '+SONGS[songIdx]; showMsg('🎵 Music ON: '+SONGS[songIdx]); }
-  else { clearInterval(musicTimer); if(btn) btn.innerText='🎵'; if(np) np.innerText='Music: OFF'; showMsg('🔇 Music OFF'); }
-}
+function playBeat(){ beat++; if(songIdx===0){ if(beat%4===1) drum(60,0.2,0.9,'sine'); if(beat%4===3) drum(200,0.1,0.5,'square'); if(beat%2===0) drum(110,0.15,0.4,'triangle'); if(beat%16===0) crowd(); } else if(songIdx===1){ if(beat%2===0) drum(1000,0.05,0.4,'square'); if(beat%4===0){ drum(220,0.3,0.5,'sine'); crowd(); } } else { if(beat%4===0) drum(330,0.4,0.3,'sine'); if(beat%4===2) drum(262,0.4,0.3,'sine'); } }
+function toggleMusic(){ musicOn=!musicOn; let btn=document.getElementById('musicBtn'); let np=document.getElementById('nowPlaying'); if(musicOn){ getAudio(); beat=0; musicTimer=setInterval(playBeat,250); if(btn) btn.innerText='🔊'; if(np) np.innerText='Music: ON - '+SONGS[songIdx]; showMsg('🎵 Music ON: '+SONGS[songIdx]); } else { clearInterval(musicTimer); if(btn) btn.innerText='🎵'; if(np) np.innerText='Music: OFF'; showMsg('🔇 Music OFF'); } }
 function changeSong(){ songIdx=(songIdx+1)%3; if(!musicOn) toggleMusic(); else showMsg('🎶 Now: '+SONGS[songIdx]); let np=document.getElementById('nowPlaying'); if(np && musicOn) np.innerText='Music: ON - '+SONGS[songIdx]; }
 function whistle(){ if(!musicOn) return; let ctx=getAudio(); if(!ctx) return; try{ let o=ctx.createOscillator(), g=ctx.createGain(); o.type='square'; o.frequency.value=2200; g.gain.setValueAtTime(0.2,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.5); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.5); }catch(e){} }
 function goalCheer(){ if(!musicOn) return; for(let i=0;i<5;i++) setTimeout(crowd,i*200); drum(523,0.4,0.6,'sine'); setTimeout(()=>drum(659,0.4,0.6,'sine'),200); setTimeout(()=>drum(784,0.6,0.6,'sine'),400); }
-
-// ==================== MATCH ENGINE ====================
 let playing=false, scoreMy=0, scoreOpp=0, timeLeft=180, joyX=0, joyY=0;
 let ballX=180, ballY=160, bvx=0, bvy=0, hasBall=true, controlled=10, fouls=0, fanJump=0;
 let currentMode="offline", oppName="KCCA FC";
 let canvas=document.getElementById('game'), ctx=canvas.getContext('2d');
 let myPlayers=[], oppPlayers=[];
-
-// CLEAN 4-4-2 FORMATION - Spread across pitch
-const MY_FORM=[
-  {x:32,y:162,n:1}, {x:90,y:90,n:2}, {x:90,y:140,n:3}, {x:90,y:185,n:4}, {x:90,y:235,n:5},
-  {x:150,y:90,n:6}, {x:150,y:140,n:7}, {x:150,y:185,n:8}, {x:150,y:235,n:11},
-  {x:215,y:130,n:9}, {x:215,y:195,n:10}
-];
-const OPP_FORM=[
-  {x:328,y:162,n:1}, {x:270,y:90,n:2}, {x:270,y:140,n:3}, {x:270,y:185,n:4}, {x:270,y:235,n:5},
-  {x:210,y:90,n:6}, {x:210,y:140,n:7}, {x:210,y:185,n:8}, {x:210,y:235,n:11},
-  {x:145,y:130,n:9}, {x:145,y:195,n:10}
-];
-
-function buildTeams(){
-  myPlayers = MY_FORM.map(f=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,skin:"#5C3A21",hasBall:false,run:0}));
-  oppPlayers = OPP_FORM.map(f=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,skin:"#6B4423",hasBall:false,run:0}));
-  controlled=10; myPlayers[10].hasBall=true; hasBall=true;
-  ballX=myPlayers[10].x+8; ballY=myPlayers[10].y; bvx=0; bvy=0;
-}
-function startMatch(opp,mode){
-  oppName=opp; currentMode=mode; showGame();
-  document.getElementById('modeContent').innerHTML='<h3>'+myTeam+' vs '+opp+'</h3><p>YOU → RIGHT goal • OPP ← LEFT goal • All 22 players!</p><p><b>YOUR GK 🟡 YELLOW | OPP GK 🩷 PINK</b></p><button class="btn green" onclick="kickOff()">▶ KICK OFF</button>';
-}
-function kickOff(){
-  document.getElementById('modeContent').style.display='none';
-  canvas.style.display='block'; document.getElementById('scoreBar').style.display='block'; document.getElementById('controls').style.display='flex';
-  scoreMy=0; scoreOpp=0; fouls=0; fanJump=0; timeLeft=180; playing=true;
-  buildTeams(); updateScore(); whistle(); showMsg('⚽ KICK OFF! 22 Players! Attack RIGHT!');
-  requestAnimationFrame(gameLoop);
-}
-function updateScore(){
-  let t=(90-Math.floor(timeLeft/2))+':'+(timeLeft%60<10?'0':'')+(timeLeft%60);
-  document.getElementById('scoreHome').innerText=myTeam+' '+scoreMy;
-  document.getElementById('scoreAway').innerText=scoreOpp+' '+oppName;
-  document.getElementById('scoreTime').innerText=t;
-  let dist=Math.floor(Math.hypot(ballX-342,ballY-160)/5);
-  document.getElementById('distTxt').innerText=dist+' YARDS';
-  document.getElementById('cardsTxt').innerText='Fouls: '+fouls;
-}
+const MY_FORM=[{x:32,y:162,n:1}, {x:90,y:90,n:2}, {x:90,y:140,n:3}, {x:90,y:185,n:4}, {x:90,y:235,n:5},{x:150,y:90,n:6}, {x:150,y:140,n:7}, {x:150,y:185,n:8}, {x:150,y:235,n:11},{x:215,y:130,n:9}, {x:215,y:195,n:10}];
+const OPP_FORM=[{x:328,y:162,n:1}, {x:270,y:90,n:2}, {x:270,y:140,n:3}, {x:270,y:185,n:4}, {x:270,y:235,n:5},{x:210,y:90,n:6}, {x:210,y:140,n:7}, {x:210,y:185,n:8}, {x:210,y:235,n:11},{x:145,y:130,n:9}, {x:145,y:195,n:10}];
+function buildTeams(){ myPlayers = MY_FORM.map(f=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,skin:"#5C3A21",hasBall:false,run:0})); oppPlayers = OPP_FORM.map(f=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,skin:"#6B4423",hasBall:false,run:0})); controlled=10; myPlayers[10].hasBall=true; hasBall=true; ballX=myPlayers[10].x+8; ballY=myPlayers[10].y; bvx=0; bvy=0; }
+function startMatch(opp,mode){ oppName=opp; currentMode=mode; showGame(); document.getElementById('modeContent').innerHTML='<h3>'+myTeam+' vs '+opp+'</h3><p>YOU → RIGHT goal • OPP ← LEFT goal • All 22 players!</p><p><b>YOUR GK 🟡 YELLOW | OPP GK 🩷 PINK</b></p><button class="btn green" onclick="kickOff()">▶ KICK OFF</button>'; }
+function kickOff(){ document.getElementById('modeContent').style.display='none'; canvas.style.display='block'; document.getElementById('scoreBar').style.display='block'; document.getElementById('controls').style.display='flex'; scoreMy=0; scoreOpp=0; fouls=0; fanJump=0; timeLeft=180; playing=true; buildTeams(); updateScore(); whistle(); showMsg('⚽ KICK OFF! 22 Players! Attack RIGHT!'); requestAnimationFrame(gameLoop); }
+function updateScore(){ let t=(90-Math.floor(timeLeft/2))+':'+(timeLeft%60<10?'0':'')+(timeLeft%60); document.getElementById('scoreHome').innerText=myTeam+' '+scoreMy; document.getElementById('scoreAway').innerText=scoreOpp+' '+oppName; document.getElementById('scoreTime').innerText=t; let dist=Math.floor(Math.hypot(ballX-342,ballY-160)/5); document.getElementById('distTxt').innerText=dist+' YARDS'; document.getElementById('cardsTxt').innerText='Fouls: '+fouls; }
 setInterval(()=>{
   if(!playing) return; timeLeft--; updateScore();
-  if(timeLeft<=0){ playing=false; let win=scoreMy>scoreOpp; if(currentMode==='career'){ if(win){ careerPts+=3; coins+=200; } else if(scoreMy===scoreOpp){ careerPts+=1; coins+=50; } careerGame=Math.min(15,careerGame+1); save(); } else if(win){ coins+=100; save(); } alert('FULL TIME: '+myTeam+' '+scoreMy+' - '+scoreOpp+' '+oppName); goHome(); }
-},1000);
-
-function showGoal(who){ let g=document.getElementById('goalPop'); document.getElementById('goalWho').innerText=who+" scores at "+stadium+"! 🎉"; g.style.display='block'; goalCheer(); setTimeout(()=>g.style.display='none',2500); }
-
-// --- Auto Switch: Control = player with ball, or nearest to loose ball ---
-function autoSwitch(){
-  let holder=myPlayers.findIndex(p=>p.hasBall);
-  if(holder!==-1){ controlled=holder; return; }
-  if(!hasBall){
-    let best=1, bestD=9999;
-    myPlayers.forEach((p,i)=>{ if(i===0) return; let d=Math.hypot(ballX-p.x, ballY-p.y); if(d<bestD){ bestD=d; best=i; } });
-    controlled=best;
+  if(timeLeft<=0){
+    playing=false; let win=scoreMy>scoreOpp;
+    if(currentMode==='career'){
+      let fx=currentFixture();
+      // Correct home/away for table: if user is away, opponent is home
+      if(fx.home){ addResult(myTeam,oppName,scoreMy,scoreOpp); }
+      else { addResult(oppName,myTeam,scoreOpp,scoreMy); }
+      seasonResults.push('MW'+seasonGame+': '+(fx.home? myTeam+' '+scoreMy+'-'+scoreOpp+' '+oppName : oppName+' '+scoreOpp+'-'+scoreMy+' '+myTeam));
+      simOtherMatches(oppName);
+      if(win){ coins+=200; } else if(scoreMy===scoreOpp){ coins+=50; }
+      seasonGame++; careerGame=seasonGame; careerPts=seasonTable[myTeam]?.PTS||0;
+      save(); finishSeasonIfDone();
+    } else if(win){ coins+=100; save(); }
+    alert('FULL TIME: '+myTeam+' '+scoreMy+' - '+scoreOpp+' '+oppName + (currentMode==='career' ? ' | MW '+(seasonGame-1)+' | PTS: '+(seasonTable[myTeam]?.PTS||0) : ''));
+    goHome();
   }
-}
-function switchPlayer(){ // Manual switch to next nearest
-  let best=controlled, bestD=9999;
-  myPlayers.forEach((p,i)=>{ if(i===controlled||i===0) return; let d=Math.hypot(ballX-p.x,ballY-p.y); if(d<bestD){ bestD=d; best=i; } });
-  controlled=best; showMsg('Switched to No.'+myPlayers[controlled].n);
-}
-
-// --- Actions ---
-function tackle(){
-  let me=myPlayers[controlled]; let opp=oppPlayers.find(p=>p.hasBall);
-  if(!opp){ showMsg('Run to ball first!'); return; }
-  if(Math.hypot(me.x-opp.x, me.y-opp.y)<32){
-    if(Math.random()<0.55){ hasBall=true; opp.hasBall=false; me.hasBall=true; ballX=me.x+8; ballY=me.y; showMsg('✅ Great Tackle!'); }
-    else { fouls++; hasBall=false; opp.hasBall=false; bvx=-3; bvy=(Math.random()-0.5)*4; showMsg('⚠️ FOUL!'); updateScore(); }
-  } else showMsg('Too far to tackle!');
-}
+},1000);
+function showGoal(who){ let g=document.getElementById('goalPop'); document.getElementById('goalWho').innerText=who+" scores at "+stadium+"! 🎉"; g.style.display='block'; goalCheer(); setTimeout(()=>g.style.display='none',2500); }
+function autoSwitch(){ let holder=myPlayers.findIndex(p=>p.hasBall); if(holder!==-1){ controlled=holder; return; } if(!hasBall){ let best=1, bestD=9999; myPlayers.forEach((p,i)=>{ if(i===0) return; let d=Math.hypot(ballX-p.x, ballY-p.y); if(d<bestD){ bestD=d; best=i; } }); controlled=best; } }
+function switchPlayer(){ let best=controlled, bestD=9999; myPlayers.forEach((p,i)=>{ if(i===controlled||i===0) return; let d=Math.hypot(ballX-p.x,ballY-p.y); if(d<bestD){ bestD=d; best=i; } }); controlled=best; showMsg('Switched to No.'+myPlayers[controlled].n); }
+function tackle(){ let me=myPlayers[controlled]; let opp=oppPlayers.find(p=>p.hasBall); if(!opp){ showMsg('Run to ball first!'); return; } if(Math.hypot(me.x-opp.x, me.y-opp.y)<32){ if(Math.random()<0.55){ hasBall=true; opp.hasBall=false; me.hasBall=true; ballX=me.x+8; ballY=me.y; showMsg('✅ Great Tackle!'); } else { fouls++; hasBall=false; opp.hasBall=false; bvx=-3; bvy=(Math.random()-0.5)*4; showMsg('⚠️ FOUL!'); updateScore(); } } else showMsg('Too far to tackle!'); }
 function loftedKick(){ let me=myPlayers[controlled]; if(!me.hasBall){ showMsg('Get ball first!'); return; } hasBall=false; me.hasBall=false; bvx=6; bvy=(Math.random()-0.5)*2; showMsg('LOFTED KICK C!'); }
 function shoot(){ let me=myPlayers[controlled]; if(!me.hasBall){ showMsg('Get ball first!'); return; } hasBall=false; me.hasBall=false; bvx=10; bvy=(160-ballY)/20; showMsg('HARD KICK A to RIGHT goal!'); }
-function passBall(){
-  let me=myPlayers[controlled]; if(!me.hasBall){ showMsg('Get ball first!'); return; }
-  hasBall=false; me.hasBall=false;
-  let best=null, bestD=9999;
-  myPlayers.forEach((p,i)=>{ if(i===controlled||p.n===1) return; let d=Math.hypot(ballX-p.x,ballY-p.y); if(d<bestD){ bestD=d; best=p; } });
-  if(!best) return; bvx=(best.x-ballX)/8; bvy=(best.y-ballY)/8; showMsg('PASS to No.'+best.n);
-}
-
-// --- Main Loop ---
+function passBall(){ let me=myPlayers[controlled]; if(!me.hasBall){ showMsg('Get ball first!'); return; } hasBall=false; me.hasBall=false; let best=null, bestD=9999; myPlayers.forEach((p,i)=>{ if(i===controlled||p.n===1) return; let d=Math.hypot(ballX-p.x,ballY-p.y); if(d<bestD){ bestD=d; best=p; } }); if(!best) return; bvx=(best.x-ballX)/8; bvy=(best.y-ballY)/8; showMsg('PASS to No.'+best.n); }
 function gameLoop(){
-  if(!playing) return;
-  autoSwitch();
-  let me=myPlayers[controlled];
-  me.x=Math.max(20,Math.min(340, me.x+joyX*3));
-  me.y=Math.max(70,Math.min(255, me.y+joyY*3));
-  me.run += (joyX!==0||joyY!==0)?0.4:0.05;
-
-  if(hasBall){
-    let holder = myPlayers.find(p=>p.hasBall) || oppPlayers.find(p=>p.hasBall);
-    if(holder){ ballX=holder.x+8; ballY=holder.y; }
-  } else {
-    ballX+=bvx; ballY+=bvy; bvx*=0.97; bvy*=0.97;
-    if(Math.abs(bvx)<0.2 && Math.abs(bvy)<0.2){ bvx=0; bvy=0; }
-    // PICKUP - Big radius 30, so EVERYONE can touch ball, including GK
-    let picked=false;
-    for(let p of myPlayers){ if(Math.hypot(ballX-p.x,ballY-p.y)<30){ hasBall=true; myPlayers.forEach(x=>x.hasBall=false); oppPlayers.forEach(x=>x.hasBall=false); p.hasBall=true; picked=true; showMsg('You have ball - No.'+p.n); break; } }
-    if(!picked) for(let p of oppPlayers){ if(Math.hypot(ballX-p.x,ballY-p.y)<30){ hasBall=true; myPlayers.forEach(x=>x.hasBall=false); oppPlayers.forEach(x=>x.hasBall=false); p.hasBall=true; showMsg('Opponent has ball!'); break; } }
-    // GOALS
-    if(ballX>342 && ballY>125 && ballY<195){ scoreMy++; fanJump=30; showGoal(myTeam); updateScore(); buildTeams(); }
-    if(ballX<18 && ballY>125 && ballY<195){ scoreOpp++; fanJump=30; showGoal(oppName); updateScore(); buildTeams(); }
-    if(ballX<15||ballX>345){ if(!(ballY>125&&ballY<195)){ bvx*=-1; ballX=Math.max(15,Math.min(345,ballX)); } }
-    if(ballY<65||ballY>260){ bvy*=-1; ballY=Math.max(65,Math.min(260,ballY)); }
-  }
+  if(!playing) return; autoSwitch(); let me=myPlayers[controlled]; me.x=Math.max(20,Math.min(340, me.x+joyX*3)); me.y=Math.max(70,Math.min(255, me.y+joyY*3)); me.run += (joyX!==0||joyY!==0)?0.4:0.05;
+  if(hasBall){ let holder = myPlayers.find(p=>p.hasBall) || oppPlayers.find(p=>p.hasBall); if(holder){ ballX=holder.x+8; ballY=holder.y; } } else { ballX+=bvx; ballY+=bvy; bvx*=0.97; bvy*=0.97; if(Math.abs(bvx)<0.2 && Math.abs(bvy)<0.2){ bvx=0; bvy=0; } let picked=false; for(let p of myPlayers){ if(Math.hypot(ballX-p.x,ballY-p.y)<30){ hasBall=true; myPlayers.forEach(x=>x.hasBall=false); oppPlayers.forEach(x=>x.hasBall=false); p.hasBall=true; picked=true; showMsg('You have ball - No.'+p.n); break; } } if(!picked) for(let p of oppPlayers){ if(Math.hypot(ballX-p.x,ballY-p.y)<30){ hasBall=true; myPlayers.forEach(x=>x.hasBall=false); oppPlayers.forEach(x=>x.hasBall=false); p.hasBall=true; showMsg('Opponent has ball!'); break; } } if(ballX>342 && ballY>125 && ballY<195){ scoreMy++; fanJump=30; showGoal(myTeam); updateScore(); buildTeams(); } if(ballX<18 && ballY>125 && ballY<195){ scoreOpp++; fanJump=30; showGoal(oppName); updateScore(); buildTeams(); } if(ballX<15||ballX>345){ if(!(ballY>125&&ballY<195)){ bvx*=-1; ballX=Math.max(15,Math.min(345,ballX)); } } if(ballY<65||ballY>260){ bvy*=-1; ballY=Math.max(65,Math.min(260,ballY)); } }
   if(isOnline && conn && conn.open){ conn.send({ball:{x:ballX,y:ballY},my:scoreMy,opp:scoreOpp}); }
   if(fanJump>0) fanJump--;
-
-  // MY TEAM AI - Everyone moves, chases loose ball
-  let myHas = myPlayers.some(p=>p.hasBall);
-  let oppHas = oppPlayers.some(p=>p.hasBall);
-  myPlayers.forEach((p,i)=>{
-    if(i===controlled) return; p.run+=0.15; if(p.hasBall) return;
-    if(p.n===1){ p.y+=(Math.max(120,Math.min(200,ballY))-p.y)*0.1; p.x+=(32-p.x)*0.1; return; }
-    let tx, ty;
-    if(!myHas && !oppHas){ // LOOSE BALL - Chase it!
-      let d=Math.hypot(ballX-p.x,ballY-p.y);
-      if(d<110){ tx=ballX; ty=ballY; } else { tx=p.hx+(ballX-180)*0.2; ty=p.hy+(ballY-160)*0.2; }
-    } else if(myHas){ tx=p.hx+(ballX-180)*0.3+30; ty=p.hy+(ballY-160)*0.3; }
-    else { tx=p.hx+(ballX-180)*0.3; ty=p.hy+(ballY-160)*0.3; if(Math.hypot(ballX-p.x,ballY-p.y)<100){ tx=ballX; ty=ballY; } }
-    p.x+=(tx-p.x)*0.08; p.y+=(ty-p.y)*0.08;
-    p.x=Math.max(20,Math.min(340,p.x)); p.y=Math.max(70,Math.min(255,p.y));
-  });
-
-  // OPP TEAM AI
+  let myHas = myPlayers.some(p=>p.hasBall); let oppHas = oppPlayers.some(p=>p.hasBall);
+  myPlayers.forEach((p,i)=>{ if(i===controlled) return; p.run+=0.15; if(p.hasBall) return; if(p.n===1){ p.y+=(Math.max(120,Math.min(200,ballY))-p.y)*0.1; p.x+=(32-p.x)*0.1; return; } let tx, ty; if(!myHas && !oppHas){ let d=Math.hypot(ballX-p.x,ballY-p.y); if(d<110){ tx=ballX; ty=ballY; } else { tx=p.hx+(ballX-180)*0.2; ty=p.hy+(ballY-160)*0.2; } } else if(myHas){ tx=p.hx+(ballX-180)*0.3+30; ty=p.hy+(ballY-160)*0.3; } else { tx=p.hx+(ballX-180)*0.3; ty=p.hy+(ballY-160)*0.3; if(Math.hypot(ballX-p.x,ballY-p.y)<100){ tx=ballX; ty=ballY; } } p.x+=(tx-p.x)*0.08; p.y+=(ty-p.y)*0.08; p.x=Math.max(20,Math.min(340,p.x)); p.y=Math.max(70,Math.min(255,p.y)); });
   let spd = window.ROBOT_SPEED || 1.2;
-  oppPlayers.forEach(op=>{
-    op.run+=0.15;
-    if(op.hasBall){ op.x-=1.6*spd; op.y+=(160-op.y)*0.02; if(op.x<90 && Math.random()<0.03){ hasBall=false; op.hasBall=false; bvx=-9; bvy=(160-op.y)/20; showMsg('Opp SHOOTS to LEFT goal!'); } else if(Math.random()<0.006){ hasBall=false; op.hasBall=false; bvx=-5; bvy=(Math.random()-0.5)*4; } return; }
-    if(op.n===1){ op.y+=(Math.max(120,Math.min(200,ballY))-op.y)*0.1; op.x+=(328-op.x)*0.1; return; }
-    let d=Math.hypot(ballX-op.x,ballY-op.y);
-    if(hasBall && myHas){ if(d<140){ op.x+=(ballX-op.x)*0.04*spd; op.y+=(ballY-op.y)*0.04*spd; } else { op.x+=(op.hx-op.x)*0.05; op.y+=(op.hy-op.y)*0.05; } }
-    else if(!hasBall){ if(d<150){ op.x+=(ballX-op.x)*0.04*spd; op.y+=(ballY-op.y)*0.04*spd; } else { op.x+=(op.hx-op.x)*0.05; op.y+=(op.hy-op.y)*0.05; } }
-    else { op.x+=(op.hx-op.x)*0.05; op.y+=(op.hy-op.y)*0.05; }
-    op.x=Math.max(20,Math.min(340,op.x)); op.y=Math.max(70,Math.min(255,op.y));
-  });
-
+  oppPlayers.forEach(op=>{ op.run+=0.15; if(op.hasBall){ op.x-=1.6*spd; op.y+=(160-op.y)*0.02; if(op.x<90 && Math.random()<0.03){ hasBall=false; op.hasBall=false; bvx=-9; bvy=(160-op.y)/20; showMsg('Opp SHOOTS to LEFT goal!'); } else if(Math.random()<0.006){ hasBall=false; op.hasBall=false; bvx=-5; bvy=(Math.random()-0.5)*4; } return; } if(op.n===1){ op.y+=(Math.max(120,Math.min(200,ballY))-op.y)*0.1; op.x+=(328-op.x)*0.1; return; } let d=Math.hypot(ballX-op.x,ballY-op.y); if(hasBall && myHas){ if(d<140){ op.x+=(ballX-op.x)*0.04*spd; op.y+=(ballY-op.y)*0.04*spd; } else { op.x+=(op.hx-op.x)*0.05; op.y+=(op.hy-op.y)*0.05; } } else if(!hasBall){ if(d<150){ op.x+=(ballX-op.x)*0.04*spd; op.y+=(ballY-op.y)*0.04*spd; } else { op.x+=(op.hx-op.x)*0.05; op.y+=(op.hy-op.y)*0.05; } } else { op.x+=(op.hx-op.x)*0.05; op.y+=(op.hy-op.y)*0.05; } op.x=Math.max(20,Math.min(340,op.x)); op.y=Math.max(70,Math.min(255,op.y)); });
   draw(); updateScore(); requestAnimationFrame(gameLoop);
 }
-
-// ==================== DRAW ====================
-function drawPlayer(x,y,kit,shorts,num,skin,isYou,run,isGK){
-  ctx.save(); ctx.translate(x,y);
-  let swing=Math.sin(run*3)*3;
-  ctx.fillStyle="rgba(0,0,0,.3)"; ctx.beginPath(); ctx.ellipse(0,12,11,3,0,0,7); ctx.fill();
-  ctx.fillStyle="#111"; ctx.beginPath(); ctx.ellipse(-4+swing,10,4,2.5,0,0,7); ctx.fill(); ctx.beginPath(); ctx.ellipse(4-swing,10,4,2.5,0,0,7); ctx.fill();
-  ctx.fillStyle=shorts; ctx.beginPath(); ctx.moveTo(-6,0); ctx.lineTo(6,0); ctx.lineTo(5,8); ctx.lineTo(-5,8); ctx.closePath(); ctx.fill();
-  ctx.fillStyle=kit; ctx.beginPath(); ctx.moveTo(-10,-4); ctx.quadraticCurveTo(-11,4,-7,6); ctx.lineTo(7,6); ctx.quadraticCurveTo(11,4,10,-4); ctx.quadraticCurveTo(10,-9,4,-9); ctx.lineTo(-4,-9); ctx.quadraticCurveTo(-10,-9,-10,-4); ctx.fill();
-  ctx.fillStyle=skin; ctx.beginPath(); ctx.ellipse(-11,-1,2.5,6,-0.2,0,7); ctx.fill(); ctx.beginPath(); ctx.ellipse(11,-1,2.5,6,0.2,0,7); ctx.fill();
-  ctx.fillStyle=skin; ctx.fillRect(-2,-11,4,3); ctx.beginPath(); ctx.arc(0,-15,6,0,7); ctx.fill();
-  ctx.fillStyle="#000"; ctx.beginPath(); ctx.arc(0,-16,6,Math.PI,Math.PI*1.9); ctx.fill();
-  ctx.fillStyle="#fff"; ctx.font="bold 8px Arial"; ctx.textAlign="center"; ctx.fillText(""+num,0,2);
-  if(isGK){ ctx.fillStyle="#000"; ctx.font="bold 6px Arial"; ctx.fillText("GK",0,-22); }
-  if(isYou){ ctx.strokeStyle="#FFD700"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,-2,15,0,7); ctx.stroke(); }
-  ctx.restore();
-}
-function draw(){
-  ctx.clearRect(0,0,360,280);
-  ctx.fillStyle="#87CEEB"; ctx.fillRect(0,0,360,28);
-  ctx.fillStyle="#666"; ctx.fillRect(0,18,360,14);
-  for(let i=0;i<20;i++){ ctx.fillStyle="#888"; ctx.fillRect(i*18+5,4,12,20); ctx.fillStyle="#FFD700"; ctx.fillRect(i*18+8,8,3,3); }
-  ctx.fillStyle="#1a1a1a"; ctx.fillRect(0,28,360,26);
-  let cols=['#FF0000','#FFD700','#FFFFFF','#1E40AF'];
-  for(let f=0;f<100;f++){ let fx=(f%50)*7+3; let fy=32+Math.floor(f/50)*10+(fanJump>0?Math.random()*5:1); ctx.fillStyle=cols[f%4]; ctx.beginPath(); ctx.arc(fx,fy,3,0,7); ctx.fill(); }
-  ctx.fillStyle="#FFD700"; ctx.font="bold 9px Arial"; ctx.textAlign="center"; ctx.fillText(stadium.toUpperCase()+" 🏟️  "+(myTeam||'MY TEAM').toUpperCase()+" FANS!",180,60);
-  for(let s=0;s<6;s++){ ctx.fillStyle=s%2===0?"#2e9e4f":"#2a9147"; ctx.fillRect(15+s*55,62,55,200); }
-  ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=1.5; ctx.strokeRect(15,62,330,200);
-  ctx.beginPath(); ctx.moveTo(180,62); ctx.lineTo(180,262); ctx.stroke();
-  ctx.beginPath(); ctx.arc(180,162,32,0,7); ctx.stroke();
-  ctx.strokeRect(15,112,42,100); ctx.strokeRect(303,112,42,100);
-  ctx.strokeRect(15,132,18,60); ctx.strokeRect(327,132,18,60);
-  ctx.fillStyle="#fff"; ctx.fillRect(8,120,7,80); ctx.fillRect(345,120,7,80);
-  oppPlayers.forEach(op=>drawPlayer(op.x,op.y, op.n===1?"#FF1493":"#1E40AF", op.n===1?"#000":"#FFFFFF", op.n, op.skin, false, op.run, op.n===1));
-  myPlayers.forEach((mp,i)=>drawPlayer(mp.x,mp.y, mp.n===1?"#FFD700":myKit, mp.n===1?"#000":"#FFFFFF", mp.n, mp.skin, i===controlled, mp.run, mp.n===1));
-  ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(ballX,ballY,5,0,7); ctx.fill(); ctx.strokeStyle="#000"; ctx.stroke();
-}
-
-// ==================== JOYSTICK ====================
+function drawPlayer(x,y,kit,shorts,num,skin,isYou,run,isGK){ ctx.save(); ctx.translate(x,y); let swing=Math.sin(run*3)*3; ctx.fillStyle="rgba(0,0,0,.3)"; ctx.beginPath(); ctx.ellipse(0,12,11,3,0,0,7); ctx.fill(); ctx.fillStyle="#111"; ctx.beginPath(); ctx.ellipse(-4+swing,10,4,2.5,0,0,7); ctx.fill(); ctx.beginPath(); ctx.ellipse(4-swing,10,4,2.5,0,0,7); ctx.fill(); ctx.fillStyle=shorts; ctx.beginPath(); ctx.moveTo(-6,0); ctx.lineTo(6,0); ctx.lineTo(5,8); ctx.lineTo(-5,8); ctx.closePath(); ctx.fill(); ctx.fillStyle=kit; ctx.beginPath(); ctx.moveTo(-10,-4); ctx.quadraticCurveTo(-11,4,-7,6); ctx.lineTo(7,6); ctx.quadraticCurveTo(11,4,10,-4); ctx.quadraticCurveTo(10,-9,4,-9); ctx.lineTo(-4,-9); ctx.quadraticCurveTo(-10,-9,-10,-4); ctx.fill(); ctx.fillStyle=skin; ctx.beginPath(); ctx.ellipse(-11,-1,2.5,6,-0.2,0,7); ctx.fill(); ctx.beginPath(); ctx.ellipse(11,-1,2.5,6,0.2,0,7); ctx.fill(); ctx.fillStyle=skin; ctx.fillRect(-2,-11,4,3); ctx.beginPath(); ctx.arc(0,-15,6,0,7); ctx.fill(); ctx.fillStyle="#000"; ctx.beginPath(); ctx.arc(0,-16,6,Math.PI,Math.PI*1.9); ctx.fill(); ctx.fillStyle="#fff"; ctx.font="bold 8px Arial"; ctx.textAlign="center"; ctx.fillText(""+num,0,2); if(isGK){ ctx.fillStyle="#000"; ctx.font="bold 6px Arial"; ctx.fillText("GK",0,-22); } if(isYou){ ctx.strokeStyle="#FFD700"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,-2,15,0,7); ctx.stroke(); } ctx.restore(); }
+function draw(){ ctx.clearRect(0,0,360,280); ctx.fillStyle="#87CEEB"; ctx.fillRect(0,0,360,28); ctx.fillStyle="#666"; ctx.fillRect(0,18,360,14); for(let i=0;i<20;i++){ ctx.fillStyle="#888"; ctx.fillRect(i*18+5,4,12,20); ctx.fillStyle="#FFD700"; ctx.fillRect(i*18+8,8,3,3); } ctx.fillStyle="#1a1a1a"; ctx.fillRect(0,28,360,26); let cols=['#FF0000','#FFD700','#FFFFFF','#1E40AF']; for(let f=0;f<100;f++){ let fx=(f%50)*7+3; let fy=32+Math.floor(f/50)*10+(fanJump>0?Math.random()*5:1); ctx.fillStyle=cols[f%4]; ctx.beginPath(); ctx.arc(fx,fy,3,0,7); ctx.fill(); } ctx.fillStyle="#FFD700"; ctx.font="bold 9px Arial"; ctx.textAlign="center"; ctx.fillText(stadium.toUpperCase()+" 🏟️  "+(myTeam||'MY TEAM').toUpperCase()+" FANS!",180,60); for(let s=0;s<6;s++){ ctx.fillStyle=s%2===0?"#2e9e4f":"#2a9147"; ctx.fillRect(15+s*55,62,55,200); } ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=1.5; ctx.strokeRect(15,62,330,200); ctx.beginPath(); ctx.moveTo(180,62); ctx.lineTo(180,262); ctx.stroke(); ctx.beginPath(); ctx.arc(180,162,32,0,7); ctx.stroke(); ctx.strokeRect(15,112,42,100); ctx.strokeRect(303,112,42,100); ctx.strokeRect(15,132,18,60); ctx.strokeRect(327,132,18,60); ctx.fillStyle="#fff"; ctx.fillRect(8,120,7,80); ctx.fillRect(345,120,7,80); oppPlayers.forEach(op=>drawPlayer(op.x,op.y, op.n===1?"#FF1493":"#1E40AF", op.n===1?"#000":"#FFFFFF", op.n, op.skin, false, op.run, op.n===1)); myPlayers.forEach((mp,i)=>drawPlayer(mp.x,mp.y, mp.n===1?"#FFD700":myKit, mp.n===1?"#000":"#FFFFFF", mp.n, mp.skin, i===controlled, mp.run, mp.n===1)); ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(ballX,ballY,5,0,7); ctx.fill(); ctx.strokeStyle="#000"; ctx.stroke(); }
 let joy=document.getElementById('joy'), knob=document.getElementById('knob'), dragging=false;
 function moveJoy(cx,cy){ let r=joy.getBoundingClientRect(); let dx=cx-(r.left+55), dy=cy-(r.top+55); let d=Math.hypot(dx,dy)||1; if(d>35){ dx=dx/d*35; dy=dy/d*35; } knob.style.left=(35+dx)+'px'; knob.style.top=(35+dy)+'px'; joyX=dx/35; joyY=dy/35; }
 joy.addEventListener('touchstart',()=>dragging=true,{passive:true});
@@ -453,8 +330,6 @@ joy.addEventListener('touchend',()=>{ dragging=false; knob.style.left='35px'; kn
 joy.addEventListener('mousedown',e=>{ dragging=true; moveJoy(e.clientX,e.clientY); });
 window.addEventListener('mousemove',e=>{ if(dragging) moveJoy(e.clientX,e.clientY); });
 window.addEventListener('mouseup',()=>{ dragging=false; knob.style.left='35px'; knob.style.top='35px'; joyX=0; joyY=0; });
-
-// ==================== START ====================
 if(load()){ hideAll(); document.getElementById('home').style.display='block'; updateTop(); } else { updateTop(); }
 </script>
 </body>
