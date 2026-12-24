@@ -1,35 +1,58 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SMART UPL V38 - COMMENTATOR + CROWD</title>
+<title>SMART UPL V39</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0a1628;color:#fff;text-align:center}
 .top{background:#1e3a5f;padding:10px;font-weight:bold}.sec{background:#1e3a5f;border-radius:12px;padding:12px;margin:8px;text-align:left}
 .btn{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;margin:5px 0;cursor:pointer}
-.white{background:#fff;color:#000}.green{background:#22c55e;color:#fff}.gold{background:#f59e0b;color:#000}
-input{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;color:#000}
+.white{background:#fff;color:#000}.green{background:#22c55e;color:#fff}.gold{background:#f59e0b;color:#000}.red{background:#dc2626;color:#fff}
+input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;color:#000}
 canvas{display:block;margin:6px auto;border:3px solid #fff;border-radius:10px;max-width:100%}
 #controls{display:none;justify-content:space-between;align-items:center;padding:8px;background:#000;border-radius:12px;margin:4px}
 #joy{width:110px;height:110px;background:rgba(255,255,255,.2);border-radius:50%;border:2px solid #fff;position:relative}
 #knob{position:absolute;left:35px;top:35px;width:40px;height:40px;background:#ffd700;border-radius:50%}
 .cbtn{width:60px;height:60px;border-radius:50%;border:2px solid #fff;font-weight:bold;font-size:10px}
 .scoreboard{display:flex;justify-content:space-between;background:#000;padding:8px;border-radius:8px;font-weight:bold}
-.lineBox{flex:1;padding:10px;border-radius:10px}.lineBox div{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:13px}
+.card{background:linear-gradient(135deg,#f59e0b,#dc2626);border:2px solid #ffd700;border-radius:12px;padding:10px;margin:6px 0;color:#fff}
+.card.blue{background:linear-gradient(135deg,#1e40af,#0ea5e9)}
+.bar{height:8px;background:#00000055;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#22c55e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 </style></head><body>
-<div class="top">⚽ SMART UPL V38 • 🎙️ COMMENTATOR • 🔊 CROWD CHEERING</div>
-<div style="background:linear-gradient(90deg,#000,#facc15,#dc2626);padding:6px;font-size:12px;font-weight:bold;color:#000">🇺🇬 FROM JULIUS • REAL PEOPLE • REFEREE • LINESMEN • HEAR THE MATCH!</div>
-<div style="display:flex;gap:4px;padding:4px"><button class="btn gold" onclick="toggleSound()" id="soundBtn">🔊 SOUND: ON - TAP TO START</button><button class="btn white" onclick="testVoice()">🎙️ TEST COMMENTATOR</button></div>
+<div class="top">⚽ SMART UPL V39 • ⭐ LOCAL HERO • 💰 MARKET • 🌧️ WEATHER</div>
+<div style="background:linear-gradient(90deg,#000,#facc15,#dc2626);padding:6px;font-size:12px;font-weight:bold;color:#000">🇺🇬 FROM JULIUS • COMMENTATOR • CROWD • REFEREE • LINESMEN</div>
+<div style="display:flex;gap:4px;padding:4px"><button class="btn gold" onclick="toggleSound()" id="soundBtn">🔊 SOUND ON</button><button class="btn white" onclick="testVoice()">🎙️ TEST VOICE</button></div>
+<div id="coinsBar" style="background:#000;padding:8px;font-weight:bold;color:#ffd700">💰 Coins: 100,000 UGX</div>
 
 <div id="registerScreen"><div class="sec" style="text-align:center"><h1>🇺🇬 WELCOME</h1><input id="regName" placeholder="Mutabazi Julius"><input id="regTeam" placeholder="Julius Club"><button class="btn gold" onclick="doRegister()">▶ CREATE</button><button class="btn white" onclick="testMode()">🔧 TEST</button></div></div>
-<div id="home" style="display:none"><div class="sec"><h2 id="homeTeamName"></h2>
+
+<div id="home" style="display:none"><div class="sec"><h2 id="homeTeamName"></h2><p id="stadiumTxt"></p>
+<label>🏟️ CHOOSE STADIUM</label>
+<select id="stadiumSel" onchange="setStadium()">
+<option value="0">Mandela National Stadium, Namboole - 45,000 fans</option>
+<option value="1">St Mary's Stadium, Kitende - 15,000 fans</option>
+<option value="2">MTN Omondi Stadium, Lugogo - 10,000 fans</option>
+<option value="3">Mutesa II Stadium, Wankulukuku - 20,000 fans</option>
+</select>
 <button class="btn green" onclick="startMatch('KCCA FC','league')">🏆 LEAGUE vs KCCA FC</button>
-<button class="btn gold" onclick="startMatch('SC Villa','cup')">🏆 CUP vs SC Villa - Extra Time</button>
-<button class="btn white" onclick="startMatch('Vipers SC','cup')">🏆 CUP vs Vipers SC</button></div></div>
-<div id="lineupScreen" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK</button><div class="sec"><h2>📋 LINE-UP + OFFICIALS</h2><p>🎙️ Commentator: <b>John Vianney</b> • 🧑‍⚖️ Referee: Mutabazi Julius • 🚩 Linesmen: Kato & Musa</p><div style="display:flex;gap:8px"><div class="lineBox" style="background:#dc2626"><b id="lineHomeName"></b><div id="lineHome"></div></div><div class="lineBox" style="background:#1e40af"><b id="lineAwayName"></b><div id="lineAway"></div></div></div><button class="btn green" onclick="kickOff()">▶️ KICK OFF - HEAR CROWD!</button></div></div>
+<button class="btn gold" onclick="startMatch('SC Villa','cup')">🏆 UGANDA CUP vs SC Villa</button>
+<button class="btn white" onclick="startMatch('Vipers SC','cup')">🏆 CUP vs Vipers SC</button>
+<div class="grid">
+<button class="btn gold" onclick="openCards()">⭐ MY PLAYER CARDS</button>
+<button class="btn white" onclick="openMarket()">💰 TRANSFER MARKET</button>
+<button class="btn white" onclick="openYouth()">🌱 YOUTH ACADEMY</button>
+<button class="btn green" onclick="trainTeam()">🏋️ TRAIN TEAM</button>
+</div></div></div>
+
+<div id="cardsScreen" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK</button><div class="sec"><h2>⭐ PLAYER CARDS - LOCAL HEROES</h2><div id="cardsList"></div></div></div>
+<div id="marketScreen" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK</button><div class="sec"><h2>💰 TRANSFER MARKET</h2><p>Buy stars, sell your players. Free Agents = cheap!</p><div id="marketList"></div><h3>SELL MY PLAYERS</h3><div id="sellList"></div></div></div>
+<div id="youthScreen" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK</button><div class="sec"><h2>🌱 YOUTH ACADEMY</h2><p>Young Ugandan talent, cheap, train them to stars!</p><div id="youthList"></div><button class="btn gold" onclick="scoutYouth()">🔍 SCOUT NEW YOUTH - 5,000</button></div></div>
+
+<div id="lineupScreen" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK</button><div class="sec"><h2>📋 LINE-UP</h2><p id="weatherTxt" style="font-size:18px;font-weight:bold"></p><p id="venueTxt"></p><p>🎙️ Commentator: John Vianney • 🧑‍⚖️ Ref: Julius • 🚩 Kato & Musa</p><div id="lineHome"></div><button class="btn green" onclick="kickOff()">▶️ KICK OFF</button></div></div>
 
 <div id="gameArea" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK</button>
 <div class="scoreboard"><span id="scoreHome"></span><span id="scoreTime"></span><span id="scoreAway"></span></div>
-<div style="background:#000;padding:4px;font-size:11px">Ball: <span id="ballOwnerTxt"></span> • Ref: <span id="lawTxt">Play On</span> • Crowd: <span id="crowdTxt">Cheering 🔊</span></div>
-<div id="commentaryBox" style="background:#000;border:2px solid #ffd700;padding:8px;font-size:13px;font-weight:bold;color:#ffd700;min-height:36px">🎙️ Commentator: Welcome!</div>
+<div style="background:#000;padding:4px;font-size:11px"><span id="weatherBar"></span> • Ball: <span id="ballOwnerTxt"></span> • <span id="lawTxt">Play On</span></div>
+<div id="commentaryBox" style="background:#000;border:2px solid #ffd700;padding:8px;font-size:13px;font-weight:bold;color:#ffd700;min-height:36px">🎙️ Welcome!</div>
 <canvas id="game" width="360" height="380"></canvas>
 <div id="controls"><div id="joy"><div id="knob"></div></div><button class="cbtn" style="background:#22c55e;color:#fff" onclick="passBall()">PASS</button><button class="cbtn" style="background:#e11d2e;color:#fff;width:70px;height:70px" onclick="shoot()">SHOOT</button></div>
 <div style="display:flex;gap:4px"><button class="btn white" onclick="tackle()">TACKLE</button><button class="btn white" onclick="switchPlayer()">SWITCH</button></div>
@@ -37,212 +60,163 @@ canvas{display:block;margin:6px auto;border:3px solid #fff;border-radius:10px;ma
 <div id="goalPop" style="display:none;background:#22c55e;padding:20px;border-radius:12px;font-size:28px;font-weight:bold">⚽ GOOOAL!!!<br><span id="goalWho" style="font-size:16px"></span></div></div>
 
 <script>
-// ===== SOUND ENGINE - COMMENTATOR + CROWD =====
-let soundOn=true, audioCtx=null, crowdNode=null, crowdGain=null, crowdFilter=null, chantTimer=null;
-function initAudio(){
-  if(audioCtx) { if(audioCtx.state==='suspended') audioCtx.resume(); return; }
-  try{
-    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    // CROWD = filtered white noise = thousands of people cheering
-    let len=audioCtx.sampleRate*2;
-    let buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
-    let d=buf.getChannelData(0);
-    for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
-    crowdNode=audioCtx.createBufferSource(); crowdNode.buffer=buf; crowdNode.loop=true;
-    crowdFilter=audioCtx.createBiquadFilter(); crowdFilter.type='bandpass'; crowdFilter.frequency.value=800; crowdFilter.Q.value=0.6;
-    crowdGain=audioCtx.createGain(); crowdGain.gain.value=0.0;
-    crowdNode.connect(crowdFilter); crowdFilter.connect(crowdGain); crowdGain.connect(audioCtx.destination);
-    crowdNode.start();
-  }catch(e){}
-}
-function crowdLevel(level, seconds){
-  // level 0.02 = quiet murmur, 0.08 = cheering, 0.35 = GOAL ROAR
-  if(!soundOn||!audioCtx||!crowdGain) return;
-  let t=audioCtx.currentTime;
-  crowdGain.gain.cancelScheduledValues(t);
-  crowdGain.gain.linearRampToValueAtTime(level,t+0.3);
-  crowdFilter.frequency.linearRampToValueAtTime(level>0.2?1200:800,t+0.3);
-  if(seconds) setTimeout(()=>crowdLevel(0.05),seconds*1000);
-  document.getElementById('crowdTxt').innerText=level>0.2?'ROARING!!! 🔊🔊🔊':level>0.07?'Cheering Loud 🔊🔊':'Cheering 🔊';
-}
-function whistle(times){
-  if(!soundOn||!audioCtx) return;
-  for(let i=0;i<(times||1);i++){
-    setTimeout(()=>{
-      let o=audioCtx.createOscillator(),g=audioCtx.createGain();
-      o.type='square';o.frequency.value=2200;
-      g.gain.setValueAtTime(0.15,audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.4);
-      o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.4);
-    },i*500);
-  }
-}
-function drumBeat(){
-  if(!soundOn||!audioCtx) return;
-  let o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type='sine';o.frequency.value=65;g.gain.setValueAtTime(0.5,audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.25);
-  o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.25);
-}
-function startChant(){
-  stopChant();
-  chantTimer=setInterval(()=>{
-    if(!playing||!soundOn) return;
-    drumBeat(); setTimeout(drumBeat,300);
-    // crowd chant swell every 8 seconds
-    if(Math.random()<0.4){ crowdLevel(0.10,2); commentatorChant(); }
-  },4000);
-}
-function stopChant(){if(chantTimer)clearInterval(chantTimer)}
-let lastChant=0;
-function commentatorChant(){
-  if(Date.now()-lastChant<15000) return; lastChant=Date.now();
-  let chants=[
-    "The fans are singing! "+myTeam+"! "+myTeam+"!",
-    "Listen to that crowd at Namboole! Amazing atmosphere!",
-    "The "+pendingOpp+" fans are also making noise!",
-    "Drums, vuvuzelas, singing! This is Uganda football!"
-  ];
-  say(chants[Math.floor(Math.random()*chants.length)]);
-}
-// COMMENTATOR VOICE - real man speaking
-let lastSay=0;
-function say(text, force){
-  document.getElementById('commentaryBox').innerText='🎙️ Commentator: '+text;
-  if(!soundOn) return;
-  let now=Date.now();
-  if(!force && now-lastSay<2800) return;
-  lastSay=now;
-  try{
-    if(!('speechSynthesis' in window)) return;
-    speechSynthesis.cancel();
-    let u=new SpeechSynthesisUtterance(text);
-    u.rate=1.08; u.pitch=0.95; u.volume=1; // man voice
-    let voices=speechSynthesis.getVoices();
-    let v=voices.find(v=>/en[-_]GB/i.test(v.lang)&&/male|daniel|george/i.test(v.name))||voices.find(v=>/en[-_]GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||voices[0];
-    if(v)u.voice=v;
-    speechSynthesis.speak(u);
-  }catch(e){}
-}
-function toggleSound(){
-  soundOn=!soundOn; initAudio();
-  document.getElementById('soundBtn').innerText=soundOn?'🔊 SOUND: ON':'🔇 SOUND: OFF';
-  if(soundOn){crowdLevel(0.06);say('Sound on! Commentator and crowd ready!',true)}
-  else{crowdLevel(0);try{speechSynthesis.cancel()}catch(e){}}
-}
-function testVoice(){initAudio();crowdLevel(0.12,3);whistle(1);say('Welcome to Namboole Stadium! I am your commentator! Listen to the crowd cheering!',true)}
+// SOUND
+let soundOn=true,audioCtx=null,crowdGain=null,crowdFilter=null,chantTimer=null,lastSay=0;
+function initAudio(){if(audioCtx){audioCtx.resume();return}try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();let len=audioCtx.sampleRate*2,buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;let src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;crowdFilter=audioCtx.createBiquadFilter();crowdFilter.type='bandpass';crowdFilter.frequency.value=800;crowdGain=audioCtx.createGain();crowdGain.gain.value=0;src.connect(crowdFilter);crowdFilter.connect(crowdGain);crowdGain.connect(audioCtx.destination);src.start()}catch(e){}}
+function crowdLevel(l,s){if(!soundOn||!crowdGain)return;let base=STADIUMS[stadiumIdx].crowd;crowdGain.gain.linearRampToValueAtTime(l*base,audioCtx.currentTime+0.3);if(s)setTimeout(()=>crowdLevel(0.05),s*1000)}
+function whistle(n){if(!soundOn||!audioCtx)return;for(let i=0;i<n;i++)setTimeout(()=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='square';o.frequency.value=2200;g.gain.setValueAtTime(0.15,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.4);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.4)},i*500)}
+function drum(){if(!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=65;g.gain.setValueAtTime(0.5,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.25);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.25)}
+function say(t,force){document.getElementById('commentaryBox').innerText='🎙️ '+t;if(!soundOn)return;if(!force&&Date.now()-lastSay<2800)return;lastSay=Date.now();try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.rate=1.08;u.pitch=0.95;let v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function toggleSound(){soundOn=!soundOn;initAudio();document.getElementById('soundBtn').innerText=soundOn?'🔊 SOUND ON':'🔇 SOUND OFF';if(soundOn){crowdLevel(0.06);say('Sound on!',true)}else crowdLevel(0)}
+function testVoice(){initAudio();crowdLevel(0.12,3);whistle(1);say('Welcome! Commentator and crowd ready!',true)}
 document.addEventListener('click',()=>initAudio(),{once:true});
 
-// ===== GAME =====
-let myUser="",myTeam="",myPlayersData=[],pendingOpp="KCCA FC",matchType="league";
+// DATA - 1,2,3
+let myUser="",myTeam="",coins=100000,pendingOpp="KCCA FC",matchType="league";
+const STADIUMS=[
+{name:"Mandela National Stadium, Namboole",cap:"45,000",crowd:1.4},
+{name:"St Mary's Stadium, Kitende",cap:"15,000",crowd:1.0},
+{name:"MTN Omondi Stadium, Lugogo",cap:"10,000",crowd:0.8},
+{name:"Mutesa II Stadium, Wankulukuku",cap:"20,000",crowd:1.1}];
+let stadiumIdx=0;
+const WEATHERS=[
+{icon:"☀️",name:"Sunny",desc:"Perfect pitch, fast football!",friction:0.96,stamina:1,slip:0},
+{icon:"🌧️",name:"Rain",desc:"Wet pitch! Ball slides, players slip!",friction:0.985,stamina:1.2,slip:0.02},
+{icon:"🔥",name:"Hot Heat",desc:"Very hot! Stamina drops fast!",friction:0.94,stamina:2,slip:0},
+{icon:"☁️",name:"Cloudy",desc:"Cool weather, good for football",friction:0.96,stamina:0.8,slip:0}];
+let weather=WEATHERS[0];
 const NAMES=["Kato","Musa","Ssemwanga","Nsubuga","Okello","Mugerwa","Kizito","Ssali","Lubega","Muwanga","Ssenyonga"];
 const POS=[{n:1,p:'GK'},{n:2,p:'DF'},{n:3,p:'DF'},{n:4,p:'DF'},{n:5,p:'DF'},{n:6,p:'MF'},{n:7,p:'MF'},{n:8,p:'MF'},{n:11,p:'MF'},{n:9,p:'FW'},{n:10,p:'FW'}];
 const SKINS=["#3B2314","#5C3A21","#6B4423","#8D5524","#4A2C17"];
-function hideAll(){["registerScreen","home","lineupScreen","gameArea"].forEach(id=>document.getElementById(id).style.display="none")}
-function goHome(){hideAll();document.getElementById('home').style.display='block';playing=false;crowdLevel(0.02);stopChant();document.getElementById('homeTeamName').innerText=myTeam}
-function doRegister(){initAudio();myUser=document.getElementById('regName').value||"Julius";myTeam=document.getElementById('regTeam').value||"Julius Club";myPlayersData=POS.map((p,i)=>({n:p.n,pos:p.p,name:p.n===10?myUser:NAMES[i],skin:SKINS[i%5]}));goHome();say('Welcome '+myUser+'! Your team '+myTeam+' is ready!',true)}
-function testMode(){initAudio();myUser="Julius";myTeam="Julius Club";myPlayersData=POS.map((p,i)=>({n:p.n,pos:p.p,name:NAMES[i],skin:SKINS[i%5]}));goHome()}
-function showMsg(t){let m=document.getElementById('msg');m.style.display='block';m.innerText=t;setTimeout(()=>m.style.display='none',2500)}
-function law(t){document.getElementById('lawTxt').innerText=t;showMsg(t);say(t,true);referee.card=t.includes('YELLOW')?'yellow':t.includes('RED')?'red':null;referee.whistle=Date.now();
- if(t.includes('FOUL')||t.includes('YELLOW')||t.includes('RED')||t.includes('PENALTY')||t.includes('OFFSIDE')){whistle(1);crowdLevel(0.14,2)}
+let myPlayersData=[];
+function makePlayer(name,n,pos,hero){
+  let base=hero?88:70+Math.floor(Math.random()*18);
+  return {name,n,pos,skin:SKINS[Math.floor(Math.random()*5)],speed:Math.min(99,base+Math.floor(Math.random()*8)),skill:Math.min(99,base+Math.floor(Math.random()*8)),stamina:75+Math.floor(Math.random()*20),hero:!!hero,price:hero?80000:(base*600)};
 }
+let market=[
+ makePlayer("Allan Okello",10,"FW",true),makePlayer("Fahad Bayo",9,"FW",true),
+ makePlayer("Timothy Awany",4,"DF",true),makePlayer("Khalid Aucho",6,"MF",true),
+ makePlayer("Free Agent - Wasswa",7,"MF",false),makePlayer("Free Agent - Mugisha",11,"MF",false),
+ makePlayer("Yunus Sentamu",9,"FW",true),makePlayer("Isma Mugulusi",8,"MF",false)];
+let youth=[
+ makePlayer("Youth - Brian",9,"FW",false),makePlayer("Youth - Derick",7,"MF",false),
+ makePlayer("Youth - Ronald",4,"DF",false)];
+youth.forEach(p=>{p.speed-=10;p.skill-=12;p.price=8000});
 
+function updateCoins(){document.getElementById('coinsBar').innerText='💰 Coins: '+coins.toLocaleString()+' UGX • 🏟️ '+STADIUMS[stadiumIdx].name}
+function setStadium(){stadiumIdx=+document.getElementById('stadiumSel').value;updateCoins();say('Stadium selected: '+STADIUMS[stadiumIdx].name+', '+STADIUMS[stadiumIdx].cap+' fans!',true)}
+function hideAll(){["registerScreen","home","lineupScreen","gameArea","cardsScreen","marketScreen","youthScreen"].forEach(id=>document.getElementById(id).style.display="none")}
+function goHome(){hideAll();document.getElementById('home').style.display='block';playing=false;crowdLevel(0.02);if(chantTimer)clearInterval(chantTimer);document.getElementById('homeTeamName').innerText=myTeam;document.getElementById('stadiumTxt').innerText='🏟️ '+STADIUMS[stadiumIdx].name+' • '+STADIUMS[stadiumIdx].cap+' fans';updateCoins()}
+function doRegister(){initAudio();myUser=document.getElementById('regName').value||"Julius";myTeam=document.getElementById('regTeam').value||"Julius Club";
+myPlayersData=POS.map((p,i)=>makePlayer(p.n===10?myUser:NAMES[i],p.n,p.p,p.n===10||p.n===9));goHome();say('Welcome '+myUser+'! You are Local Hero number 10!',true)}
+function testMode(){myUser="Julius";myTeam="Julius Club";myPlayersData=POS.map((p,i)=>makePlayer(NAMES[i],p.n,p.p,i>=9));goHome()}
+function showMsg(t){let m=document.getElementById('msg');m.style.display='block';m.innerText=t;setTimeout(()=>m.style.display='none',2500)}
+function law(t){document.getElementById('lawTxt').innerText=t;showMsg(t);say(t,true);referee.card=t.includes('YELLOW')?'yellow':t.includes('RED')?'red':null;referee.whistle=Date.now();if(/YELLOW|RED|PENALTY|OFFSIDE/.test(t)){whistle(1);crowdLevel(0.14,2)}}
+
+// 1. PLAYER CARDS
+function cardHTML(p,btn){
+ return `<div class="card ${p.hero?'':'blue'}"><b style="font-size:18px">No.${p.n} ${p.name}</b> ${p.hero?'⭐ LOCAL HERO':''}<br>${p.pos} • 💰 ${p.price.toLocaleString()} UGX
+ <br>⚡ Speed ${p.speed}<div class="bar"><i style="width:${p.speed}%"></i></div>
+ 🎯 Skill ${p.skill}<div class="bar"><i style="width:${p.skill}%;background:#facc15"></i></div>
+ ❤️ Stamina ${p.stamina}<div class="bar"><i style="width:${p.stamina}%;background:#ef4444"></i></div>${btn||''}</div>`;
+}
+function openCards(){hideAll();document.getElementById('cardsScreen').style.display='block';document.getElementById('cardsList').innerHTML=myPlayersData.map(p=>cardHTML(p)).join('');say('Your player cards! Local Heroes have gold cards!',true)}
+// 2. MARKET + YOUTH
+function openMarket(){hideAll();document.getElementById('marketScreen').style.display='block';renderMarket()}
+function renderMarket(){
+ document.getElementById('marketList').innerHTML=market.map((p,i)=>cardHTML(p,`<button class="btn green" onclick="buyPlayer(${i})">BUY - ${p.price.toLocaleString()}</button>`)).join('')||'No players left';
+ document.getElementById('sellList').innerHTML=myPlayersData.map((p,i)=>cardHTML(p,`<button class="btn red" onclick="sellPlayer(${i})">SELL +${Math.floor(p.price*0.8).toLocaleString()}</button>`)).join('');
+ updateCoins();
+}
+function buyPlayer(i){let p=market[i];if(coins<p.price){alert('Not enough coins!');return}coins-=p.price;market.splice(i,1);
+ let weak=myPlayersData.findIndex(x=>x.pos===p.pos&&!x.hero);if(weak===-1)weak=myPlayersData.length-1;
+ p.n=myPlayersData[weak].n;myPlayersData[weak]=p;say('Transfer complete! '+p.name+' joins '+myTeam+'! Fans celebrating!',true);crowdLevel(0.18,3);renderMarket()}
+function sellPlayer(i){let p=myPlayersData[i];if(p.hero){alert('Cannot sell Local Hero!');return}coins+=Math.floor(p.price*0.8);myPlayersData[i]=makePlayer("Free Agent "+NAMES[i],p.n,p.pos,false);say(p.name+' sold!',true);renderMarket()}
+function openYouth(){hideAll();document.getElementById('youthScreen').style.display='block';renderYouth()}
+function renderYouth(){document.getElementById('youthList').innerHTML=youth.map((p,i)=>cardHTML(p,`<button class="btn green" onclick="promoteYouth(${i})">PROMOTE TO TEAM - ${p.price}</button>`)).join('');updateCoins()}
+function promoteYouth(i){let p=youth[i];if(coins<p.price){alert('No coins');return}coins-=p.price;youth.splice(i,1);let w=myPlayersData.findIndex(x=>x.pos===p.pos&&!x.hero);if(w<0)w=6;p.n=myPlayersData[w].n;myPlayersData[w]=p;say('Youth star '+p.name+' promoted!',true);renderYouth()}
+function scoutYouth(){if(coins<5000){alert('No coins');return}coins-=5000;let names=["Alex","Brian","Kevin","Shafik","Ivan","Godfrey"];let p=makePlayer("Youth - "+names[Math.floor(Math.random()*names.length)],9,["FW","MF","DF"][Math.floor(Math.random()*3)],false);p.price=8000;youth.push(p);renderYouth()}
+function trainTeam(){if(coins<3000){alert('Need 3,000 to train');return}coins-=3000;myPlayersData.forEach(p=>{p.speed=Math.min(99,p.speed+1);p.skill=Math.min(99,p.skill+1);p.stamina=Math.max(50,p.stamina-5)});updateCoins();say('Training done! Speed and skill up! Stamina down, rest before match!',true);alert('🏋️ Training done! +1 Speed +1 Skill for all!')}
+
+// GAME
 let playing=false,scoreMy=0,scoreOpp=0,half=1,minute=0,joyX=0,joyY=0,ballX=180,ballY=230,bvx=0,bvy=0,hasBall=true,controlled=10,oppPassTimer=0,fanJump=0,lastTouch='my';
 let canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),myPlayers=[],oppPlayers=[];
-let referee={x:180,y:180,run:0,card:null,whistle:0};
-let linesman1={x:180,y:108,run:0,flag:0},linesman2={x:180,y:342,run:0,flag:0};
+let referee={x:180,y:180,run:0,card:null,whistle:0},linesman1={x:180,y:108,run:0,flag:0},linesman2={x:180,y:342,run:0,flag:0};
 const MY_FORM=[{x:32,y:230,n:1,minX:20,maxX:45},{x:90,y:160,n:2,minX:55,maxX:135},{x:90,y:205,n:3,minX:55,maxX:135},{x:90,y:255,n:4,minX:55,maxX:135},{x:90,y:300,n:5,minX:55,maxX:135},{x:150,y:160,n:6,minX:110,maxX:220},{x:150,y:205,n:7,minX:110,maxX:220},{x:150,y:255,n:8,minX:110,maxX:220},{x:150,y:300,n:11,minX:110,maxX:220},{x:215,y:200,n:9,minX:165,maxX:340},{x:215,y:265,n:10,minX:165,maxX:340}];
 const OPP_FORM=[{x:328,y:230,n:1,minX:315,maxX:340},{x:270,y:160,n:2,minX:225,maxX:305},{x:270,y:205,n:3,minX:225,maxX:305},{x:270,y:255,n:4,minX:225,maxX:305},{x:270,y:300,n:5,minX:225,maxX:305},{x:210,y:160,n:6,minX:140,maxX:250},{x:210,y:205,n:7,minX:140,maxX:250},{x:210,y:255,n:8,minX:140,maxX:250},{x:210,y:300,n:11,minX:140,maxX:250},{x:145,y:200,n:9,minX:20,maxX:195},{x:145,y:265,n:10,minX:20,maxX:195}];
 function buildTeams(kickTo){
  let o=["Kato","Musa","Okello","Kizito","Ssali","Lubega","Muwanga","Ssenyonga","Nsubuga","Mugerwa","Ssemwanga"];
- myPlayers=MY_FORM.map((f,i)=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,name:myPlayersData[i].name,skin:myPlayersData[i].skin,minX:f.minX,maxX:f.maxX,hasBall:false,run:Math.random()*6,yellow:0,sentOff:false,dir:1}));
- oppPlayers=OPP_FORM.map((f,i)=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,name:o[i],skin:SKINS[(i+2)%5],minX:f.minX,maxX:f.maxX,hasBall:false,run:Math.random()*6,yellow:0,sentOff:false,dir:-1}));
+ myPlayers=MY_FORM.map((f,i)=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,name:myPlayersData[i].name,skin:myPlayersData[i].skin,speed:myPlayersData[i].speed,skill:myPlayersData[i].skill,stamina:myPlayersData[i].stamina,hero:myPlayersData[i].hero,minX:f.minX,maxX:f.maxX,hasBall:false,run:Math.random()*6,yellow:0,sentOff:false,dir:1}));
+ oppPlayers=OPP_FORM.map((f,i)=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,name:o[i],skin:SKINS[(i+2)%5],speed:75,skill:75,stamina:85,minX:f.minX,maxX:f.maxX,hasBall:false,run:Math.random()*6,yellow:0,sentOff:false,dir:-1}));
  ballX=180;ballY=230;bvx=0;bvy=0;hasBall=true;
  if(kickTo==='opp'){oppPlayers[10].x=188;oppPlayers[10].y=230;oppPlayers[10].hasBall=true}else{myPlayers[10].x=172;myPlayers[10].y=230;myPlayers[10].hasBall=true;controlled=10}
 }
-function startMatch(opp,type){initAudio();pendingOpp=opp;matchType=type;hideAll();document.getElementById('lineupScreen').style.display='block';
-document.getElementById('lineHomeName').innerText=myTeam;document.getElementById('lineHome').innerHTML=myPlayersData.map(p=>"<div>👤 No."+p.n+" "+p.pos+" - "+p.name+"</div>").join('');
-let o=["Kato","Musa","Okello","Kizito","Ssali","Lubega","Muwanga","Ssenyonga","Nsubuga","Mugerwa","Ssemwanga"];
-document.getElementById('lineAwayName').innerText=opp;document.getElementById('lineAway').innerHTML=POS.map((p,i)=>"<div>👤 No."+p.n+" "+p.p+" - "+o[i]+"</div>").join('');
-crowdLevel(0.07);say('Line up ready! '+myTeam+' against '+opp+'! The crowd is already singing!',true)}
-function kickOff(){initAudio();hideAll();document.getElementById('gameArea').style.display='block';document.getElementById('controls').style.display='flex';
-scoreMy=0;scoreOpp=0;half=1;minute=0;playing=true;buildTeams('my');updateScore();
-crowdLevel(0.16,4);whistle(1);startChant();
-say('Welcome to Namboole Stadium! '+myTeam+' versus '+pendingOpp+'! The referee blows the whistle! Kick off! Listen to that crowd!',true);
-requestAnimationFrame(gameLoop)}
+function startMatch(opp,type){initAudio();pendingOpp=opp;matchType=type;
+ weather=WEATHERS[Math.floor(Math.random()*WEATHERS.length)]; // 3. WEATHER random
+ hideAll();document.getElementById('lineupScreen').style.display='block';
+ document.getElementById('weatherTxt').innerText=weather.icon+' Weather: '+weather.name+' - '+weather.desc;
+ document.getElementById('venueTxt').innerText='🏟️ '+STADIUMS[stadiumIdx].name+' • '+STADIUMS[stadiumIdx].cap+' fans cheering';
+ document.getElementById('lineHome').innerHTML=myPlayersData.map(p=>cardHTML(p)).join('');
+ crowdLevel(0.08);say('Welcome to '+STADIUMS[stadiumIdx].name+'! Weather is '+weather.name+'! '+weather.desc,true)}
+function kickOff(){hideAll();document.getElementById('gameArea').style.display='block';document.getElementById('controls').style.display='flex';
+ scoreMy=0;scoreOpp=0;half=1;minute=0;playing=true;buildTeams('my');updateScore();
+ document.getElementById('weatherBar').innerText=weather.icon+' '+weather.name+' • 🏟️ '+STADIUMS[stadiumIdx].cap;
+ crowdLevel(0.16,4);whistle(1);
+ chantTimer=setInterval(()=>{if(playing){drum();setTimeout(drum,300);if(Math.random()<0.35)crowdLevel(0.11,2)}},4000);
+ say('Kick off at '+STADIUMS[stadiumIdx].name+'! '+myTeam+' versus '+pendingOpp+'! Crowd roaring!',true);requestAnimationFrame(gameLoop)}
 function halfName(){return half===1?'1st HALF':half===2?'2nd HALF':half===3?'EXTRA 1':'EXTRA 2'}
 function updateScore(){document.getElementById('scoreHome').innerText=myTeam+' '+scoreMy;document.getElementById('scoreAway').innerText=scoreOpp+' '+pendingOpp;document.getElementById('scoreTime').innerText=halfName()+' '+minute+"'";
-let h=myPlayers.find(p=>p.hasBall)||oppPlayers.find(p=>p.hasBall);document.getElementById('ballOwnerTxt').innerText=h?h.name:'Loose'}
-setInterval(()=>{if(!playing)return;minute++;updateScore();
-if(minute===15||minute===30)say(minute+' minutes played. '+myTeam+' '+scoreMy+', '+pendingOpp+' '+scoreOpp+'. The crowd wants a goal!');
+let h=myPlayers.find(p=>p.hasBall)||oppPlayers.find(p=>p.hasBall);document.getElementById('ballOwnerTxt').innerText=h?(h.hero?'⭐ ':'')+h.name:'Loose'}
+setInterval(()=>{if(!playing)return;minute++;myPlayers.forEach(p=>p.stamina=Math.max(30,p.stamina-weather.stamina));updateScore();
+if(weather.name==='Rain'&&minute===10)say('Rain making pitch slippery! Players careful!',true);
+if(weather.name==='Hot Heat'&&minute===20)say('Heat is strong! Players tired, stamina dropping!',true);
 let limit=half<=2?45:15;
 if(minute>=limit){
- if(half===1){half=2;minute=0;playing=false;whistle(2);crowdLevel(0.12,3);say('Half time! '+scoreMy+' - '+scoreOpp+'! Fans applauding both teams!',true);alert('⏸️ HALF TIME '+scoreMy+'-'+scoreOpp);buildTeams('opp');playing=true;whistle(1);crowdLevel(0.14,3);say('Second half kick off! '+pendingOpp+' to start!',true);requestAnimationFrame(gameLoop)}
- else if(half===2){if(matchType==='cup'&&scoreMy===scoreOpp){half=3;minute=0;playing=false;whistle(3);say('Full time draw! We go to extra time! Crowd on their feet!',true);alert('EXTRA TIME!');buildTeams('my');playing=true;requestAnimationFrame(gameLoop)}else endMatch()}
- else if(half===3){half=4;minute=0;playing=false;alert('EXTRA TIME HALF');buildTeams('opp');playing=true;say('Extra time second half!',true);requestAnimationFrame(gameLoop)}
+ if(half===1){half=2;minute=0;playing=false;whistle(2);say('Half time '+scoreMy+'-'+scoreOpp,true);alert('HALF TIME');myPlayersData.forEach(p=>p.stamina=Math.min(100,p.stamina+20));buildTeams('opp');playing=true;whistle(1);say('Second half!',true);requestAnimationFrame(gameLoop)}
+ else if(half===2){if(matchType==='cup'&&scoreMy===scoreOpp){half=3;minute=0;playing=false;alert('EXTRA TIME');buildTeams('my');playing=true;requestAnimationFrame(gameLoop)}else endMatch()}
+ else if(half===3){half=4;minute=0;playing=false;alert('EXTRA HALF');buildTeams('opp');playing=true;requestAnimationFrame(gameLoop)}
  else endMatch();
 }},1000);
-function endMatch(){playing=false;whistle(3);crowdLevel(0.25,5);stopChant();let w=scoreMy>scoreOpp?myTeam:scoreOpp>scoreMy?pendingOpp:'DRAW';say('Full time! '+myTeam+' '+scoreMy+', '+pendingOpp+' '+scoreOpp+'! Winner is '+w+'! Fans celebrating!',true);alert('🏁 FULL TIME '+scoreMy+'-'+scoreOpp+' WINNER: '+w);goHome()}
-function isOffside(player,team){if(team==='my'){let d=oppPlayers.filter(p=>!p.sentOff).sort((a,b)=>b.x-a.x);return player.x>d[1].x&&player.x>180}let d=myPlayers.filter(p=>!p.sentOff).sort((a,b)=>a.x-b.x);return player.x<d[1].x&&player.x<180}
-function restart(type,team,x,y){hasBall=true;myPlayers.forEach(p=>p.hasBall=false);oppPlayers.forEach(p=>p.hasBall=false);ballX=x;ballY=y;bvx=0;bvy=0;
-let list=team==='my'?myPlayers:oppPlayers;let p=list.filter(q=>!q.sentOff&&q.n!==1).sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0];
-p.x=x;p.y=y;p.hasBall=true;if(team==='my')controlled=myPlayers.indexOf(p);
-if(type.includes('THROW')||type.includes('OFFSIDE')||type.includes('CORNER')){if(y<230)linesman1.flag=Date.now();else linesman2.flag=Date.now()}
-law(type+' for '+(team==='my'?myTeam:pendingOpp)+'!')}
-function showGoal(who){let g=document.getElementById('goalPop');document.getElementById('goalWho').innerText=who;g.style.display='block';fanJump=120;setTimeout(()=>g.style.display='none',3000);
-crowdLevel(0.38,6); // GOAL ROAR - spectators heard!
-for(let i=0;i<6;i++)setTimeout(drumBeat,i*250);
-law('GOOOOAL! GOOOAL! '+who+'! The crowd goes wild! Listen to them!');buildTeams(who.includes(myTeam)?'opp':'my')}
-function autoSwitch(){let h=myPlayers.findIndex(p=>p.hasBall&&p.n!==1);if(h!==-1){controlled=h;return}if(!hasBall){let best=1,bd=9999;myPlayers.forEach((p,i)=>{if(i===0||p.sentOff)return;let d=Math.hypot(ballX-p.x,ballY-p.y);if(d<bd){bd=d;best=i}});controlled=best}}
-function switchPlayer(){controlled=(controlled+1)%11;if(!controlled)controlled=1;say('Now controlling '+myPlayers[controlled].name)}
-function tackle(){let me=myPlayers[controlled];let op=oppPlayers.find(p=>p.hasBall);if(!op)return;
-if(Math.hypot(me.x-op.x,me.y-op.y)<38){
- if(Math.random()<0.6){op.hasBall=false;me.hasBall=true;hasBall=true;crowdLevel(0.10,2);say('Great tackle by '+me.name+'! Crowd applauds!')}
- else{me.yellow++;
-  if(me.x<57&&me.y>180&&me.y<280){law('PENALTY! Foul in the box! Referee points to the spot! Crowd shouting!');restart('PENALTY','opp',60,230)}
-  else if(me.yellow>=2){me.sentOff=true;me.x=1000;law('RED CARD! '+me.name+' is sent off!');restart('FREE KICK','opp',op.x,op.y)}
-  else{law('YELLOW CARD! Foul by '+me.name+'!');restart('FREE KICK','opp',op.x,op.y)}
- }}}
-function passBall(){let me=myPlayers[controlled];if(!me.hasBall)return;let mates=myPlayers.filter((p,i)=>i!==controlled&&p.n!==1&&!p.sentOff);let best=mates[Math.floor(Math.random()*mates.length)];
-if(isOffside(best,'my')){restart('OFFSIDE! Linesman flag up!','opp',best.x,best.y);return}
-hasBall=false;me.hasBall=false;lastTouch='my';bvx=(best.x-ballX)/6;bvy=(best.y-ballY)/6;say(me.name+' passes to '+best.name+'. Nice football!')}
-function shoot(){let me=myPlayers[controlled];if(!me.hasBall)return;hasBall=false;me.hasBall=false;lastTouch='my';bvx=11;bvy=(230-ballY)/18;crowdLevel(0.16,2);say(me.name+' SHOOTS! Crowd holds breath!',true)}
+function endMatch(){playing=false;whistle(3);crowdLevel(0.25,5);let prize=scoreMy>scoreOpp?20000:scoreMy===scoreOpp?8000:3000;coins+=prize;say('Full time! You win '+prize+' coins prize money!',true);alert('FULL TIME '+scoreMy+'-'+scoreOpp+'\n💰 Prize: '+prize);goHome()}
+function isOffside(p,t){if(t==='my'){let d=oppPlayers.filter(x=>!x.sentOff).sort((a,b)=>b.x-a.x);return p.x>d[1].x&&p.x>180}let d=myPlayers.filter(x=>!x.sentOff).sort((a,b)=>a.x-b.x);return p.x<d[1].x&&p.x<180}
+function restart(type,team,x,y){hasBall=true;myPlayers.forEach(p=>p.hasBall=false);oppPlayers.forEach(p=>p.hasBall=false);ballX=x;ballY=y;bvx=0;bvy=0;let list=team==='my'?myPlayers:oppPlayers;let p=list.filter(q=>!q.sentOff&&q.n!==1).sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0];p.x=x;p.y=y;p.hasBall=true;if(team==='my')controlled=myPlayers.indexOf(p);if(/THROW|OFFSIDE|CORNER/.test(type)){if(y<230)linesman1.flag=Date.now();else linesman2.flag=Date.now()}law(type+' for '+(team==='my'?myTeam:pendingOpp))}
+function showGoal(who){document.getElementById('goalWho').innerText=who;document.getElementById('goalPop').style.display='block';fanJump=120;setTimeout(()=>document.getElementById('goalPop').style.display='none',3000);crowdLevel(0.38,6);for(let i=0;i<6;i++)setTimeout(drum,i*250);law('GOOOAL! '+who+'! Crowd at '+STADIUMS[stadiumIdx].name+' goes wild!');buildTeams(who.includes(myTeam)?'opp':'my')}
+function autoSwitch(){let h=myPlayers.findIndex(p=>p.hasBall&&p.n!==1);if(h!==-1){controlled=h;return}if(!hasBall){let best=1,bd=9999;myPlayers.forEach((p,i)=>{if(i&&!p.sentOff){let d=Math.hypot(ballX-p.x,ballY-p.y);if(d<bd){bd=d;best=i}}});controlled=best}}
+function switchPlayer(){controlled=(controlled+1)%11;if(!controlled)controlled=1;say(myPlayers[controlled].name+' speed '+myPlayers[controlled].speed)}
+function tackle(){let me=myPlayers[controlled],op=oppPlayers.find(p=>p.hasBall);if(!op)return;if(Math.hypot(me.x-op.x,me.y-op.y)<38){
+ if(Math.random()<0.4+me.skill/200){op.hasBall=false;me.hasBall=true;hasBall=true;say('Great tackle by '+me.name+'!')}
+ else{me.yellow++;if(me.x<57&&me.y>180&&me.y<280){law('PENALTY!');restart('PENALTY','opp',60,230)}else if(me.yellow>=2){me.sentOff=true;me.x=1000;law('RED CARD '+me.name);restart('FREE KICK','opp',op.x,op.y)}else{law('YELLOW CARD '+me.name);restart('FREE KICK','opp',op.x,op.y)}}}}
+function passBall(){let me=myPlayers[controlled];if(!me.hasBall)return;let mates=myPlayers.filter((p,i)=>i!==controlled&&p.n!==1&&!p.sentOff);let best=mates[Math.floor(Math.random()*mates.length)];if(isOffside(best,'my')){restart('OFFSIDE','opp',best.x,best.y);return}hasBall=false;me.hasBall=false;lastTouch='my';bvx=(best.x-ballX)/6;bvy=(best.y-ballY)/6;say(me.name+' passes to '+best.name)}
+function shoot(){let me=myPlayers[controlled];if(!me.hasBall)return;hasBall=false;me.hasBall=false;lastTouch='my';let power=8+me.skill/12;bvx=power;bvy=(230-ballY)/18+(Math.random()-0.5)*(100-me.skill)/25;crowdLevel(0.16,2);say((me.hero?'Local Hero ':'')+me.name+' SHOOTS!',true)}
 function separate(list){for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){let a=list[i],b=list[j];if(a.sentOff||b.sentOff)continue;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<30&&d>0.1){let push=30-d,nx=dx/d,ny=dy/d;a.x-=nx*push;a.y-=ny*push;b.x+=nx*push;b.y+=ny*push;a.x=Math.max(a.minX,Math.min(a.maxX,a.x));b.x=Math.max(b.minX,Math.min(b.maxX,b.x))}}}
 
 function gameLoop(){
-if(!playing)return;autoSwitch();
-let me=myPlayers[controlled];
-if(me&&!me.sentOff){let ox=me.x;me.x=Math.max(me.minX,Math.min(me.maxX,me.x+joyX*3.4));me.y=Math.max(130,Math.min(330,me.y+joyY*3.4));me.dir=me.x>ox?1:me.x<ox?-1:me.dir;me.run+=(joyX||joyY)?0.6:0.05}
+if(!playing)return;autoSwitch();let me=myPlayers[controlled];
+if(me&&!me.sentOff){let spd=(2.2+me.speed/28)*(me.stamina/100+0.4); // speed card matters!
+ if(weather.slip&&Math.random()<weather.slip){me.x+= (Math.random()-0.5)*10;say(me.name+' slips in rain!')}
+ let ox=me.x;me.x=Math.max(me.minX,Math.min(me.maxX,me.x+joyX*spd));me.y=Math.max(130,Math.min(330,me.y+joyY*spd));me.dir=me.x>ox?1:me.x<ox?-1:me.dir;me.run+=(joyX||joyY)?0.6:0.05}
 if(hasBall){let h=myPlayers.find(p=>p.hasBall)||oppPlayers.find(p=>p.hasBall);if(h){ballX=h.x+10;ballY=h.y+12;lastTouch=myPlayers.includes(h)?'my':'opp'}
-if(myPlayers[0].hasBall){myPlayers[0].hasBall=false;hasBall=false;bvx=7;say('Goalkeeper kicks it out!')}
-if(oppPlayers[0].hasBall){oppPlayers[0].hasBall=false;hasBall=false;bvx=-7}}
-else{ballX+=bvx;ballY+=bvy;bvx*=0.96;bvy*=0.96;
-let all=[...myPlayers.map(p=>({p,t:'my'})),...oppPlayers.map(p=>({p,t:'opp'}))];let near=null,nd=9999;
-all.forEach(o=>{if(o.p.sentOff)return;let d=Math.hypot(ballX-o.p.x,ballY-(o.p.y+12));if(d<32&&d<nd){nd=d;near=o}});
-if(near){hasBall=true;myPlayers.forEach(x=>x.hasBall=false);oppPlayers.forEach(x=>x.hasBall=false);near.p.hasBall=true;lastTouch=near.t}
+if(myPlayers[0].hasBall){myPlayers[0].hasBall=false;hasBall=false;bvx=7}if(oppPlayers[0].hasBall){oppPlayers[0].hasBall=false;hasBall=false;bvx=-7}}
+else{ballX+=bvx;ballY+=bvy;bvx*=weather.friction;bvy*=weather.friction; // weather affects ball
+let all=[...myPlayers,...oppPlayers];let near=null,nd=9999;all.forEach(p=>{if(p.sentOff)return;let d=Math.hypot(ballX-p.x,ballY-(p.y+12));if(d<32&&d<nd){nd=d;near=p}});
+if(near){hasBall=true;all.forEach(x=>x.hasBall=false);near.hasBall=true;lastTouch=myPlayers.includes(near)?'my':'opp'}
 if(ballX>348&&ballY>195&&ballY<265){scoreMy++;updateScore();showGoal(myTeam+' '+scoreMy+'-'+scoreOpp);return requestAnimationFrame(gameLoop)}
 if(ballX<12&&ballY>195&&ballY<265){scoreOpp++;updateScore();showGoal(pendingOpp+' '+scoreMy+'-'+scoreOpp);return requestAnimationFrame(gameLoop)}
 if(ballY<122||ballY>338)restart('THROW-IN',lastTouch==='my'?'opp':'my',Math.max(25,Math.min(335,ballX)),ballY<122?132:328);
-else if(ballX>352){crowdLevel(0.12,2);say('Ooooh! So close! Crowd reacts!');restart(lastTouch==='my'?'GOAL KICK':'CORNER KICK',lastTouch==='my'?'opp':'my',lastTouch==='my'?320:340,lastTouch==='my'?230:135)}
-else if(ballX<8)restart(lastTouch==='opp'?'GOAL KICK':'CORNER KICK',lastTouch==='opp'?'my':'opp',lastTouch==='opp'?40:20,lastTouch==='opp'?230:135);
-}
+else if(ballX>352)restart(lastTouch==='my'?'GOAL KICK':'CORNER KICK',lastTouch==='my'?'opp':'my',lastTouch==='my'?320:340,lastTouch==='my'?230:135);
+else if(ballX<8)restart(lastTouch==='opp'?'GOAL KICK':'CORNER KICK',lastTouch==='opp'?'my':'opp',lastTouch==='opp'?40:20,lastTouch==='opp'?230:135);}
 if(fanJump>0)fanJump--;
 referee.x+=((ballX-30)-referee.x)*0.05;referee.y+=((ballY-50)-referee.y)*0.05;referee.run+=0.3;
-let oppDefs=oppPlayers.filter(p=>!p.sentOff).sort((a,b)=>b.x-a.x);linesman1.x+=(oppDefs[1].x-linesman1.x)*0.1;linesman1.run+=0.3;
-let myDefs=myPlayers.filter(p=>!p.sentOff).sort((a,b)=>a.x-b.x);linesman2.x+=(myDefs[1].x-linesman2.x)*0.1;linesman2.run+=0.3;
-let myPress=null,md=9999;myPlayers.forEach((p,i)=>{if(i===controlled||i===0||p.hasBall||p.sentOff)return;let d=Math.hypot(ballX-p.x,ballY-p.y);if(d<md){md=d;myPress=p}});
-myPlayers.forEach((p,i)=>{if(i===controlled||p.sentOff)return;p.run+=0.3;if(p.hasBall)return;
-if(p.n===1){p.y+=(Math.max(195,Math.min(265,ballY))-p.y)*0.15;return}
+let od=oppPlayers.filter(p=>!p.sentOff).sort((a,b)=>b.x-a.x);linesman1.x+=(od[1].x-linesman1.x)*0.1;linesman1.run+=0.3;
+let md2=myPlayers.filter(p=>!p.sentOff).sort((a,b)=>a.x-b.x);linesman2.x+=(md2[1].x-linesman2.x)*0.1;linesman2.run+=0.3;
+let myPress=null,md=9999;myPlayers.forEach((p,i)=>{if(i===controlled||!i||p.hasBall||p.sentOff)return;let d=Math.hypot(ballX-p.x,ballY-p.y);if(d<md){md=d;myPress=p}});
+myPlayers.forEach((p,i)=>{if(i===controlled||p.sentOff)return;p.run+=0.3;if(p.hasBall)return;if(p.n===1){p.y+=(Math.max(195,Math.min(265,ballY))-p.y)*0.15;return}
 let tx=p.hx+(ballX-180)*0.3,ty=p.hy+(ballY-230)*0.3;if(p===myPress&&Math.hypot(ballX-p.x,ballY-p.y)<110){tx=ballX;ty=ballY}
-p.dir=tx>p.x?1:-1;p.x+=(tx-p.x)*0.08;p.y+=(ty-p.y)*0.08;p.x=Math.max(p.minX,Math.min(p.maxX,p.x));p.y=Math.max(130,Math.min(330,p.y))});
+p.dir=tx>p.x?1:-1;p.x+=(tx-p.x)*(0.05+p.speed/1200);p.y+=(ty-p.y)*0.08;p.x=Math.max(p.minX,Math.min(p.maxX,p.x));p.y=Math.max(130,Math.min(330,p.y))});
 let oppPress=oppPlayers.filter(p=>p.n!==1&&!p.sentOff).sort((a,b)=>Math.hypot(ballX-a.x,ballY-a.y)-Math.hypot(ballX-b.x,ballY-b.y))[0];
 oppPlayers.forEach(op=>{if(op.sentOff)return;op.run+=0.3;
-if(op.hasBall){oppPassTimer++;
-if(oppPassTimer>50&&op.n!==1){oppPassTimer=0;let mates=oppPlayers.filter(p=>p!==op&&p.n!==1);let target=mates[Math.floor(Math.random()*mates.length)];
-if(isOffside(target,'opp')){restart('OFFSIDE! Linesman flag!','my',target.x,target.y);return}
-hasBall=false;op.hasBall=false;lastTouch='opp';bvx=(target.x-ballX)/5;bvy=(target.y-ballY)/5;say(pendingOpp+' passing... '+target.name+' on the ball');return}
-op.dir=-1;op.x=Math.max(op.minX,Math.min(op.maxX,op.x-1.6));op.y+=(230-op.y)*0.02;
-if(op.x<110&&Math.random()<0.03){hasBall=false;op.hasBall=false;bvx=-10;bvy=(230-op.y)/18;crowdLevel(0.15,2);say('Opponent shoots! Danger!')}return}
+if(op.hasBall){oppPassTimer++;if(oppPassTimer>50&&op.n!==1){oppPassTimer=0;let mates=oppPlayers.filter(p=>p!==op&&p.n!==1);let target=mates[Math.floor(Math.random()*mates.length)];if(isOffside(target,'opp')){restart('OFFSIDE','my',target.x,target.y);return}hasBall=false;op.hasBall=false;lastTouch='opp';bvx=(target.x-ballX)/5;bvy=(target.y-ballY)/5;say(pendingOpp+' passing to '+target.name);return}
+op.dir=-1;op.x=Math.max(op.minX,Math.min(op.maxX,op.x-1.6));op.y+=(230-op.y)*0.02;if(op.x<110&&Math.random()<0.03){hasBall=false;op.hasBall=false;bvx=-10;bvy=(230-op.y)/18;say('Opponent shoots!')}return}
 if(op.n===1){op.y+=(Math.max(195,Math.min(265,ballY))-op.y)*0.15;return}
 let tx=op.hx+(ballX-180)*0.3,ty=op.hy+(ballY-230)*0.3;if(op===oppPress){tx=ballX;ty=ballY}
 op.dir=tx>op.x?1:-1;op.x+=(tx-op.x)*0.07;op.y+=(ty-op.y)*0.07;op.x=Math.max(op.minX,Math.min(op.maxX,op.x));op.y=Math.max(130,Math.min(330,op.y))});
@@ -250,66 +224,40 @@ separate(myPlayers);separate(oppPlayers);draw();updateScore();requestAnimationFr
 }
 
 let crowd=[];for(let i=0;i<500;i++)crowd.push({x:Math.random()*360,y:Math.random(),c:['#dc2626','#facc15','#fff','#1e40af','#000','#22c55e'][i%6],s:SKINS[i%5],p:Math.random()*6});
-function drawSpectators(){
- ctx.fillStyle="#1e3a5f";ctx.fillRect(0,0,360,100);
- ctx.fillStyle="#000";ctx.fillRect(0,0,360,16);ctx.fillStyle="#facc15";ctx.font="bold 10px Arial";ctx.textAlign="center";ctx.fillText("🏟️ NAMBOOLE • 🎙️ LIVE COMMENTARY • 🔊 CROWD",180,12);
- for(let tier=0;tier<4;tier++){ctx.fillStyle=tier%2?"#334155":"#475569";ctx.fillRect(0,18+tier*18,360,18);
-  crowd.forEach(f=>{if(Math.floor(f.y*4)!==tier)return;let fy=28+tier*18;let jump=fanJump>0?Math.sin(Date.now()/100+f.p)*5-4:Math.sin(Date.now()/350+f.p)*1.5;
-   ctx.fillStyle=f.s;ctx.beginPath();ctx.arc(f.x,fy-6+jump,3,0,7);ctx.fill();
-   ctx.fillStyle=f.c;ctx.fillRect(f.x-3,fy-3+jump,6,7);
-   ctx.strokeStyle=f.s;ctx.lineWidth=2;ctx.beginPath();
-   if(fanJump>0||Math.sin(Date.now()/400+f.p)>0.7){ctx.moveTo(f.x-3,fy-2+jump);ctx.lineTo(f.x-7,fy-10+jump);ctx.moveTo(f.x+3,fy-2+jump);ctx.lineTo(f.x+7,fy-10+jump)}
-   else{ctx.moveTo(f.x-3,fy-2+jump);ctx.lineTo(f.x-5,fy+3+jump);ctx.moveTo(f.x+3,fy-2+jump);ctx.lineTo(f.x+5,fy+3+jump)}
-   ctx.stroke()})}
- ctx.fillStyle="#dc2626";ctx.fillRect(5,92,80,14);ctx.fillStyle="#fff";ctx.font="bold 9px Arial";ctx.fillText(myTeam,45,102);
- ctx.fillStyle="#1e40af";ctx.fillRect(275,92,80,14);ctx.fillStyle="#fff";ctx.fillText(pendingOpp,315,102);
-}
-function drawHuman(x,y,opt){
- ctx.save();ctx.translate(x,y);let run=opt.run||0,sw=Math.sin(run*2)*7,sw2=Math.cos(run*2)*7,dir=opt.dir||1;
- ctx.fillStyle="rgba(0,0,0,.4)";ctx.beginPath();ctx.ellipse(0,22,14,4,0,0,7);ctx.fill();
- ctx.lineCap="round";
- ctx.strokeStyle=opt.skin;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-3,8);ctx.lineTo(-3+sw,15);ctx.stroke();
- ctx.strokeStyle=opt.socks;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-3+sw,15);ctx.lineTo(-3+sw2,21);ctx.stroke();
- ctx.fillStyle="#111";ctx.fillRect(-6+sw2,20,8,3);
- ctx.strokeStyle=opt.skin;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(3,8);ctx.lineTo(3-sw,15);ctx.stroke();
- ctx.strokeStyle=opt.socks;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(3-sw,15);ctx.lineTo(3-sw2,21);ctx.stroke();
- ctx.fillStyle="#111";ctx.fillRect(0-sw2,20,8,3);
- ctx.fillStyle=opt.shorts;ctx.fillRect(-8,2,16,8);
- ctx.fillStyle=opt.kit;ctx.beginPath();ctx.moveTo(-9,-12);ctx.lineTo(9,-12);ctx.lineTo(7,3);ctx.lineTo(-7,3);ctx.closePath();ctx.fill();
- if(opt.stripe){ctx.fillStyle="#fff";ctx.fillRect(-9,-6,18,3)}
- ctx.strokeStyle=opt.skin;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-8,-10);ctx.lineTo(-11+sw2,-1);ctx.stroke();ctx.beginPath();ctx.moveTo(8,-10);ctx.lineTo(11-sw2,-1);ctx.stroke();
- ctx.fillStyle=opt.skin;ctx.fillRect(-2,-15,4,4);ctx.beginPath();ctx.ellipse(0,-20,6,7,0,0,7);ctx.fill();
- ctx.fillStyle="#000";ctx.beginPath();ctx.ellipse(0,-24,6,4,0,Math.PI,Math.PI*2);ctx.fill();
- ctx.fillStyle="#fff";ctx.font="bold 10px Arial";ctx.textAlign="center";if(opt.num)ctx.fillText(opt.num,0,-2);
- ctx.font="bold 7px Arial";ctx.fillText(opt.name||"",0,34);
- if(opt.isGK)ctx.fillText("GK 🧤",0,-30);
- if(opt.isYou){ctx.strokeStyle="#FFD700";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-2,20,0,7);ctx.stroke()}
- if(opt.card){ctx.fillStyle=opt.card==='yellow'?'#facc15':'#dc2626';ctx.fillRect(10,-22,8,11)}
- if(opt.isLinesman){let up=opt.flagUp;ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();if(up){ctx.moveTo(11,-1);ctx.lineTo(11,-22)}else{ctx.moveTo(11,-1);ctx.lineTo(16,8)}ctx.stroke();ctx.fillStyle="#facc15";if(up)ctx.fillRect(11,-22,12,8);else ctx.fillRect(14,4,10,7)}
- ctx.restore();
-}
-function draw(){
- ctx.clearRect(0,0,360,380);drawSpectators();
- for(let s=0;s<8;s++){ctx.fillStyle=s%2?"#278a3f":"#32a852";ctx.fillRect(10+s*42.5,115,42.5,225)}
- ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(10,115,340,225);
- ctx.beginPath();ctx.moveTo(180,115);ctx.lineTo(180,340);ctx.stroke();
- ctx.beginPath();ctx.arc(180,227,38,0,7);ctx.stroke();
- ctx.strokeRect(10,177,48,100);ctx.strokeRect(302,177,48,100);ctx.strokeRect(10,202,20,50);ctx.strokeRect(330,202,20,50);
- ctx.fillStyle="#fff";ctx.fillRect(0,195,10,70);ctx.fillRect(350,195,10,70);
- let allDraw=[
-  ...oppPlayers.filter(p=>!p.sentOff).map(p=>({y:p.y,fn:()=>drawHuman(p.x,p.y,{kit:p.n===1?"#FF1493":"#1e40af",shorts:"#fff",socks:"#1e40af",skin:p.skin,num:p.n,name:p.name,run:p.run,dir:p.dir,isGK:p.n===1,stripe:true})})),
-  ...myPlayers.filter(p=>!p.sentOff).map((p,i)=>({y:p.y,fn:()=>drawHuman(p.x,p.y,{kit:p.n===1?"#FFD700":"#dc2626",shorts:"#fff",socks:"#dc2626",skin:p.skin,num:p.n,name:p.name,run:p.run,dir:p.dir,isGK:p.n===1,isYou:i===controlled,stripe:true})})),
-  {y:referee.y,fn:()=>drawHuman(referee.x,referee.y,{kit:"#000",shorts:"#000",socks:"#000",skin:"#5C3A21",name:"🧑‍⚖️ REF",run:referee.run,dir:1,card:Date.now()-referee.whistle<3000?referee.card:null})},
-  {y:linesman1.y,fn:()=>drawHuman(linesman1.x,linesman1.y,{kit:"#000",shorts:"#000",socks:"#000",skin:"#6B4423",name:"🚩 LINESMAN",run:linesman1.run,dir:1,isLinesman:true,flagUp:Date.now()-linesman1.flag<3000})},
-  {y:linesman2.y,fn:()=>drawHuman(linesman2.x,linesman2.y,{kit:"#000",shorts:"#000",socks:"#000",skin:"#3B2314",name:"🚩 LINESMAN",run:linesman2.run,dir:1,isLinesman:true,flagUp:Date.now()-linesman2.flag<3000})}
- ].sort((a,b)=>a.y-b.y);
- allDraw.forEach(d=>d.fn());
- ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ballX,ballY,6,0,7);ctx.fill();ctx.strokeStyle="#000";ctx.stroke();
- ctx.fillStyle="#000";ctx.beginPath();ctx.arc(ballX,ballY,2.5,0,7);ctx.fill();
+let rainDrops=[];for(let i=0;i<120;i++)rainDrops.push({x:Math.random()*360,y:Math.random()*380});
+function drawSpectators(){ctx.fillStyle="#1e3a5f";ctx.fillRect(0,0,360,100);ctx.fillStyle="#000";ctx.fillRect(0,0,360,16);ctx.fillStyle="#facc15";ctx.font="bold 9px Arial";ctx.textAlign="center";ctx.fillText("🏟️ "+STADIUMS[stadiumIdx].name+" • "+weather.icon+" "+weather.name,180,12);
+for(let tier=0;tier<4;tier++){ctx.fillStyle=tier%2?"#334155":"#475569";ctx.fillRect(0,18+tier*18,360,18);crowd.forEach(f=>{if(Math.floor(f.y*4)!==tier)return;let fy=28+tier*18,jump=fanJump>0?Math.sin(Date.now()/100+f.p)*5-4:Math.sin(Date.now()/350+f.p)*1.5;ctx.fillStyle=f.s;ctx.beginPath();ctx.arc(f.x,fy-6+jump,3,0,7);ctx.fill();ctx.fillStyle=f.c;ctx.fillRect(f.x-3,fy-3+jump,6,7);ctx.strokeStyle=f.s;ctx.lineWidth=2;ctx.beginPath();if(fanJump>0){ctx.moveTo(f.x-3,fy-2+jump);ctx.lineTo(f.x-7,fy-10+jump);ctx.moveTo(f.x+3,fy-2+jump);ctx.lineTo(f.x+7,fy-10+jump)}ctx.stroke()})}}
+function drawHuman(x,y,o){ctx.save();ctx.translate(x,y);let sw=Math.sin(o.run*2)*7,sw2=Math.cos(o.run*2)*7;
+ctx.fillStyle="rgba(0,0,0,.4)";ctx.beginPath();ctx.ellipse(0,22,14,4,0,0,7);ctx.fill();ctx.lineCap="round";
+ctx.strokeStyle=o.skin;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-3,8);ctx.lineTo(-3+sw,15);ctx.stroke();ctx.strokeStyle=o.socks;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-3+sw,15);ctx.lineTo(-3+sw2,21);ctx.stroke();ctx.fillStyle="#111";ctx.fillRect(-6+sw2,20,8,3);
+ctx.strokeStyle=o.skin;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(3,8);ctx.lineTo(3-sw,15);ctx.stroke();ctx.strokeStyle=o.socks;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(3-sw,15);ctx.lineTo(3-sw2,21);ctx.stroke();ctx.fillStyle="#111";ctx.fillRect(0-sw2,20,8,3);
+ctx.fillStyle=o.shorts;ctx.fillRect(-8,2,16,8);ctx.fillStyle=o.kit;ctx.beginPath();ctx.moveTo(-9,-12);ctx.lineTo(9,-12);ctx.lineTo(7,3);ctx.lineTo(-7,3);ctx.closePath();ctx.fill();
+if(o.stripe){ctx.fillStyle="#fff";ctx.fillRect(-9,-6,18,3)}if(o.hero){ctx.fillStyle="#ffd700";ctx.font="10px Arial";ctx.textAlign="center";ctx.fillText("⭐",0,-28)}
+ctx.strokeStyle=o.skin;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-8,-10);ctx.lineTo(-11+sw2,-1);ctx.stroke();ctx.beginPath();ctx.moveTo(8,-10);ctx.lineTo(11-sw2,-1);ctx.stroke();
+ctx.fillStyle=o.skin;ctx.fillRect(-2,-15,4,4);ctx.beginPath();ctx.ellipse(0,-20,6,7,0,0,7);ctx.fill();ctx.fillStyle="#000";ctx.beginPath();ctx.ellipse(0,-24,6,4,0,Math.PI,Math.PI*2);ctx.fill();
+ctx.fillStyle="#fff";ctx.font="bold 10px Arial";ctx.textAlign="center";if(o.num)ctx.fillText(o.num,0,-2);ctx.font="bold 7px Arial";ctx.fillText(o.name||"",0,34);
+if(o.isYou){ctx.strokeStyle="#FFD700";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-2,20,0,7);ctx.stroke()}
+if(o.card){ctx.fillStyle=o.card==='yellow'?'#facc15':'#dc2626';ctx.fillRect(10,-22,8,11)}
+if(o.isLinesman){ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();if(o.flagUp){ctx.moveTo(11,-1);ctx.lineTo(11,-22)}else{ctx.moveTo(11,-1);ctx.lineTo(16,8)}ctx.stroke();ctx.fillStyle="#facc15";if(o.flagUp)ctx.fillRect(11,-22,12,8);else ctx.fillRect(14,4,10,7)}
+ctx.restore()}
+function draw(){ctx.clearRect(0,0,360,380);drawSpectators();
+for(let s=0;s<8;s++){ctx.fillStyle=weather.name==='Rain'?(s%2?"#1f6b32":"#278a3f"):(s%2?"#278a3f":"#32a852");ctx.fillRect(10+s*42.5,115,42.5,225)}
+ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(10,115,340,225);ctx.beginPath();ctx.moveTo(180,115);ctx.lineTo(180,340);ctx.stroke();ctx.beginPath();ctx.arc(180,227,38,0,7);ctx.stroke();ctx.strokeRect(10,177,48,100);ctx.strokeRect(302,177,48,100);
+ctx.fillStyle="#fff";ctx.fillRect(0,195,10,70);ctx.fillRect(350,195,10,70);
+let all=[...oppPlayers.filter(p=>!p.sentOff).map(p=>({y:p.y,fn:()=>drawHuman(p.x,p.y,{kit:p.n===1?"#FF1493":"#1e40af",shorts:"#fff",socks:"#1e40af",skin:p.skin,num:p.n,name:p.name,run:p.run,stripe:true})})),
+...myPlayers.filter(p=>!p.sentOff).map((p,i)=>({y:p.y,fn:()=>drawHuman(p.x,p.y,{kit:p.n===1?"#FFD700":"#dc2626",shorts:"#fff",socks:"#dc2626",skin:p.skin,num:p.n,name:p.name,run:p.run,hero:p.hero,isYou:i===controlled,stripe:true})})),
+{y:referee.y,fn:()=>drawHuman(referee.x,referee.y,{kit:"#000",shorts:"#000",socks:"#000",skin:"#5C3A21",name:"🧑‍⚖️ REF",run:referee.run,card:Date.now()-referee.whistle<3000?referee.card:null})},
+{y:linesman1.y,fn:()=>drawHuman(linesman1.x,linesman1.y,{kit:"#000",shorts:"#000",socks:"#000",skin:"#6B4423",name:"🚩 LINESMAN",run:linesman1.run,isLinesman:true,flagUp:Date.now()-linesman1.flag<3000})},
+{y:linesman2.y,fn:()=>drawHuman(linesman2.x,linesman2.y,{kit:"#000",shorts:"#000",socks:"#000",skin:"#3B2314",name:"🚩 LINESMAN",run:linesman2.run,isLinesman:true,flagUp:Date.now()-linesman2.flag<3000})}].sort((a,b)=>a.y-b.y);
+all.forEach(d=>d.fn());
+ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ballX,ballY,6,0,7);ctx.fill();ctx.strokeStyle="#000";ctx.stroke();
+// WEATHER EFFECTS
+if(weather.name==='Rain'){ctx.strokeStyle="rgba(150,200,255,.8)";ctx.lineWidth=1;rainDrops.forEach(r=>{ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-2,r.y+8);ctx.stroke();r.y+=9;r.x-=1;if(r.y>380){r.y=100;r.x=Math.random()*360}})}
+if(weather.name==='Sunny'||weather.name==='Hot Heat'){ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(335,35,16,0,7);ctx.fill();ctx.font="16px Arial";ctx.fillText(weather.icon,335,40)}
 }
 let joy=document.getElementById('joy'),knob=document.getElementById('knob'),dragging=false;
-function moveJoy(cx,cy){let r=joy.getBoundingClientRect();let dx=cx-(r.left+55),dy=cy-(r.top+55);let d=Math.hypot(dx,dy)||1;if(d>35){dx=dx/d*35;dy=dy/d*35}knob.style.left=(35+dx)+'px';knob.style.top=(35+dy)+'px';joyX=dx/35;joyY=dy/35}
+function moveJoy(cx,cy){let r=joy.getBoundingClientRect(),dx=cx-(r.left+55),dy=cy-(r.top+55),d=Math.hypot(dx,dy)||1;if(d>35){dx=dx/d*35;dy=dy/d*35}knob.style.left=(35+dx)+'px';knob.style.top=(35+dy)+'px';joyX=dx/35;joyY=dy/35}
 joy.addEventListener('touchstart',()=>dragging=true,{passive:true});joy.addEventListener('touchmove',e=>{if(dragging)moveJoy(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});joy.addEventListener('touchend',()=>{dragging=false;knob.style.left='35px';knob.style.top='35px';joyX=0;joyY=0});
 joy.addEventListener('mousedown',e=>{dragging=true;moveJoy(e.clientX,e.clientY)});window.addEventListener('mousemove',e=>{if(dragging)moveJoy(e.clientX,e.clientY)});window.addEventListener('mouseup',()=>{dragging=false;knob.style.left='35px';knob.style.top='35px';joyX=0;joyY=0});
-if('speechSynthesis' in window) speechSynthesis.getVoices();
+updateCoins();
 </script></body></html>
