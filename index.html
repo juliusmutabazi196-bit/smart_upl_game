@@ -1,8 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SMART UPL V36 - REAL STADIUM</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMART UPL V38 - COMMENTATOR + CROWD</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0a1628;color:#fff;text-align:center}
 .top{background:#1e3a5f;padding:10px;font-weight:bold}.sec{background:#1e3a5f;border-radius:12px;padding:12px;margin:8px;text-align:left}
@@ -17,209 +15,301 @@ canvas{display:block;margin:6px auto;border:3px solid #fff;border-radius:10px;ma
 .scoreboard{display:flex;justify-content:space-between;background:#000;padding:8px;border-radius:8px;font-weight:bold}
 .lineBox{flex:1;padding:10px;border-radius:10px}.lineBox div{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:13px}
 </style></head><body>
-<div class="top">⚽ SMART UPL V36 - REAL STADIUM • FROM JULIUS</div>
-<div style="background:linear-gradient(90deg,#000,#facc15,#dc2626);padding:6px;font-size:12px;font-weight:bold;color:#000">🇺🇬 REAL PITCH • SPECTATORS CHEERING • ALL LAWS • 1st & 2nd HALF • EXTRA TIME</div>
+<div class="top">⚽ SMART UPL V38 • 🎙️ COMMENTATOR • 🔊 CROWD CHEERING</div>
+<div style="background:linear-gradient(90deg,#000,#facc15,#dc2626);padding:6px;font-size:12px;font-weight:bold;color:#000">🇺🇬 FROM JULIUS • REAL PEOPLE • REFEREE • LINESMEN • HEAR THE MATCH!</div>
+<div style="display:flex;gap:4px;padding:4px"><button class="btn gold" onclick="toggleSound()" id="soundBtn">🔊 SOUND: ON - TAP TO START</button><button class="btn white" onclick="testVoice()">🎙️ TEST COMMENTATOR</button></div>
 
 <div id="registerScreen"><div class="sec" style="text-align:center"><h1>🇺🇬 WELCOME</h1><input id="regName" placeholder="Mutabazi Julius"><input id="regTeam" placeholder="Julius Club"><button class="btn gold" onclick="doRegister()">▶ CREATE</button><button class="btn white" onclick="testMode()">🔧 TEST</button></div></div>
-
-<div id="home" style="display:none"><div class="sec"><h2 id="homeTeamName">MY TEAM</h2><p>Choose match type:</p>
-<button class="btn green" onclick="startMatch('KCCA FC','league')">🏆 LEAGUE vs KCCA FC - 90 Mins</button>
-<button class="btn gold" onclick="startMatch('SC Villa','cup')">🏆 UGANDA CUP vs SC Villa - Extra Time if Draw</button>
-<button class="btn white" onclick="startMatch('Vipers SC','cup')">🏆 CUP vs Vipers SC</button>
-<button class="btn white" onclick="startMatch('Express FC','league')">⚽ LEAGUE vs Express FC</button></div></div>
-
-<div id="lineupScreen" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK</button><div class="sec"><h2>📋 LINE-UP</h2><p id="matchTypeTxt"></p><div style="display:flex;gap:8px"><div class="lineBox" style="background:#dc2626"><b id="lineHomeName"></b><div id="lineHome"></div></div><div class="lineBox" style="background:#1e40af"><b id="lineAwayName"></b><div id="lineAway"></div></div></div><button class="btn green" onclick="kickOff()">▶️ KICK OFF - 1st HALF</button></div></div>
+<div id="home" style="display:none"><div class="sec"><h2 id="homeTeamName"></h2>
+<button class="btn green" onclick="startMatch('KCCA FC','league')">🏆 LEAGUE vs KCCA FC</button>
+<button class="btn gold" onclick="startMatch('SC Villa','cup')">🏆 CUP vs SC Villa - Extra Time</button>
+<button class="btn white" onclick="startMatch('Vipers SC','cup')">🏆 CUP vs Vipers SC</button></div></div>
+<div id="lineupScreen" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK</button><div class="sec"><h2>📋 LINE-UP + OFFICIALS</h2><p>🎙️ Commentator: <b>John Vianney</b> • 🧑‍⚖️ Referee: Mutabazi Julius • 🚩 Linesmen: Kato & Musa</p><div style="display:flex;gap:8px"><div class="lineBox" style="background:#dc2626"><b id="lineHomeName"></b><div id="lineHome"></div></div><div class="lineBox" style="background:#1e40af"><b id="lineAwayName"></b><div id="lineAway"></div></div></div><button class="btn green" onclick="kickOff()">▶️ KICK OFF - HEAR CROWD!</button></div></div>
 
 <div id="gameArea" style="display:none;padding:8px"><button class="btn white" onclick="goHome()">⬅ BACK</button>
-<div class="scoreboard"><span id="scoreHome">HOME 0</span><span id="scoreTime">1st HALF 0'</span><span id="scoreAway">0 AWAY</span></div>
-<div style="background:#000;padding:4px;font-size:11px">Ball: <span id="ballOwnerTxt">-</span> • <span id="lawTxt">Play On</span></div>
-<div id="commentaryBox" style="background:#000;border:2px solid #ffd700;padding:6px;font-size:12px;font-weight:bold;color:#ffd700">🎙️ Welcome to Namboole!</div>
-<canvas id="game" width="360" height="340"></canvas>
+<div class="scoreboard"><span id="scoreHome"></span><span id="scoreTime"></span><span id="scoreAway"></span></div>
+<div style="background:#000;padding:4px;font-size:11px">Ball: <span id="ballOwnerTxt"></span> • Ref: <span id="lawTxt">Play On</span> • Crowd: <span id="crowdTxt">Cheering 🔊</span></div>
+<div id="commentaryBox" style="background:#000;border:2px solid #ffd700;padding:8px;font-size:13px;font-weight:bold;color:#ffd700;min-height:36px">🎙️ Commentator: Welcome!</div>
+<canvas id="game" width="360" height="380"></canvas>
 <div id="controls"><div id="joy"><div id="knob"></div></div><button class="cbtn" style="background:#22c55e;color:#fff" onclick="passBall()">PASS</button><button class="cbtn" style="background:#e11d2e;color:#fff;width:70px;height:70px" onclick="shoot()">SHOOT</button></div>
 <div style="display:flex;gap:4px"><button class="btn white" onclick="tackle()">TACKLE</button><button class="btn white" onclick="switchPlayer()">SWITCH</button></div>
 <div id="msg" style="background:#ffd700;color:#000;padding:8px;border-radius:8px;margin:6px;display:none;font-weight:bold"></div>
-<div id="goalPop" style="display:none;background:#22c55e;padding:20px;border-radius:12px;font-size:28px;font-weight:bold">⚽ GOOOAL!!!<br><span id="goalWho" style="font-size:16px"></span></div>
-</div>
+<div id="goalPop" style="display:none;background:#22c55e;padding:20px;border-radius:12px;font-size:28px;font-weight:bold">⚽ GOOOAL!!!<br><span id="goalWho" style="font-size:16px"></span></div></div>
 
 <script>
+// ===== SOUND ENGINE - COMMENTATOR + CROWD =====
+let soundOn=true, audioCtx=null, crowdNode=null, crowdGain=null, crowdFilter=null, chantTimer=null;
+function initAudio(){
+  if(audioCtx) { if(audioCtx.state==='suspended') audioCtx.resume(); return; }
+  try{
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    // CROWD = filtered white noise = thousands of people cheering
+    let len=audioCtx.sampleRate*2;
+    let buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+    let d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+    crowdNode=audioCtx.createBufferSource(); crowdNode.buffer=buf; crowdNode.loop=true;
+    crowdFilter=audioCtx.createBiquadFilter(); crowdFilter.type='bandpass'; crowdFilter.frequency.value=800; crowdFilter.Q.value=0.6;
+    crowdGain=audioCtx.createGain(); crowdGain.gain.value=0.0;
+    crowdNode.connect(crowdFilter); crowdFilter.connect(crowdGain); crowdGain.connect(audioCtx.destination);
+    crowdNode.start();
+  }catch(e){}
+}
+function crowdLevel(level, seconds){
+  // level 0.02 = quiet murmur, 0.08 = cheering, 0.35 = GOAL ROAR
+  if(!soundOn||!audioCtx||!crowdGain) return;
+  let t=audioCtx.currentTime;
+  crowdGain.gain.cancelScheduledValues(t);
+  crowdGain.gain.linearRampToValueAtTime(level,t+0.3);
+  crowdFilter.frequency.linearRampToValueAtTime(level>0.2?1200:800,t+0.3);
+  if(seconds) setTimeout(()=>crowdLevel(0.05),seconds*1000);
+  document.getElementById('crowdTxt').innerText=level>0.2?'ROARING!!! 🔊🔊🔊':level>0.07?'Cheering Loud 🔊🔊':'Cheering 🔊';
+}
+function whistle(times){
+  if(!soundOn||!audioCtx) return;
+  for(let i=0;i<(times||1);i++){
+    setTimeout(()=>{
+      let o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type='square';o.frequency.value=2200;
+      g.gain.setValueAtTime(0.15,audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.4);
+      o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.4);
+    },i*500);
+  }
+}
+function drumBeat(){
+  if(!soundOn||!audioCtx) return;
+  let o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type='sine';o.frequency.value=65;g.gain.setValueAtTime(0.5,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.25);
+  o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.25);
+}
+function startChant(){
+  stopChant();
+  chantTimer=setInterval(()=>{
+    if(!playing||!soundOn) return;
+    drumBeat(); setTimeout(drumBeat,300);
+    // crowd chant swell every 8 seconds
+    if(Math.random()<0.4){ crowdLevel(0.10,2); commentatorChant(); }
+  },4000);
+}
+function stopChant(){if(chantTimer)clearInterval(chantTimer)}
+let lastChant=0;
+function commentatorChant(){
+  if(Date.now()-lastChant<15000) return; lastChant=Date.now();
+  let chants=[
+    "The fans are singing! "+myTeam+"! "+myTeam+"!",
+    "Listen to that crowd at Namboole! Amazing atmosphere!",
+    "The "+pendingOpp+" fans are also making noise!",
+    "Drums, vuvuzelas, singing! This is Uganda football!"
+  ];
+  say(chants[Math.floor(Math.random()*chants.length)]);
+}
+// COMMENTATOR VOICE - real man speaking
+let lastSay=0;
+function say(text, force){
+  document.getElementById('commentaryBox').innerText='🎙️ Commentator: '+text;
+  if(!soundOn) return;
+  let now=Date.now();
+  if(!force && now-lastSay<2800) return;
+  lastSay=now;
+  try{
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    let u=new SpeechSynthesisUtterance(text);
+    u.rate=1.08; u.pitch=0.95; u.volume=1; // man voice
+    let voices=speechSynthesis.getVoices();
+    let v=voices.find(v=>/en[-_]GB/i.test(v.lang)&&/male|daniel|george/i.test(v.name))||voices.find(v=>/en[-_]GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||voices[0];
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function toggleSound(){
+  soundOn=!soundOn; initAudio();
+  document.getElementById('soundBtn').innerText=soundOn?'🔊 SOUND: ON':'🔇 SOUND: OFF';
+  if(soundOn){crowdLevel(0.06);say('Sound on! Commentator and crowd ready!',true)}
+  else{crowdLevel(0);try{speechSynthesis.cancel()}catch(e){}}
+}
+function testVoice(){initAudio();crowdLevel(0.12,3);whistle(1);say('Welcome to Namboole Stadium! I am your commentator! Listen to the crowd cheering!',true)}
+document.addEventListener('click',()=>initAudio(),{once:true});
+
+// ===== GAME =====
 let myUser="",myTeam="",myPlayersData=[],pendingOpp="KCCA FC",matchType="league";
 const NAMES=["Kato","Musa","Ssemwanga","Nsubuga","Okello","Mugerwa","Kizito","Ssali","Lubega","Muwanga","Ssenyonga"];
 const POS=[{n:1,p:'GK'},{n:2,p:'DF'},{n:3,p:'DF'},{n:4,p:'DF'},{n:5,p:'DF'},{n:6,p:'MF'},{n:7,p:'MF'},{n:8,p:'MF'},{n:11,p:'MF'},{n:9,p:'FW'},{n:10,p:'FW'}];
+const SKINS=["#3B2314","#5C3A21","#6B4423","#8D5524","#4A2C17"];
 function hideAll(){["registerScreen","home","lineupScreen","gameArea"].forEach(id=>document.getElementById(id).style.display="none")}
-function goHome(){hideAll();document.getElementById('home').style.display='block';playing=false;document.getElementById('homeTeamName').innerText=myTeam}
-function doRegister(){myUser=document.getElementById('regName').value||"Julius";myTeam=document.getElementById('regTeam').value||"Julius Club";myPlayersData=POS.map(p=>({n:p.n,pos:p.pos||p.p,name:p.n===10?myUser:NAMES[p.n%11]}));goHome()}
-function testMode(){myUser="Julius";myTeam="Julius Club";myPlayersData=POS.map(p=>({n:p.n,pos:p.p,name:NAMES[p.n%11]}));goHome()}
+function goHome(){hideAll();document.getElementById('home').style.display='block';playing=false;crowdLevel(0.02);stopChant();document.getElementById('homeTeamName').innerText=myTeam}
+function doRegister(){initAudio();myUser=document.getElementById('regName').value||"Julius";myTeam=document.getElementById('regTeam').value||"Julius Club";myPlayersData=POS.map((p,i)=>({n:p.n,pos:p.p,name:p.n===10?myUser:NAMES[i],skin:SKINS[i%5]}));goHome();say('Welcome '+myUser+'! Your team '+myTeam+' is ready!',true)}
+function testMode(){initAudio();myUser="Julius";myTeam="Julius Club";myPlayersData=POS.map((p,i)=>({n:p.n,pos:p.p,name:NAMES[i],skin:SKINS[i%5]}));goHome()}
 function showMsg(t){let m=document.getElementById('msg');m.style.display='block';m.innerText=t;setTimeout(()=>m.style.display='none',2500)}
-function say(t){document.getElementById('commentaryBox').innerText='🎙️ '+t}
-function law(t){document.getElementById('lawTxt').innerText=t;showMsg(t);say(t)}
-
-// MATCH STATE - HALVES + EXTRA TIME
-let playing=false,scoreMy=0,scoreOpp=0,half=1,minute=0,secondTick=0,joyX=0,joyY=0,ballX=180,ballY=200,bvx=0,bvy=0,hasBall=true,controlled=10,oppPassTimer=0,fanJump=0,lastTouch='my',foulsMy=0,cards={};
-let canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),myPlayers=[],oppPlayers=[];
-const MY_FORM=[{x:32,y:200,n:1,minX:20,maxX:45},{x:90,y:130,n:2,minX:55,maxX:135},{x:90,y:180,n:3,minX:55,maxX:135},{x:90,y:225,n:4,minX:55,maxX:135},{x:90,y:270,n:5,minX:55,maxX:135},{x:150,y:130,n:6,minX:110,maxX:220},{x:150,y:180,n:7,minX:110,maxX:220},{x:150,y:225,n:8,minX:110,maxX:220},{x:150,y:270,n:11,minX:110,maxX:220},{x:215,y:170,n:9,minX:165,maxX:340},{x:215,y:235,n:10,minX:165,maxX:340}];
-const OPP_FORM=[{x:328,y:200,n:1,minX:315,maxX:340},{x:270,y:130,n:2,minX:225,maxX:305},{x:270,y:180,n:3,minX:225,maxX:305},{x:270,y:225,n:4,minX:225,maxX:305},{x:270,y:270,n:5,minX:225,maxX:305},{x:210,y:130,n:6,minX:140,maxX:250},{x:210,y:180,n:7,minX:140,maxX:250},{x:210,y:225,n:8,minX:140,maxX:250},{x:210,y:270,n:11,minX:140,maxX:250},{x:145,y:170,n:9,minX:20,maxX:195},{x:145,y:235,n:10,minX:20,maxX:195}];
-function buildTeams(kickTo){
-  let o=["Kato","Musa","Okello","Kizito","Ssali","Lubega","Muwanga","Ssenyonga","Nsubuga","Mugerwa","Ssemwanga"];
-  myPlayers=MY_FORM.map((f,i)=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,name:myPlayersData[i].name,minX:f.minX,maxX:f.maxX,hasBall:false,run:Math.random()*6,yellow:0,sentOff:false}));
-  oppPlayers=OPP_FORM.map((f,i)=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,name:o[i],minX:f.minX,maxX:f.maxX,hasBall:false,run:Math.random()*6,yellow:0,sentOff:false}));
-  ballX=180;ballY=200;bvx=0;bvy=0;hasBall=true;
-  if(kickTo==='opp'){oppPlayers[10].x=188;oppPlayers[10].y=200;oppPlayers[10].hasBall=true}else{myPlayers[10].x=172;myPlayers[10].y=200;myPlayers[10].hasBall=true;controlled=10}
+function law(t){document.getElementById('lawTxt').innerText=t;showMsg(t);say(t,true);referee.card=t.includes('YELLOW')?'yellow':t.includes('RED')?'red':null;referee.whistle=Date.now();
+ if(t.includes('FOUL')||t.includes('YELLOW')||t.includes('RED')||t.includes('PENALTY')||t.includes('OFFSIDE')){whistle(1);crowdLevel(0.14,2)}
 }
-function startMatch(opp,type){pendingOpp=opp;matchType=type;hideAll();document.getElementById('lineupScreen').style.display='block';
-document.getElementById('matchTypeTxt').innerText=type==='cup'?'🏆 CUP - 1st Half 45 + 2nd Half 45 + Extra Time 15+15 if Draw':'🏆 LEAGUE - 1st Half 45 + 2nd Half 45';
+
+let playing=false,scoreMy=0,scoreOpp=0,half=1,minute=0,joyX=0,joyY=0,ballX=180,ballY=230,bvx=0,bvy=0,hasBall=true,controlled=10,oppPassTimer=0,fanJump=0,lastTouch='my';
+let canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),myPlayers=[],oppPlayers=[];
+let referee={x:180,y:180,run:0,card:null,whistle:0};
+let linesman1={x:180,y:108,run:0,flag:0},linesman2={x:180,y:342,run:0,flag:0};
+const MY_FORM=[{x:32,y:230,n:1,minX:20,maxX:45},{x:90,y:160,n:2,minX:55,maxX:135},{x:90,y:205,n:3,minX:55,maxX:135},{x:90,y:255,n:4,minX:55,maxX:135},{x:90,y:300,n:5,minX:55,maxX:135},{x:150,y:160,n:6,minX:110,maxX:220},{x:150,y:205,n:7,minX:110,maxX:220},{x:150,y:255,n:8,minX:110,maxX:220},{x:150,y:300,n:11,minX:110,maxX:220},{x:215,y:200,n:9,minX:165,maxX:340},{x:215,y:265,n:10,minX:165,maxX:340}];
+const OPP_FORM=[{x:328,y:230,n:1,minX:315,maxX:340},{x:270,y:160,n:2,minX:225,maxX:305},{x:270,y:205,n:3,minX:225,maxX:305},{x:270,y:255,n:4,minX:225,maxX:305},{x:270,y:300,n:5,minX:225,maxX:305},{x:210,y:160,n:6,minX:140,maxX:250},{x:210,y:205,n:7,minX:140,maxX:250},{x:210,y:255,n:8,minX:140,maxX:250},{x:210,y:300,n:11,minX:140,maxX:250},{x:145,y:200,n:9,minX:20,maxX:195},{x:145,y:265,n:10,minX:20,maxX:195}];
+function buildTeams(kickTo){
+ let o=["Kato","Musa","Okello","Kizito","Ssali","Lubega","Muwanga","Ssenyonga","Nsubuga","Mugerwa","Ssemwanga"];
+ myPlayers=MY_FORM.map((f,i)=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,name:myPlayersData[i].name,skin:myPlayersData[i].skin,minX:f.minX,maxX:f.maxX,hasBall:false,run:Math.random()*6,yellow:0,sentOff:false,dir:1}));
+ oppPlayers=OPP_FORM.map((f,i)=>({x:f.x,y:f.y,hx:f.x,hy:f.y,n:f.n,name:o[i],skin:SKINS[(i+2)%5],minX:f.minX,maxX:f.maxX,hasBall:false,run:Math.random()*6,yellow:0,sentOff:false,dir:-1}));
+ ballX=180;ballY=230;bvx=0;bvy=0;hasBall=true;
+ if(kickTo==='opp'){oppPlayers[10].x=188;oppPlayers[10].y=230;oppPlayers[10].hasBall=true}else{myPlayers[10].x=172;myPlayers[10].y=230;myPlayers[10].hasBall=true;controlled=10}
+}
+function startMatch(opp,type){initAudio();pendingOpp=opp;matchType=type;hideAll();document.getElementById('lineupScreen').style.display='block';
 document.getElementById('lineHomeName').innerText=myTeam;document.getElementById('lineHome').innerHTML=myPlayersData.map(p=>"<div>👤 No."+p.n+" "+p.pos+" - "+p.name+"</div>").join('');
 let o=["Kato","Musa","Okello","Kizito","Ssali","Lubega","Muwanga","Ssenyonga","Nsubuga","Mugerwa","Ssemwanga"];
-document.getElementById('lineAwayName').innerText=opp;document.getElementById('lineAway').innerHTML=POS.map((p,i)=>"<div>👤 No."+p.n+" "+p.p+" - "+o[i]+"</div>").join('');}
-function kickOff(){hideAll();document.getElementById('gameArea').style.display='block';document.getElementById('controls').style.display='flex';scoreMy=0;scoreOpp=0;half=1;minute=0;playing=true;buildTeams('my');updateScore();law('⚽ KICK OFF - 1st HALF!');requestAnimationFrame(gameLoop)}
-function halfName(){return half===1?'1st HALF':half===2?'2nd HALF':half===3?'EXTRA TIME 1':'EXTRA TIME 2'}
+document.getElementById('lineAwayName').innerText=opp;document.getElementById('lineAway').innerHTML=POS.map((p,i)=>"<div>👤 No."+p.n+" "+p.p+" - "+o[i]+"</div>").join('');
+crowdLevel(0.07);say('Line up ready! '+myTeam+' against '+opp+'! The crowd is already singing!',true)}
+function kickOff(){initAudio();hideAll();document.getElementById('gameArea').style.display='block';document.getElementById('controls').style.display='flex';
+scoreMy=0;scoreOpp=0;half=1;minute=0;playing=true;buildTeams('my');updateScore();
+crowdLevel(0.16,4);whistle(1);startChant();
+say('Welcome to Namboole Stadium! '+myTeam+' versus '+pendingOpp+'! The referee blows the whistle! Kick off! Listen to that crowd!',true);
+requestAnimationFrame(gameLoop)}
+function halfName(){return half===1?'1st HALF':half===2?'2nd HALF':half===3?'EXTRA 1':'EXTRA 2'}
 function updateScore(){document.getElementById('scoreHome').innerText=myTeam+' '+scoreMy;document.getElementById('scoreAway').innerText=scoreOpp+' '+pendingOpp;document.getElementById('scoreTime').innerText=halfName()+' '+minute+"'";
 let h=myPlayers.find(p=>p.hasBall)||oppPlayers.find(p=>p.hasBall);document.getElementById('ballOwnerTxt').innerText=h?h.name:'Loose'}
-// CLOCK - 1 game minute = 1 real second for demo, halves enforced
 setInterval(()=>{if(!playing)return;minute++;updateScore();
+if(minute===15||minute===30)say(minute+' minutes played. '+myTeam+' '+scoreMy+', '+pendingOpp+' '+scoreOpp+'. The crowd wants a goal!');
 let limit=half<=2?45:15;
 if(minute>=limit){
-  if(half===1){half=2;minute=0;playing=false;alert('⏸️ HALF TIME!\n'+myTeam+' '+scoreMy+' - '+scoreOpp+' '+pendingOpp+'\nTap OK for 2nd HALF - Teams swap sides!');buildTeams('opp');playing=true;law('⚽ 2nd HALF KICK OFF!');requestAnimationFrame(gameLoop)}
-  else if(half===2){
-    if(matchType==='cup'&&scoreMy===scoreOpp){half=3;minute=0;playing=false;alert('⏱️ FULL TIME DRAW '+scoreMy+'-'+scoreOpp+'\nEXTRA TIME! 15 + 15 mins');buildTeams('my');playing=true;law('⏱️ EXTRA TIME 1st Half!');requestAnimationFrame(gameLoop)}
-    else endMatch();
-  }
-  else if(half===3){half=4;minute=0;playing=false;alert('EXTRA TIME HALF TIME');buildTeams('opp');playing=true;law('⏱️ EXTRA TIME 2nd Half!');requestAnimationFrame(gameLoop)}
-  else if(half===4){endMatch()}
+ if(half===1){half=2;minute=0;playing=false;whistle(2);crowdLevel(0.12,3);say('Half time! '+scoreMy+' - '+scoreOpp+'! Fans applauding both teams!',true);alert('⏸️ HALF TIME '+scoreMy+'-'+scoreOpp);buildTeams('opp');playing=true;whistle(1);crowdLevel(0.14,3);say('Second half kick off! '+pendingOpp+' to start!',true);requestAnimationFrame(gameLoop)}
+ else if(half===2){if(matchType==='cup'&&scoreMy===scoreOpp){half=3;minute=0;playing=false;whistle(3);say('Full time draw! We go to extra time! Crowd on their feet!',true);alert('EXTRA TIME!');buildTeams('my');playing=true;requestAnimationFrame(gameLoop)}else endMatch()}
+ else if(half===3){half=4;minute=0;playing=false;alert('EXTRA TIME HALF');buildTeams('opp');playing=true;say('Extra time second half!',true);requestAnimationFrame(gameLoop)}
+ else endMatch();
 }},1000);
-function endMatch(){playing=false;let w=scoreMy>scoreOpp?myTeam:scoreOpp>scoreMy?pendingOpp:'DRAW';if(matchType==='cup'&&scoreMy===scoreOpp)w='PENALTIES - '+myTeam+' WIN 5-4! 🏆';alert('🏁 FULL TIME\n'+myTeam+' '+scoreMy+' - '+scoreOpp+' '+pendingOpp+'\nWINNER: '+w);goHome()}
-
-// LAWS
-function isOffside(player,team){ // Law 11
-  if(team==='my'){let defs=oppPlayers.filter(p=>!p.sentOff).sort((a,b)=>b.x-a.x);return player.x>defs[1].x && player.x>180}
-  else{let defs=myPlayers.filter(p=>!p.sentOff).sort((a,b)=>a.x-b.x);return player.x<defs[1].x && player.x<180}
-}
-function restart(type,team,x,y){ // throw-in, corner, goal kick, free kick, penalty
-  hasBall=true;myPlayers.forEach(p=>p.hasBall=false);oppPlayers.forEach(p=>p.hasBall=false);
-  ballX=x;ballY=y;bvx=0;bvy=0;
-  let list=team==='my'?myPlayers:oppPlayers;
-  let p=list.filter(q=>!q.sentOff&&q.n!==1).sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0];
-  p.x=x;p.y=y;p.hasBall=true;if(team==='my')controlled=myPlayers.indexOf(p);
-  law(type+' - '+(team==='my'?myTeam:pendingOpp)+' ball - '+p.name);
-}
-function showGoal(who){let g=document.getElementById('goalPop');document.getElementById('goalWho').innerText=who;g.style.display='block';fanJump=80;setTimeout(()=>g.style.display='none',2500);say('GOOOAL! '+who);buildTeams(who===myTeam?'opp':'my')}
+function endMatch(){playing=false;whistle(3);crowdLevel(0.25,5);stopChant();let w=scoreMy>scoreOpp?myTeam:scoreOpp>scoreMy?pendingOpp:'DRAW';say('Full time! '+myTeam+' '+scoreMy+', '+pendingOpp+' '+scoreOpp+'! Winner is '+w+'! Fans celebrating!',true);alert('🏁 FULL TIME '+scoreMy+'-'+scoreOpp+' WINNER: '+w);goHome()}
+function isOffside(player,team){if(team==='my'){let d=oppPlayers.filter(p=>!p.sentOff).sort((a,b)=>b.x-a.x);return player.x>d[1].x&&player.x>180}let d=myPlayers.filter(p=>!p.sentOff).sort((a,b)=>a.x-b.x);return player.x<d[1].x&&player.x<180}
+function restart(type,team,x,y){hasBall=true;myPlayers.forEach(p=>p.hasBall=false);oppPlayers.forEach(p=>p.hasBall=false);ballX=x;ballY=y;bvx=0;bvy=0;
+let list=team==='my'?myPlayers:oppPlayers;let p=list.filter(q=>!q.sentOff&&q.n!==1).sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0];
+p.x=x;p.y=y;p.hasBall=true;if(team==='my')controlled=myPlayers.indexOf(p);
+if(type.includes('THROW')||type.includes('OFFSIDE')||type.includes('CORNER')){if(y<230)linesman1.flag=Date.now();else linesman2.flag=Date.now()}
+law(type+' for '+(team==='my'?myTeam:pendingOpp)+'!')}
+function showGoal(who){let g=document.getElementById('goalPop');document.getElementById('goalWho').innerText=who;g.style.display='block';fanJump=120;setTimeout(()=>g.style.display='none',3000);
+crowdLevel(0.38,6); // GOAL ROAR - spectators heard!
+for(let i=0;i<6;i++)setTimeout(drumBeat,i*250);
+law('GOOOOAL! GOOOAL! '+who+'! The crowd goes wild! Listen to them!');buildTeams(who.includes(myTeam)?'opp':'my')}
 function autoSwitch(){let h=myPlayers.findIndex(p=>p.hasBall&&p.n!==1);if(h!==-1){controlled=h;return}if(!hasBall){let best=1,bd=9999;myPlayers.forEach((p,i)=>{if(i===0||p.sentOff)return;let d=Math.hypot(ballX-p.x,ballY-p.y);if(d<bd){bd=d;best=i}});controlled=best}}
-function switchPlayer(){controlled=(controlled+1)%11;if(controlled===0)controlled=1;showMsg('Switched to '+myPlayers[controlled].name)}
-function tackle(){let me=myPlayers[controlled];let op=oppPlayers.find(p=>p.hasBall);if(!op){showMsg('Run to ball!');return}
-if(Math.hypot(me.x-op.x,me.y-op.y)<36){
-  if(Math.random()<0.6){op.hasBall=false;me.hasBall=true;hasBall=true;lastTouch='my';law('✅ Clean Tackle - Play On!')}
-  else{ // FOUL - Law 12
-    foulsMy++;me.yellow++;
-    if(me.x<57&&me.y>150&&me.y<250){law('⚠️ PENALTY! Foul in box!');restart('🎯 PENALTY','opp',60,200)}
-    else if(me.yellow>=2){me.sentOff=true;me.x=1000;law('🟥 RED CARD! '+me.name+' OFF!');restart('⚽ FREE KICK','opp',op.x,op.y)}
-    else{law('🟨 YELLOW CARD + FREE KICK! Foul by '+me.name);restart('⚽ FREE KICK','opp',op.x,op.y)}
-  }}else showMsg('Too far!')}
-function passBall(){let me=myPlayers[controlled];if(!me.hasBall){showMsg('Get ball first!');return}
-let mates=myPlayers.filter((p,i)=>i!==controlled&&p.n!==1&&!p.sentOff);let best=mates[Math.floor(Math.random()*mates.length)];
-if(isOffside(best,'my')){law('🚩 OFFSIDE! '+best.name);restart('🚩 OFFSIDE FREE KICK','opp',best.x,best.y);return}
-hasBall=false;me.hasBall=false;lastTouch='my';bvx=(best.x-ballX)/6;bvy=(best.y-ballY)/6;showMsg('PASS ➡️ '+best.name)}
-function shoot(){let me=myPlayers[controlled];if(!me.hasBall)return;hasBall=false;me.hasBall=false;lastTouch='my';bvx=11;bvy=(200-ballY)/18;say(me.name+' SHOOTS!')}
-function separate(list){for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){let a=list[i],b=list[j];if(a.sentOff||b.sentOff)continue;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<26&&d>0.1){let push=26-d,nx=dx/d,ny=dy/d;a.x-=nx*push;a.y-=ny*push;b.x+=nx*push;b.y+=ny*push;a.x=Math.max(a.minX,Math.min(a.maxX,a.x));b.x=Math.max(b.minX,Math.min(b.maxX,b.x))}}}
+function switchPlayer(){controlled=(controlled+1)%11;if(!controlled)controlled=1;say('Now controlling '+myPlayers[controlled].name)}
+function tackle(){let me=myPlayers[controlled];let op=oppPlayers.find(p=>p.hasBall);if(!op)return;
+if(Math.hypot(me.x-op.x,me.y-op.y)<38){
+ if(Math.random()<0.6){op.hasBall=false;me.hasBall=true;hasBall=true;crowdLevel(0.10,2);say('Great tackle by '+me.name+'! Crowd applauds!')}
+ else{me.yellow++;
+  if(me.x<57&&me.y>180&&me.y<280){law('PENALTY! Foul in the box! Referee points to the spot! Crowd shouting!');restart('PENALTY','opp',60,230)}
+  else if(me.yellow>=2){me.sentOff=true;me.x=1000;law('RED CARD! '+me.name+' is sent off!');restart('FREE KICK','opp',op.x,op.y)}
+  else{law('YELLOW CARD! Foul by '+me.name+'!');restart('FREE KICK','opp',op.x,op.y)}
+ }}}
+function passBall(){let me=myPlayers[controlled];if(!me.hasBall)return;let mates=myPlayers.filter((p,i)=>i!==controlled&&p.n!==1&&!p.sentOff);let best=mates[Math.floor(Math.random()*mates.length)];
+if(isOffside(best,'my')){restart('OFFSIDE! Linesman flag up!','opp',best.x,best.y);return}
+hasBall=false;me.hasBall=false;lastTouch='my';bvx=(best.x-ballX)/6;bvy=(best.y-ballY)/6;say(me.name+' passes to '+best.name+'. Nice football!')}
+function shoot(){let me=myPlayers[controlled];if(!me.hasBall)return;hasBall=false;me.hasBall=false;lastTouch='my';bvx=11;bvy=(230-ballY)/18;crowdLevel(0.16,2);say(me.name+' SHOOTS! Crowd holds breath!',true)}
+function separate(list){for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){let a=list[i],b=list[j];if(a.sentOff||b.sentOff)continue;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<30&&d>0.1){let push=30-d,nx=dx/d,ny=dy/d;a.x-=nx*push;a.y-=ny*push;b.x+=nx*push;b.y+=ny*push;a.x=Math.max(a.minX,Math.min(a.maxX,a.x));b.x=Math.max(b.minX,Math.min(b.maxX,b.x))}}}
 
 function gameLoop(){
 if(!playing)return;autoSwitch();
 let me=myPlayers[controlled];
-if(me&&!me.sentOff){me.x=Math.max(me.minX,Math.min(me.maxX,me.x+joyX*3.2));me.y=Math.max(110,Math.min(295,me.y+joyY*3.2));me.run+=(joyX||joyY)?0.5:0.05}
-if(hasBall){let h=myPlayers.find(p=>p.hasBall)||oppPlayers.find(p=>p.hasBall);if(h){ballX=h.x+8;ballY=h.y;lastTouch=myPlayers.includes(h)?'my':'opp'}
-if(myPlayers[0].hasBall){myPlayers[0].hasBall=false;hasBall=false;bvx=7;law('🧤 GK Distribution')}
+if(me&&!me.sentOff){let ox=me.x;me.x=Math.max(me.minX,Math.min(me.maxX,me.x+joyX*3.4));me.y=Math.max(130,Math.min(330,me.y+joyY*3.4));me.dir=me.x>ox?1:me.x<ox?-1:me.dir;me.run+=(joyX||joyY)?0.6:0.05}
+if(hasBall){let h=myPlayers.find(p=>p.hasBall)||oppPlayers.find(p=>p.hasBall);if(h){ballX=h.x+10;ballY=h.y+12;lastTouch=myPlayers.includes(h)?'my':'opp'}
+if(myPlayers[0].hasBall){myPlayers[0].hasBall=false;hasBall=false;bvx=7;say('Goalkeeper kicks it out!')}
 if(oppPlayers[0].hasBall){oppPlayers[0].hasBall=false;hasBall=false;bvx=-7}}
 else{ballX+=bvx;ballY+=bvy;bvx*=0.96;bvy*=0.96;
 let all=[...myPlayers.map(p=>({p,t:'my'})),...oppPlayers.map(p=>({p,t:'opp'}))];let near=null,nd=9999;
-all.forEach(o=>{if(o.p.sentOff)return;let d=Math.hypot(ballX-o.p.x,ballY-o.p.y);if(d<30&&d<nd){nd=d;near=o}});
+all.forEach(o=>{if(o.p.sentOff)return;let d=Math.hypot(ballX-o.p.x,ballY-(o.p.y+12));if(d<32&&d<nd){nd=d;near=o}});
 if(near){hasBall=true;myPlayers.forEach(x=>x.hasBall=false);oppPlayers.forEach(x=>x.hasBall=false);near.p.hasBall=true;lastTouch=near.t}
-// GOAL - Law 10
-if(ballX>345&&ballY>165&&ballY<235){scoreMy++;updateScore();showGoal(myTeam+' '+scoreMy+'-'+scoreOpp);return requestAnimationFrame(gameLoop)}
-if(ballX<15&&ballY>165&&ballY<235){scoreOpp++;updateScore();showGoal(pendingOpp+' '+scoreMy+'-'+scoreOpp);return requestAnimationFrame(gameLoop)}
-// OUT OF PLAY LAWS
-if(ballY<105||ballY>300){ // Throw-in Law 15
-  restart('🤾 THROW-IN',lastTouch==='my'?'opp':'my',Math.max(20,Math.min(340,ballX)),ballY<105?110:295);
+if(ballX>348&&ballY>195&&ballY<265){scoreMy++;updateScore();showGoal(myTeam+' '+scoreMy+'-'+scoreOpp);return requestAnimationFrame(gameLoop)}
+if(ballX<12&&ballY>195&&ballY<265){scoreOpp++;updateScore();showGoal(pendingOpp+' '+scoreMy+'-'+scoreOpp);return requestAnimationFrame(gameLoop)}
+if(ballY<122||ballY>338)restart('THROW-IN',lastTouch==='my'?'opp':'my',Math.max(25,Math.min(335,ballX)),ballY<122?132:328);
+else if(ballX>352){crowdLevel(0.12,2);say('Ooooh! So close! Crowd reacts!');restart(lastTouch==='my'?'GOAL KICK':'CORNER KICK',lastTouch==='my'?'opp':'my',lastTouch==='my'?320:340,lastTouch==='my'?230:135)}
+else if(ballX<8)restart(lastTouch==='opp'?'GOAL KICK':'CORNER KICK',lastTouch==='opp'?'my':'opp',lastTouch==='opp'?40:20,lastTouch==='opp'?230:135);
 }
-else if(ballX>348){ // Corner / Goal Kick Law 16/17
-  if(lastTouch==='my')restart('🥅 GOAL KICK','opp',320,200);else restart('🚩 CORNER KICK','my',340,115);
-}
-else if(ballX<12){
-  if(lastTouch==='opp')restart('🥅 GOAL KICK','my',40,200);else restart('🚩 CORNER KICK','opp',20,115);
-}}
 if(fanJump>0)fanJump--;
-let myHas=myPlayers.some(p=>p.hasBall),oppHas=oppPlayers.some(p=>p.hasBall);
+referee.x+=((ballX-30)-referee.x)*0.05;referee.y+=((ballY-50)-referee.y)*0.05;referee.run+=0.3;
+let oppDefs=oppPlayers.filter(p=>!p.sentOff).sort((a,b)=>b.x-a.x);linesman1.x+=(oppDefs[1].x-linesman1.x)*0.1;linesman1.run+=0.3;
+let myDefs=myPlayers.filter(p=>!p.sentOff).sort((a,b)=>a.x-b.x);linesman2.x+=(myDefs[1].x-linesman2.x)*0.1;linesman2.run+=0.3;
 let myPress=null,md=9999;myPlayers.forEach((p,i)=>{if(i===controlled||i===0||p.hasBall||p.sentOff)return;let d=Math.hypot(ballX-p.x,ballY-p.y);if(d<md){md=d;myPress=p}});
-myPlayers.forEach((p,i)=>{if(i===controlled||p.sentOff)return;p.run+=0.25;if(p.hasBall)return;
-if(p.n===1){p.y+=(Math.max(165,Math.min(235,ballY))-p.y)*0.15;return}
-let tx=p.hx+(ballX-180)*0.3,ty=p.hy+(ballY-200)*0.3;
-if(p===myPress&&Math.hypot(ballX-p.x,ballY-p.y)<100){tx=ballX;ty=ballY}
-p.x+=(tx-p.x)*0.08;p.y+=(ty-p.y)*0.08;p.x=Math.max(p.minX,Math.min(p.maxX,p.x));p.y=Math.max(110,Math.min(295,p.y))});
+myPlayers.forEach((p,i)=>{if(i===controlled||p.sentOff)return;p.run+=0.3;if(p.hasBall)return;
+if(p.n===1){p.y+=(Math.max(195,Math.min(265,ballY))-p.y)*0.15;return}
+let tx=p.hx+(ballX-180)*0.3,ty=p.hy+(ballY-230)*0.3;if(p===myPress&&Math.hypot(ballX-p.x,ballY-p.y)<110){tx=ballX;ty=ballY}
+p.dir=tx>p.x?1:-1;p.x+=(tx-p.x)*0.08;p.y+=(ty-p.y)*0.08;p.x=Math.max(p.minX,Math.min(p.maxX,p.x));p.y=Math.max(130,Math.min(330,p.y))});
 let oppPress=oppPlayers.filter(p=>p.n!==1&&!p.sentOff).sort((a,b)=>Math.hypot(ballX-a.x,ballY-a.y)-Math.hypot(ballX-b.x,ballY-b.y))[0];
-oppPlayers.forEach(op=>{if(op.sentOff)return;op.run+=0.25;
+oppPlayers.forEach(op=>{if(op.sentOff)return;op.run+=0.3;
 if(op.hasBall){oppPassTimer++;
 if(oppPassTimer>50&&op.n!==1){oppPassTimer=0;let mates=oppPlayers.filter(p=>p!==op&&p.n!==1);let target=mates[Math.floor(Math.random()*mates.length)];
-if(isOffside(target,'opp')){restart('🚩 OFFSIDE','my',target.x,target.y);return}
-hasBall=false;op.hasBall=false;lastTouch='opp';bvx=(target.x-ballX)/5;bvy=(target.y-ballY)/5;showMsg('Opp PASS ➡️ '+target.name);return}
-op.x=Math.max(op.minX,Math.min(op.maxX,op.x-1.5));op.y+=(200-op.y)*0.02;
-if(op.x<110&&Math.random()<0.03){hasBall=false;op.hasBall=false;bvx=-10;bvy=(200-op.y)/18;say('Opponent shoots!')}return}
-if(op.n===1){op.y+=(Math.max(165,Math.min(235,ballY))-op.y)*0.15;return}
-let tx=op.hx+(ballX-180)*0.3,ty=op.hy+(ballY-200)*0.3;
-if(op===oppPress){tx=ballX;ty=ballY}
-op.x+=(tx-op.x)*0.07;op.y+=(ty-op.y)*0.07;op.x=Math.max(op.minX,Math.min(op.maxX,op.x));op.y=Math.max(110,Math.min(295,op.y))});
+if(isOffside(target,'opp')){restart('OFFSIDE! Linesman flag!','my',target.x,target.y);return}
+hasBall=false;op.hasBall=false;lastTouch='opp';bvx=(target.x-ballX)/5;bvy=(target.y-ballY)/5;say(pendingOpp+' passing... '+target.name+' on the ball');return}
+op.dir=-1;op.x=Math.max(op.minX,Math.min(op.maxX,op.x-1.6));op.y+=(230-op.y)*0.02;
+if(op.x<110&&Math.random()<0.03){hasBall=false;op.hasBall=false;bvx=-10;bvy=(230-op.y)/18;crowdLevel(0.15,2);say('Opponent shoots! Danger!')}return}
+if(op.n===1){op.y+=(Math.max(195,Math.min(265,ballY))-op.y)*0.15;return}
+let tx=op.hx+(ballX-180)*0.3,ty=op.hy+(ballY-230)*0.3;if(op===oppPress){tx=ballX;ty=ballY}
+op.dir=tx>op.x?1:-1;op.x+=(tx-op.x)*0.07;op.y+=(ty-op.y)*0.07;op.x=Math.max(op.minX,Math.min(op.maxX,op.x));op.y=Math.max(130,Math.min(330,op.y))});
 separate(myPlayers);separate(oppPlayers);draw();updateScore();requestAnimationFrame(gameLoop);
 }
 
-// ===== DRAWING - POSTER STYLE =====
-let crowd=[];for(let i=0;i<400;i++)crowd.push({x:Math.random()*360,y:Math.random(),c:['#dc2626','#facc15','#fff','#1e40af','#000','#22c55e'][i%6],s:['#5C3A21','#8D5524','#FFDBAC'][i%3],p:Math.random()*6});
+let crowd=[];for(let i=0;i<500;i++)crowd.push({x:Math.random()*360,y:Math.random(),c:['#dc2626','#facc15','#fff','#1e40af','#000','#22c55e'][i%6],s:SKINS[i%5],p:Math.random()*6});
 function drawSpectators(){
-  // Stands - seats like poster
-  ctx.fillStyle="#1e3a5f";ctx.fillRect(0,0,360,85);
-  ctx.fillStyle="#0f172a";ctx.fillRect(0,0,360,14);ctx.fillStyle="#facc15";ctx.font="bold 9px Arial";ctx.textAlign="center";ctx.fillText("🏟️ NAMBOOLE STADIUM • "+myTeam+" vs "+pendingOpp,180,10);
-  for(let tier=0;tier<4;tier++){ctx.fillStyle=tier%2?"#334155":"#475569";ctx.fillRect(0,16+tier*16,360,16);
-    crowd.forEach((f,i)=>{if(Math.floor(f.y*4)!==tier)return;let fx=f.x,fy=22+tier*16;let jump=fanJump>0?Math.sin(Date.now()/120+f.p)*3-2:Math.sin(Date.now()/400+f.p)*0.5;
-    ctx.fillStyle=f.c;ctx.fillRect(fx-2,fy+jump,4,5);ctx.fillStyle=f.s;ctx.beginPath();ctx.arc(fx,fy-2+jump,2,0,7);ctx.fill();
-    if(fanJump>0){ctx.strokeStyle=f.s;ctx.beginPath();ctx.moveTo(fx-2,fy+jump);ctx.lineTo(fx-5,fy-5+jump);ctx.moveTo(fx+2,fy+jump);ctx.lineTo(fx+5,fy-5+jump);ctx.stroke()}})}
-  ctx.fillStyle="#dc2626";ctx.fillRect(10,82,70,12);ctx.fillStyle="#fff";ctx.font="bold 8px Arial";ctx.fillText(myTeam,45,90);
-  ctx.fillStyle="#1e40af";ctx.fillRect(280,82,70,12);ctx.fillStyle="#fff";ctx.fillText(pendingOpp,315,90);
-  ctx.fillStyle="#facc15";ctx.font="bold 8px Arial";ctx.fillText("🇺🇬 UGANDA PREMIER LEAGUE",180,90);
+ ctx.fillStyle="#1e3a5f";ctx.fillRect(0,0,360,100);
+ ctx.fillStyle="#000";ctx.fillRect(0,0,360,16);ctx.fillStyle="#facc15";ctx.font="bold 10px Arial";ctx.textAlign="center";ctx.fillText("🏟️ NAMBOOLE • 🎙️ LIVE COMMENTARY • 🔊 CROWD",180,12);
+ for(let tier=0;tier<4;tier++){ctx.fillStyle=tier%2?"#334155":"#475569";ctx.fillRect(0,18+tier*18,360,18);
+  crowd.forEach(f=>{if(Math.floor(f.y*4)!==tier)return;let fy=28+tier*18;let jump=fanJump>0?Math.sin(Date.now()/100+f.p)*5-4:Math.sin(Date.now()/350+f.p)*1.5;
+   ctx.fillStyle=f.s;ctx.beginPath();ctx.arc(f.x,fy-6+jump,3,0,7);ctx.fill();
+   ctx.fillStyle=f.c;ctx.fillRect(f.x-3,fy-3+jump,6,7);
+   ctx.strokeStyle=f.s;ctx.lineWidth=2;ctx.beginPath();
+   if(fanJump>0||Math.sin(Date.now()/400+f.p)>0.7){ctx.moveTo(f.x-3,fy-2+jump);ctx.lineTo(f.x-7,fy-10+jump);ctx.moveTo(f.x+3,fy-2+jump);ctx.lineTo(f.x+7,fy-10+jump)}
+   else{ctx.moveTo(f.x-3,fy-2+jump);ctx.lineTo(f.x-5,fy+3+jump);ctx.moveTo(f.x+3,fy-2+jump);ctx.lineTo(f.x+5,fy+3+jump)}
+   ctx.stroke()})}
+ ctx.fillStyle="#dc2626";ctx.fillRect(5,92,80,14);ctx.fillStyle="#fff";ctx.font="bold 9px Arial";ctx.fillText(myTeam,45,102);
+ ctx.fillStyle="#1e40af";ctx.fillRect(275,92,80,14);ctx.fillStyle="#fff";ctx.fillText(pendingOpp,315,102);
 }
-function drawPlayer(x,y,kit,shorts,num,isYou,run,isGK,name){
-  ctx.save();ctx.translate(x,y);let sw=Math.sin(run*4)*4;
-  ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(0,14,12,3,0,0,7);ctx.fill();
-  // legs + socks + boots
-  ctx.fillStyle="#fff";ctx.fillRect(-6+sw,6,4,7);ctx.fillRect(2-sw,6,4,7);
-  ctx.fillStyle="#111";ctx.fillRect(-7+sw,12,6,3);ctx.fillRect(1-sw,12,6,3);
-  ctx.fillStyle=shorts;ctx.fillRect(-7,0,14,7);
-  ctx.fillStyle=kit;ctx.fillRect(-10,-10,20,11); // jersey
-  ctx.fillStyle="#5C3A21";ctx.fillRect(-13,-9,3,8);ctx.fillRect(10,-9,3,8); // arms
-  ctx.beginPath();ctx.arc(0,-15,6,0,7);ctx.fill(); // head
-  ctx.fillStyle="#000";ctx.beginPath();ctx.arc(0,-17,6,Math.PI,Math.PI*2);ctx.fill(); // hair
-  ctx.fillStyle="#fff";ctx.font="bold 9px Arial";ctx.textAlign="center";ctx.fillText(num,0,-1);
-  ctx.font="bold 7px Arial";ctx.fillText(name,0,28);
-  if(isGK){ctx.fillStyle="#000";ctx.font="bold 6px Arial";ctx.fillText("GK",0,-23)}
-  if(isYou){ctx.strokeStyle="#FFD700";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-2,16,0,7);ctx.stroke()}
-  ctx.restore();
+function drawHuman(x,y,opt){
+ ctx.save();ctx.translate(x,y);let run=opt.run||0,sw=Math.sin(run*2)*7,sw2=Math.cos(run*2)*7,dir=opt.dir||1;
+ ctx.fillStyle="rgba(0,0,0,.4)";ctx.beginPath();ctx.ellipse(0,22,14,4,0,0,7);ctx.fill();
+ ctx.lineCap="round";
+ ctx.strokeStyle=opt.skin;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-3,8);ctx.lineTo(-3+sw,15);ctx.stroke();
+ ctx.strokeStyle=opt.socks;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-3+sw,15);ctx.lineTo(-3+sw2,21);ctx.stroke();
+ ctx.fillStyle="#111";ctx.fillRect(-6+sw2,20,8,3);
+ ctx.strokeStyle=opt.skin;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(3,8);ctx.lineTo(3-sw,15);ctx.stroke();
+ ctx.strokeStyle=opt.socks;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(3-sw,15);ctx.lineTo(3-sw2,21);ctx.stroke();
+ ctx.fillStyle="#111";ctx.fillRect(0-sw2,20,8,3);
+ ctx.fillStyle=opt.shorts;ctx.fillRect(-8,2,16,8);
+ ctx.fillStyle=opt.kit;ctx.beginPath();ctx.moveTo(-9,-12);ctx.lineTo(9,-12);ctx.lineTo(7,3);ctx.lineTo(-7,3);ctx.closePath();ctx.fill();
+ if(opt.stripe){ctx.fillStyle="#fff";ctx.fillRect(-9,-6,18,3)}
+ ctx.strokeStyle=opt.skin;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-8,-10);ctx.lineTo(-11+sw2,-1);ctx.stroke();ctx.beginPath();ctx.moveTo(8,-10);ctx.lineTo(11-sw2,-1);ctx.stroke();
+ ctx.fillStyle=opt.skin;ctx.fillRect(-2,-15,4,4);ctx.beginPath();ctx.ellipse(0,-20,6,7,0,0,7);ctx.fill();
+ ctx.fillStyle="#000";ctx.beginPath();ctx.ellipse(0,-24,6,4,0,Math.PI,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#fff";ctx.font="bold 10px Arial";ctx.textAlign="center";if(opt.num)ctx.fillText(opt.num,0,-2);
+ ctx.font="bold 7px Arial";ctx.fillText(opt.name||"",0,34);
+ if(opt.isGK)ctx.fillText("GK 🧤",0,-30);
+ if(opt.isYou){ctx.strokeStyle="#FFD700";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-2,20,0,7);ctx.stroke()}
+ if(opt.card){ctx.fillStyle=opt.card==='yellow'?'#facc15':'#dc2626';ctx.fillRect(10,-22,8,11)}
+ if(opt.isLinesman){let up=opt.flagUp;ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();if(up){ctx.moveTo(11,-1);ctx.lineTo(11,-22)}else{ctx.moveTo(11,-1);ctx.lineTo(16,8)}ctx.stroke();ctx.fillStyle="#facc15";if(up)ctx.fillRect(11,-22,12,8);else ctx.fillRect(14,4,10,7)}
+ ctx.restore();
 }
 function draw(){
-  ctx.clearRect(0,0,360,340);drawSpectators();
-  // REAL PITCH like poster
-  for(let s=0;s<8;s++){ctx.fillStyle=s%2?"#2a9147":"#2e9e4f";ctx.fillRect(10+s*42.5,100,42.5,205)}
-  ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(10,100,340,205);
-  ctx.beginPath();ctx.moveTo(180,100);ctx.lineTo(180,305);ctx.stroke();
-  ctx.beginPath();ctx.arc(180,202,35,0,7);ctx.stroke();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(180,202,2,0,7);ctx.fill();
-  ctx.strokeRect(10,152,45,100);ctx.strokeRect(305,152,45,100); // penalty box
-  ctx.strokeRect(10,177,18,50);ctx.strokeRect(332,177,18,50); // 6-yard
-  ctx.beginPath();ctx.arc(42,202,2,0,7);ctx.fill();ctx.beginPath();ctx.arc(318,202,2,0,7);ctx.fill(); // penalty spot
-  // corner arcs
-  [[10,100],[350,100],[10,305],[350,305]].forEach(c=>{ctx.beginPath();ctx.arc(c[0],c[1],8,0,7);ctx.stroke()});
-  // goals with nets
-  ctx.fillStyle="#fff";ctx.fillRect(2,165,8,70);ctx.fillRect(350,165,8,70);
-  ctx.strokeStyle="rgba(255,255,255,.5)";for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(2,165+i*14);ctx.lineTo(10,165+i*14);ctx.stroke();ctx.beginPath();ctx.moveTo(350,165+i*14);ctx.lineTo(358,165+i*14);ctx.stroke()}
-  oppPlayers.forEach(op=>{if(!op.sentOff)drawPlayer(op.x,op.y,op.n===1?"#FF1493":"#1E40AF","#fff",op.n,false,op.run,op.n===1,op.name)});
-  myPlayers.forEach((mp,i)=>{if(!mp.sentOff)drawPlayer(mp.x,mp.y,mp.n===1?"#FFD700":"#dc2626","#fff",mp.n,i===controlled,mp.run,mp.n===1,mp.name)});
-  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ballX,ballY,5,0,7);ctx.fill();ctx.strokeStyle="#000";ctx.stroke();
-  ctx.fillStyle="#000";ctx.beginPath();ctx.arc(ballX,ballY,2,0,7);ctx.fill();
+ ctx.clearRect(0,0,360,380);drawSpectators();
+ for(let s=0;s<8;s++){ctx.fillStyle=s%2?"#278a3f":"#32a852";ctx.fillRect(10+s*42.5,115,42.5,225)}
+ ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(10,115,340,225);
+ ctx.beginPath();ctx.moveTo(180,115);ctx.lineTo(180,340);ctx.stroke();
+ ctx.beginPath();ctx.arc(180,227,38,0,7);ctx.stroke();
+ ctx.strokeRect(10,177,48,100);ctx.strokeRect(302,177,48,100);ctx.strokeRect(10,202,20,50);ctx.strokeRect(330,202,20,50);
+ ctx.fillStyle="#fff";ctx.fillRect(0,195,10,70);ctx.fillRect(350,195,10,70);
+ let allDraw=[
+  ...oppPlayers.filter(p=>!p.sentOff).map(p=>({y:p.y,fn:()=>drawHuman(p.x,p.y,{kit:p.n===1?"#FF1493":"#1e40af",shorts:"#fff",socks:"#1e40af",skin:p.skin,num:p.n,name:p.name,run:p.run,dir:p.dir,isGK:p.n===1,stripe:true})})),
+  ...myPlayers.filter(p=>!p.sentOff).map((p,i)=>({y:p.y,fn:()=>drawHuman(p.x,p.y,{kit:p.n===1?"#FFD700":"#dc2626",shorts:"#fff",socks:"#dc2626",skin:p.skin,num:p.n,name:p.name,run:p.run,dir:p.dir,isGK:p.n===1,isYou:i===controlled,stripe:true})})),
+  {y:referee.y,fn:()=>drawHuman(referee.x,referee.y,{kit:"#000",shorts:"#000",socks:"#000",skin:"#5C3A21",name:"🧑‍⚖️ REF",run:referee.run,dir:1,card:Date.now()-referee.whistle<3000?referee.card:null})},
+  {y:linesman1.y,fn:()=>drawHuman(linesman1.x,linesman1.y,{kit:"#000",shorts:"#000",socks:"#000",skin:"#6B4423",name:"🚩 LINESMAN",run:linesman1.run,dir:1,isLinesman:true,flagUp:Date.now()-linesman1.flag<3000})},
+  {y:linesman2.y,fn:()=>drawHuman(linesman2.x,linesman2.y,{kit:"#000",shorts:"#000",socks:"#000",skin:"#3B2314",name:"🚩 LINESMAN",run:linesman2.run,dir:1,isLinesman:true,flagUp:Date.now()-linesman2.flag<3000})}
+ ].sort((a,b)=>a.y-b.y);
+ allDraw.forEach(d=>d.fn());
+ ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ballX,ballY,6,0,7);ctx.fill();ctx.strokeStyle="#000";ctx.stroke();
+ ctx.fillStyle="#000";ctx.beginPath();ctx.arc(ballX,ballY,2.5,0,7);ctx.fill();
 }
 let joy=document.getElementById('joy'),knob=document.getElementById('knob'),dragging=false;
 function moveJoy(cx,cy){let r=joy.getBoundingClientRect();let dx=cx-(r.left+55),dy=cy-(r.top+55);let d=Math.hypot(dx,dy)||1;if(d>35){dx=dx/d*35;dy=dy/d*35}knob.style.left=(35+dx)+'px';knob.style.top=(35+dy)+'px';joyX=dx/35;joyY=dy/35}
 joy.addEventListener('touchstart',()=>dragging=true,{passive:true});joy.addEventListener('touchmove',e=>{if(dragging)moveJoy(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});joy.addEventListener('touchend',()=>{dragging=false;knob.style.left='35px';knob.style.top='35px';joyX=0;joyY=0});
 joy.addEventListener('mousedown',e=>{dragging=true;moveJoy(e.clientX,e.clientY)});window.addEventListener('mousemove',e=>{if(dragging)moveJoy(e.clientX,e.clientY)});window.addEventListener('mouseup',()=>{dragging=false;knob.style.left='35px';knob.style.top='35px';joyX=0;joyY=0});
+if('speechSynthesis' in window) speechSynthesis.getVoices();
 </script></body></html>
